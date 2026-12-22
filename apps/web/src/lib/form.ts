@@ -1,18 +1,7 @@
-import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import * as z from "zod";
 import { toast } from "@repo/ui/components/sonner";
 
-/** Copia los errores por campo de la API (`fields`) al formulario. */
-export function applyServerErrors<T extends FieldValues>(
-  form: UseFormReturn<T>,
-  fields: Record<string, string> | undefined,
-) {
-  const known = Object.keys(form.getValues());
-  for (const [name, message] of Object.entries(fields ?? {})) {
-    if (known.includes(name))
-      form.setError(name as Path<T>, { type: "server", message });
-  }
-}
+export { applyServerErrors } from "@repo/ui/lib/form";
 
 export function notifySessionExpired() {
   toast.error("Tu sesión venció.", {
@@ -64,3 +53,26 @@ export const optionalUrl = z
       return false;
     }
   }, "Introduce una URL HTTP o HTTPS válida.");
+
+/** Identificador para la URL: minúsculas, números y guiones entre palabras. */
+export const slugField = z
+  .string()
+  .trim()
+  .min(1, lengthMessage(1, 160))
+  .max(160, lengthMessage(1, 160))
+  .regex(
+    /^[a-z0-9]+(-[a-z0-9]+)*$/,
+    "Usa letras minúsculas, números y guiones entre palabras.",
+  );
+
+/** Propone un slug a partir de un título. */
+export function suggestSlug(title: string) {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 160)
+    .replace(/-$/, "");
+}
