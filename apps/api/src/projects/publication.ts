@@ -20,11 +20,36 @@ import { handleWriteError, projectId } from "./drafts.js";
 import { MediaService } from "./media.js";
 import { type PageParams, paginate, pageParams } from "../common/pagination.js";
 
-/** Los cambios pendientes son privados: nunca salen en las rutas públicas. */
-function withoutPending<T extends { pending?: unknown }>(row: T) {
-  const { pending: _pending, ...rest } = row;
+type PrivateFields = {
+  pending?: unknown;
+  showcase?: unknown;
+  showcaseSummaryEs?: unknown;
+  showcaseSummaryEn?: unknown;
+};
+
+/**
+ * Los cambios pendientes son privados y los textos comerciales solo salen por
+ * `/projects/showcase`: ninguno aparece en las rutas públicas del portafolio.
+ */
+function publicFields<T extends PrivateFields>(row: T) {
+  const {
+    pending: _pending,
+    showcase: _showcase,
+    showcaseSummaryEs: _showcaseSummaryEs,
+    showcaseSummaryEn: _showcaseSummaryEn,
+    ...rest
+  } = row;
   return rest;
 }
+
+type PublishableContent = {
+  summary: string | null;
+  description: string | null;
+  // Ausentes en cambios pendientes guardados antes de existir los casos.
+  showcase?: boolean;
+  showcaseSummaryEs?: string | null;
+  showcaseSummaryEn?: string | null;
+};
 
 const order = [
   asc(projects.position),
@@ -69,7 +94,36 @@ export class PublicationService {
     return paginate(items, totals?.total ?? 0, params);
   }
 
-  private async withMedia<T extends { id: string; pending?: unknown }>(
+  /** Casos del sitio comercial: publicados y marcados, solo con sus textos de venta. */
+  async listShowcase(params: PageParams) {
+    const db = this.database.getDatabase();
+    const visible = and(
+      eq(projects.status, "published"),
+      eq(projects.showcase, true),
+    );
+    const [rows, [totals]] = await Promise.all([
+      db
+        .select({
+          id: projects.id,
+          title: projects.title,
+          slug: projects.slug,
+          demoUrl: projects.demoUrl,
+          projectType: projects.projectType,
+          projectYear: projects.projectYear,
+          summaryEs: projects.showcaseSummaryEs,
+          summaryEn: projects.showcaseSummaryEn,
+        })
+        .from(projects)
+        .where(visible)
+        .orderBy(...order)
+        .limit(params.pageSize)
+        .offset(params.offset),
+      db.select({ total: count() }).from(projects).where(visible),
+    ]);
+    return paginate(await this.withMedia(rows), totals?.total ?? 0, params);
+  }
+
+  private async withMedia<T extends { id: string } & PrivateFields>(
     rows: T[],
     includePending = false,
   ) {
@@ -77,7 +131,7 @@ export class PublicationService {
       rows.map((row) => row.id),
     );
     return rows.map((row) => ({
-      ...(includePending ? row : withoutPending(row)),
+      ...(includePending ? row : publicFields(row)),
       featuredMediaId:
         media.find((image) => image.projectId === row.id && image.isFeatured)
           ?.id ??
@@ -140,7 +194,7 @@ export class PublicationService {
     if (!project) throw new NotFoundException("Proyecto no encontrado.");
     const media = await this.media.metadataForProjects([project.id]);
     return {
-      ...withoutPending(project),
+      ...publicFields(project),
       featuredMediaId:
         media.find((image) => image.isFeatured)?.id ?? media[0]?.id ?? null,
       media,
@@ -155,10 +209,7 @@ export class PublicationService {
       .where(eq(projects.id, id))
       .limit(1);
     if (current?.status === "published") {
-      const pending = current.pending as {
-        summary: string | null;
-        description: string | null;
-      } | null;
+      const pending = current.pending as PublishableContent | null;
       if (!pending) throw new NotFoundException("No hay cambios pendientes.");
       this.requireContent(pending);
       try {
@@ -206,15 +257,16 @@ export class PublicationService {
     return project;
   }
 
-  private requireContent(draft: {
-    summary: string | null;
-    description: string | null;
-  }) {
+  private requireContent(draft: PublishableContent) {
     const fields: Record<string, string> = {};
     if (!draft.summary?.trim())
       fields.summary = "Añade un resumen para publicar.";
     if (!draft.description?.trim())
       fields.description = "Añade una descripción para publicar.";
+    if (draft.showcase && !draft.showcaseSummaryEs?.trim())
+      fields.showcaseSummaryEs = "Añade el resumen comercial en español.";
+    if (draft.showcase && !draft.showcaseSummaryEn?.trim())
+      fields.showcaseSummaryEn = "Añade el resumen comercial en inglés.";
     if (Object.keys(fields).length) {
       throw new BadRequestException({
         message: "Completa el proyecto antes de publicarlo.",
@@ -226,7 +278,13 @@ export class PublicationService {
   private async publishDraft(id: string) {
     const [draft] = await this.database
       .getDatabase()
-      .select({ summary: projects.summary, description: projects.description })
+      .select({
+        summary: projects.summary,
+        description: projects.description,
+        showcase: projects.showcase,
+        showcaseSummaryEs: projects.showcaseSummaryEs,
+        showcaseSummaryEn: projects.showcaseSummaryEn,
+      })
       .from(projects)
       .where(and(eq(projects.id, id), eq(projects.status, "draft")))
       .limit(1);
@@ -339,6 +397,13 @@ export class PublicProjectsController {
   @Header("Cache-Control", "no-store")
   list(@Query() query: Record<string, unknown>) {
     return this.publication.listPublished(pageParams(query));
+  }
+
+  @Public()
+  @Get("showcase")
+  @Header("Cache-Control", "no-store")
+  showcase(@Query() query: Record<string, unknown>) {
+    return this.publication.listShowcase(pageParams(query));
   }
 
   @Public()

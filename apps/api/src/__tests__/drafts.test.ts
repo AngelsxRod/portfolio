@@ -925,6 +925,78 @@ describe.runIf(Boolean(process.env.TEST_DATABASE_URL))(
       expect((await publicDetail()).statusCode).toBe(404);
     });
 
+    it("shows a project as a case only when marked, complete and published", async () => {
+      const send = (method: "PUT" | "POST", url: string, body?: object) =>
+        app.inject({
+          method,
+          url,
+          headers: { cookie, origin },
+          ...(body ? { payload: body } : {}),
+        });
+      const cases = async () =>
+        (
+          await app.inject({
+            method: "GET",
+            url: "/projects/showcase?pageSize=100",
+          })
+        ).json().items as Record<string, unknown>[];
+      const body = {
+        ...payload(),
+        summary: "Resumen técnico",
+        description: "Detalle técnico",
+        showcase: true,
+        showcaseSummaryEs: "Más clientes",
+        showcaseSummaryEn: "",
+      };
+      const { id } = (await create(body)).json();
+      const incomplete = await send("POST", `/admin/projects/${id}/publish`);
+      expect(incomplete.statusCode).toBe(400);
+      expect(incomplete.json().fields).toHaveProperty("showcaseSummaryEn");
+
+      const complete = { ...body, showcaseSummaryEn: "More customers" };
+      await send("PUT", `/admin/projects/drafts/${id}`, complete);
+      expect((await cases()).some((item) => item.id === id)).toBe(false);
+      await send("POST", `/admin/projects/${id}/publish`);
+      expect((await cases()).find((item) => item.id === id)).toEqual({
+        id,
+        title: body.title,
+        slug: body.slug,
+        demoUrl: null,
+        projectType: null,
+        projectYear: null,
+        summaryEs: "Más clientes",
+        summaryEn: "More customers",
+        featuredMediaId: null,
+        media: [],
+      });
+
+      // Quitar la marca queda pendiente hasta publicar y el portafolio no expone estos campos.
+      await send("PUT", `/admin/projects/drafts/${id}`, {
+        ...complete,
+        showcase: false,
+      });
+      expect((await cases()).some((item) => item.id === id)).toBe(true);
+      await send("POST", `/admin/projects/${id}/publish`);
+      expect((await cases()).some((item) => item.id === id)).toBe(false);
+      const detail = (
+        await app.inject({ method: "GET", url: `/projects/${body.slug}` })
+      ).json();
+      expect(detail.title).toBe(body.title);
+      expect(JSON.stringify(detail)).not.toContain("showcase");
+    });
+
+    it("rejects invalid case fields and the reserved slug", async () => {
+      for (const [extra, key] of [
+        [{ showcase: "sí" }, "showcase"],
+        [{ showcaseSummaryEs: "x".repeat(601) }, "showcaseSummaryEs"],
+        [{ slug: "showcase" }, "slug"],
+      ] as const) {
+        const result = await create({ ...payload(), ...extra });
+        expect(result.statusCode).toBe(400);
+        expect(result.json().fields).toHaveProperty(key);
+      }
+    });
+
     describe("related projects", () => {
       // Tecnologías únicas por ejecución para no depender de otros proyectos de la base.
       const tag = randomUUID();

@@ -44,6 +44,16 @@ export function requireWebOrigin(origin: string | undefined) {
   if (origin !== allowed) throw new ForbiddenException("Invalid origin");
 }
 
+/**
+ * El formulario de contacto llega del portafolio o del sitio comercial.
+ * `SITE_ORIGIN` no autoriza ninguna otra ruta.
+ */
+export function requireContactOrigin(origin: string | undefined) {
+  const site = process.env.SITE_ORIGIN;
+  if (site && origin === site) return;
+  requireWebOrigin(origin);
+}
+
 function requireAdminProxy(request: ApiRequest) {
   const expected = process.env.ADMIN_PROXY_SECRET;
   if (!expected || expected.length < 32) {

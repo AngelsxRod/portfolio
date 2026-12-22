@@ -31,6 +31,9 @@ type DraftInput = {
   projectYear: string | null;
   projectRole: string | null;
   technologies: string[];
+  showcase: boolean;
+  showcaseSummaryEs: string | null;
+  showcaseSummaryEn: string | null;
   position: number;
 };
 
@@ -57,6 +60,9 @@ function draftInput(body: unknown): DraftInput {
     "projectYear",
     "projectRole",
     "technologies",
+    "showcase",
+    "showcaseSummaryEs",
+    "showcaseSummaryEn",
     "position",
   ];
   if (Object.keys(data).some((key) => !allowed.includes(key)))
@@ -78,6 +84,8 @@ function draftInput(body: unknown): DraftInput {
   const slug = text("slug", 160, true) ?? "";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
     fields.slug = "Usa letras minúsculas, números y guiones entre palabras.";
+  // `GET /projects/showcase` lista los casos del sitio comercial.
+  if (slug === "showcase") fields.slug = "Ese slug está reservado.";
   const summary = text("summary", 1000);
   const description = text("description", 50000);
   function url(key: string) {
@@ -117,6 +125,11 @@ function draftInput(body: unknown): DraftInput {
     technologies = [
       ...new Set(rawTechnologies.map((item: string) => item.trim())),
     ];
+  const showcase = data.showcase ?? false;
+  if (typeof showcase !== "boolean")
+    fields.showcase = "Indica si el proyecto se muestra como caso.";
+  const showcaseSummaryEs = text("showcaseSummaryEs", 600);
+  const showcaseSummaryEn = text("showcaseSummaryEn", 600);
   const position = data.position ?? 0;
   if (
     typeof position !== "number" ||
@@ -137,6 +150,9 @@ function draftInput(body: unknown): DraftInput {
     projectYear,
     projectRole,
     technologies,
+    showcase: showcase as boolean,
+    showcaseSummaryEs,
+    showcaseSummaryEn,
     position: position as number,
   };
 }

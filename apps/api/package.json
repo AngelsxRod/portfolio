@@ -8,7 +8,9 @@
     "clean": "rm -rf dist",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:seed-services": "node scripts/seed-services.mjs",
     "dev": "nest start --watch",
+    "emails:preview": "node scripts/preview-emails.mjs",
     "lint": "tsc --noEmit && eslint \"src/**/*.ts*\" --max-warnings 0",
     "start": "node dist/index.js",
     "test": "vitest run"
@@ -22,6 +24,9 @@
     "dotenv": "^18.0.8",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-email": "^6.11.21",
     "reflect-metadata": "^0.2.2",
     "resend": "^6.34.1",
     "rxjs": "^7.8.2"
@@ -33,6 +38,8 @@
     "@repo/typescript-config": "workspace:*",
     "@types/node": "22.20.2",
     "@types/pg": "^8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "10.10.0",
     "typescript": "6.0.3",

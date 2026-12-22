@@ -55,6 +55,10 @@ export const projects = pgTable(
       .array()
       .notNull()
       .default(sql`'{}'::text[]`),
+    // Caso de éxito en el sitio comercial, con textos orientados a clientes.
+    showcase: boolean("showcase").notNull().default(false),
+    showcaseSummaryEs: text("showcase_summary_es"),
+    showcaseSummaryEn: text("showcase_summary_en"),
     position: integer("position").notNull().default(0),
     status: projectStatus("status").notNull().default("draft"),
     pending: jsonb("pending").$type<Record<string, unknown>>(),
@@ -71,6 +75,10 @@ export const projects = pgTable(
     check(
       "projects_published_content_required",
       sql`${table.status} <> 'published' or (nullif(btrim(${table.summary}), '') is not null and nullif(btrim(${table.description}), '') is not null)`,
+    ),
+    check(
+      "projects_showcase_content_required",
+      sql`${table.status} <> 'published' or not ${table.showcase} or (nullif(btrim(${table.showcaseSummaryEs}), '') is not null and nullif(btrim(${table.showcaseSummaryEn}), '') is not null)`,
     ),
     index("projects_status_position_idx").on(
       table.status,
@@ -352,5 +360,55 @@ export const profile = pgTable(
       "profile_links_array",
       sql`jsonb_typeof(${table.links}) = 'array' AND jsonb_array_length(${table.links}) <= 10`,
     ),
+  ],
+);
+
+export const serviceStatus = pgEnum("service_status", ["draft", "published"]);
+
+export const serviceIcons = ["web", "crm", "automation", "system"] as const;
+
+// Servicios del sitio comercial, siempre en español e inglés.
+export const services = pgTable(
+  "services",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: varchar("slug", { length: 160 }).notNull().unique(),
+    icon: varchar("icon", { length: 20, enum: serviceIcons }).notNull(),
+    titleEs: varchar("title_es", { length: 120 }).notNull(),
+    titleEn: varchar("title_en", { length: 120 }),
+    summaryEs: varchar("summary_es", { length: 400 }),
+    summaryEn: varchar("summary_en", { length: 400 }),
+    descriptionEs: text("description_es"),
+    descriptionEn: text("description_en"),
+    includesEs: text("includes_es")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    includesEn: text("includes_en")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    position: integer("position").notNull().default(0),
+    status: serviceStatus("status").notNull().default("draft"),
+    pending: jsonb("pending").$type<Record<string, unknown>>(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    check("services_slug_not_blank", sql`btrim(${table.slug}) <> ''`),
+    check("services_title_not_blank", sql`btrim(${table.titleEs}) <> ''`),
+    check(
+      "services_icon_known",
+      sql`${table.icon} in ('web', 'crm', 'automation', 'system')`,
+    ),
+    check(
+      "services_published_content_required",
+      sql`${table.status} <> 'published' or (nullif(btrim(${table.titleEn}), '') is not null and nullif(btrim(${table.summaryEs}), '') is not null and nullif(btrim(${table.summaryEn}), '') is not null and nullif(btrim(${table.descriptionEs}), '') is not null and nullif(btrim(${table.descriptionEn}), '') is not null and cardinality(${table.includesEs}) > 0 and cardinality(${table.includesEn}) > 0)`,
+    ),
+    index("services_status_position_idx").on(table.status, table.position),
   ],
 );
