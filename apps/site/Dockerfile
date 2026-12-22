@@ -28,10 +28,11 @@ COPY --from=prepare /app/out/full/ .
 RUN pnpm build
 
 # ---
-FROM node:${NODE_VERSION}-alpine AS runner
+# Same system as the builder: sharp ships a binary for each C library
+FROM node:${NODE_VERSION}-slim AS runner
 # Don't run production as root for security reasons
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+RUN groupadd --system --gid 1001 nodejs
+RUN useradd --system --uid 1001 --gid nodejs nextjs
 USER nextjs
 
 # Automatically leverage output traces to reduce image size
