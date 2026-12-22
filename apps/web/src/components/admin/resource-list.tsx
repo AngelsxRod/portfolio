@@ -100,7 +100,7 @@ function RowActions({
       <Button
         variant="outline"
         nativeButton={false}
-        render={<Link href={row.editHref} aria-label={`$Editar ${name}`} />}
+        render={<Link href={row.editHref} aria-label={`Editar ${name}`} />}
       >
         Editar
       </Button>
