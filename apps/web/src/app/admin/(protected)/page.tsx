@@ -22,6 +22,7 @@ import {
   getAdminEducationList,
   getAdminExperiences,
   getAdminProfile,
+  getAdminServices,
   getAdminSkills,
   getDrafts,
   getPublishedProjects,
@@ -75,6 +76,7 @@ export default async function AdminHome() {
     experience,
     education,
     certificates,
+    services,
     profile,
   ] = await Promise.all([
     settle(getDrafts()),
@@ -83,6 +85,7 @@ export default async function AdminHome() {
     settle(getAdminExperiences()),
     settle(getAdminEducationList()),
     settle(getAdminCertificates()),
+    settle(getAdminServices()),
     settle(getAdminProfile()),
   ]);
 
@@ -183,6 +186,23 @@ export default async function AdminHome() {
           status: item.status,
           updatedAt: item.updatedAt,
           href: `/admin/certificates/${item.id}/edit`,
+        })) ?? null,
+    },
+    {
+      key: "services",
+      title: "Servicios",
+      singular: "Servicio",
+      feminine: false,
+      manage: "/admin/services",
+      create: "/admin/services/new",
+      empty: "Todavía no hay servicios.",
+      entries:
+        services?.map((item) => ({
+          id: item.id,
+          label: item.titleEs,
+          status: item.status,
+          updatedAt: item.updatedAt,
+          href: `/admin/services/${item.id}/edit`,
         })) ?? null,
     },
   ];

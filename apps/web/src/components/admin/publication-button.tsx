@@ -18,7 +18,12 @@ import { toast } from "@repo/ui/components/sonner";
 import { Spinner } from "@repo/ui/components/spinner";
 
 export type PublicationResource =
-  "projects" | "skills" | "experience" | "education" | "certificates";
+  | "projects"
+  | "skills"
+  | "experience"
+  | "education"
+  | "certificates"
+  | "services";
 
 /**
  * Publica un borrador o retira un publicado. Retirar pide confirmación porque

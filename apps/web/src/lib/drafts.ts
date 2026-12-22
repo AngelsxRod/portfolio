@@ -10,6 +10,9 @@ export type DraftProject = {
   projectYear: string | null;
   projectRole: string | null;
   technologies: string[];
+  showcase: boolean;
+  showcaseSummaryEs: string | null;
+  showcaseSummaryEn: string | null;
   position: number;
   status: "draft";
   pending: null;
@@ -44,6 +47,9 @@ export type PublishedProject = Omit<
     | "projectYear"
     | "projectRole"
     | "technologies"
+    | "showcase"
+    | "showcaseSummaryEs"
+    | "showcaseSummaryEn"
     | "position"
   > | null;
   summary: string;

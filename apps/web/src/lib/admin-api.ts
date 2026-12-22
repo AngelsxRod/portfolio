@@ -7,6 +7,7 @@ import type { AdminCertificate } from "@/lib/certificates";
 import type { AdminProfile } from "@/lib/profile";
 import type { AdminEducation } from "@/lib/education";
 import type { AdminExperience } from "@/lib/experience";
+import type { AdminService } from "@/lib/services";
 import type { AdminSkill, SkillCategory } from "@/lib/skills";
 import { allPages, type Page, pageQuery, PAGE_SIZE } from "@/lib/pagination";
 
@@ -22,6 +23,7 @@ async function adminResource(
     | "experience"
     | "education"
     | "certificates"
+    | "services"
     | "profile",
   path: string,
   init: RequestInit = {},
@@ -209,6 +211,28 @@ export function getAdminCertificates() {
 }
 export function getAdminCertificate(id: string) {
   return readCertificates<AdminCertificate>(`/${encodeURIComponent(id)}`);
+}
+
+export function adminServicesApi(path: string, init: RequestInit = {}) {
+  return adminResource("services", path, init);
+}
+
+async function readServices<T>(path: string): Promise<T> {
+  const response = await adminServicesApi(path);
+  if (response.status === 401) redirect("/admin/login");
+  if (response.status === 404 || response.status === 400) notFound();
+  if (!response.ok) throw new Error("No se pudieron recuperar los servicios.");
+  return response.json() as Promise<T>;
+}
+
+export function getAdminServicesPage(page = 1, pageSize = PAGE_SIZE) {
+  return readServices<Page<AdminService>>(pageQuery(page, pageSize));
+}
+export function getAdminServices() {
+  return allPages((page, size) => getAdminServicesPage(page, size));
+}
+export function getAdminService(id: string) {
+  return readServices<AdminService>(`/${encodeURIComponent(id)}`);
 }
 
 export function adminProfileApi(path: string, init: RequestInit = {}) {

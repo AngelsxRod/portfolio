@@ -3,6 +3,7 @@ import {
   BriefcaseBusinessIcon,
   FolderKanbanIcon,
   GraduationCapIcon,
+  HandshakeIcon,
   LayoutDashboardIcon,
   SparklesIcon,
   UserRoundIcon,
@@ -41,6 +42,12 @@ export const adminNavGroups: { label: string; items: AdminNavItem[] }[] = [
     ],
   },
   {
+    label: "Sitio comercial",
+    items: [
+      { href: "/admin/services", label: "Servicios", icon: HandshakeIcon },
+    ],
+  },
+  {
     label: "Sitio",
     items: [{ href: "/admin/profile", label: "Perfil", icon: UserRoundIcon }],
   },
@@ -54,6 +61,7 @@ export const segmentLabels: Record<string, string> = {
   experience: "Experiencia",
   education: "Educación",
   certificates: "Certificados",
+  services: "Servicios",
   profile: "Perfil",
   new: "Nuevo",
   edit: "Editar",

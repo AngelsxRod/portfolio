@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@repo/ui/components/button";
 import { Input } from "@repo/ui/components/input";
+import { Switch } from "@repo/ui/components/switch";
 import { Textarea } from "@repo/ui/components/textarea";
 import { FieldGroup } from "@repo/ui/components/field";
 import { Alert, AlertTitle, AlertDescription } from "@repo/ui/components/alert";
@@ -20,11 +21,12 @@ import { TagInput } from "@/components/admin/tag-input";
 import { DiscardPendingButton } from "@/components/admin/discard-pending-button";
 import {
   applyServerErrors,
-  lengthMessage,
   notifySessionExpired,
   optionalUrl,
   positionField,
   requiredText,
+  slugField,
+  suggestSlug,
 } from "@/lib/form";
 import type {
   DraftProject,
@@ -39,17 +41,6 @@ import {
   useProjectImages,
 } from "./project-images";
 
-function suggestSlug(title: string) {
-  return title
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 160)
-    .replace(/-$/, "");
-}
-
 function technologyList(value: string) {
   return value
     .split(",")
@@ -59,15 +50,7 @@ function technologyList(value: string) {
 
 const schema = z.object({
   title: requiredText(200),
-  slug: z
-    .string()
-    .trim()
-    .min(1, lengthMessage(1, 160))
-    .max(160, lengthMessage(1, 160))
-    .regex(
-      /^[a-z0-9]+(-[a-z0-9]+)*$/,
-      "Usa letras minúsculas, números y guiones entre palabras.",
-    ),
+  slug: slugField,
   summary: z.string().trim().max(1000, "Usa hasta 1.000 caracteres."),
   description: z.string().trim().max(50000, "Usa hasta 50.000 caracteres."),
   demoUrl: optionalUrl,
@@ -87,6 +70,9 @@ const schema = z.object({
     else if (new Set(items).size !== items.length)
       ctx.addIssue({ code: "custom", message: "No repitas tecnologías." });
   }),
+  showcase: z.boolean(),
+  showcaseSummaryEs: z.string().trim().max(600, "Usa hasta 600 caracteres."),
+  showcaseSummaryEn: z.string().trim().max(600, "Usa hasta 600 caracteres."),
   position: positionField,
   ...imagesShape,
 });
@@ -116,6 +102,9 @@ function textValues(
     projectYear: source?.projectYear ?? "",
     projectRole: source?.projectRole ?? "",
     technologies: source?.technologies.join(", ") ?? "",
+    showcase: source?.showcase ?? false,
+    showcaseSummaryEs: source?.showcaseSummaryEs ?? "",
+    showcaseSummaryEn: source?.showcaseSummaryEn ?? "",
     position: String(source?.position ?? 0),
   };
 }
@@ -174,6 +163,9 @@ function DraftFormBody({
       projectYear: values.projectYear,
       projectRole: values.projectRole,
       technologies: technologyList(values.technologies),
+      showcase: values.showcase,
+      showcaseSummaryEs: values.showcaseSummaryEs,
+      showcaseSummaryEn: values.showcaseSummaryEn,
       position: Number(values.position),
     };
     try {
@@ -463,6 +455,53 @@ function DraftFormBody({
                     onChange={(next) => field.onChange(next.join(", "))}
                     suggestions={suggestions}
                     disabled={field.disabled}
+                  />
+                )}
+              </FormField>
+            </FieldGroup>
+          </FormSection>
+          <FormSection
+            title="Caso de éxito"
+            description="Cómo se presenta el proyecto a posibles clientes en el sitio comercial. No aparece en el portafolio."
+          >
+            <FieldGroup>
+              <FormField
+                control={form.control}
+                name="showcase"
+                label="Mostrar en el sitio comercial"
+                description="Para publicarlo como caso necesitas el resumen comercial en los dos idiomas."
+              >
+                {({ field: { value, onChange, ...field }, control }) => (
+                  <Switch
+                    {...field}
+                    {...control}
+                    checked={value}
+                    onCheckedChange={onChange}
+                  />
+                )}
+              </FormField>
+              <FormField
+                control={form.control}
+                name="showcaseSummaryEs"
+                label="Resumen comercial en español"
+                description="Qué necesitaba el cliente y qué obtuvo, sin términos técnicos."
+              >
+                {({ field, control }) => (
+                  <Textarea {...field} {...control} rows={4} maxLength={600} />
+                )}
+              </FormField>
+              <FormField
+                control={form.control}
+                name="showcaseSummaryEn"
+                label="Resumen comercial en inglés"
+              >
+                {({ field, control }) => (
+                  <Textarea
+                    {...field}
+                    {...control}
+                    rows={4}
+                    maxLength={600}
+                    lang="en"
                   />
                 )}
               </FormField>
