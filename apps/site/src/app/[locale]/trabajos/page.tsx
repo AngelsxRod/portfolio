@@ -64,6 +64,7 @@ export default async function WorkPage({
                 >
                   <CaseImage
                     image={image}
+                    sizes="(min-width: 768px) 60vw, 100vw"
                     decorative
                     priority={index === 0}
                     className="h-[clamp(13.75rem,34vw,28.75rem)]"

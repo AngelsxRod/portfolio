@@ -1,7 +1,13 @@
+import sharp from "sharp";
 import { apiUrl } from "@/lib/config";
+import { mediaWidth } from "@/lib/media-width";
 
+/**
+ * Captura publicada, reducida a WebP. No se guarda en ninguna caché: si la
+ * imagen se retira en el panel, deja de verse en la siguiente visita.
+ */
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ mediaId: string }> },
 ) {
   const { mediaId } = await context.params;
@@ -20,10 +26,15 @@ export async function GET(
         status: response.status,
         headers: { "Cache-Control": "no-store" },
       });
-    return new Response(response.body, {
+    const width =
+      Number(new URL(request.url).searchParams.get("w")) || Infinity;
+    const image = await sharp(await response.arrayBuffer())
+      .resize({ width: mediaWidth(width), withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer();
+    return new Response(new Uint8Array(image), {
       headers: {
-        "Content-Type":
-          response.headers.get("content-type") ?? "application/octet-stream",
+        "Content-Type": "image/webp",
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
       },

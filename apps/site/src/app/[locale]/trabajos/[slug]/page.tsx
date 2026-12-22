@@ -55,12 +55,19 @@ export default async function CasePage({ params }: Props) {
           aria-label={t("screens")}
           className="wrap relative mt-[calc(-1*clamp(5rem,12vw,10.625rem))] pb-[clamp(3.5rem,7vw,6.25rem)]"
         >
-          <CaseImage image={main} priority />
+          <CaseImage
+            image={main}
+            sizes="(min-width: 1296px) 1296px, 100vw"
+            priority
+          />
           {screens.length > 0 && (
             <ul className="mt-5 grid gap-5 md:grid-cols-2">
               {screens.map((image) => (
                 <li key={image.id} className="min-w-0">
-                  <CaseImage image={image} />
+                  <CaseImage
+                    image={image}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                  />
                 </li>
               ))}
             </ul>

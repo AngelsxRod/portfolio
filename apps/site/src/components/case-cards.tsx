@@ -36,6 +36,7 @@ export function CaseCards({
               {image && (
                 <CaseImage
                   image={image}
+                  sizes="(min-width: 768px) 45vw, 100vw"
                   decorative
                   priority={featureFirst}
                   className={
