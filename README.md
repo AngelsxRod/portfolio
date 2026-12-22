@@ -5,6 +5,7 @@ Monorepo con Turborepo y pnpm, creado a partir del ejemplo `with-docker`.
 ## Estructura
 
 - `apps/web`: aplicación Next.js (puerto 3000).
+- `apps/site`: sitio comercial Next.js (puerto 3002); variables en `apps/site/.env.example`.
 - `apps/api`: API NestJS con Fastify (puerto 3001).
 - `packages/ui`, `logger`, `eslint-config`, `typescript-config` y `jest-presets`: paquetes compartidos.
 
@@ -67,11 +68,14 @@ El formulario de `/contacto` usa Cloudflare Turnstile (`@marsidev/react-turnstil
 
 **Resend.** `ContactMailer` (`apps/api/src/contact/contact.ts`) envía el mensaje con Resend, con `replyTo` hacia quien escribió. Necesita `RESEND_API_KEY` (una clave de acceso de envío), `CONTACT_TO_EMAIL` (destino) y `CONTACT_FROM_EMAIL` (remitente con un dominio verificado en Resend, por ejemplo `Portafolio <contacto@kaled.dev>`) en `portfolio-api`. Sin ellas la API responde `503` y ningún mensaje se pierde en silencio.
 
+Para revisar el diseño de los correos sin enviarlos: `pnpm --filter api build && pnpm --filter api emails:preview` guarda cada uno como HTML en `apps/api/dist/emails`. Las imágenes salen de `http://localhost:3002`, así que el sitio debe estar encendido.
+
 ## Despliegue en Vercel
 
-El repositorio está vinculado a dos proyectos Vercel: `portfolio-web` (directorio raíz `apps/web`, preset Next.js) y `portfolio-api` (directorio raíz `apps/api`, preset NestJS). Ambos usan Node.js 24 y se despliegan desde `main`.
+El repositorio está vinculado a tres proyectos Vercel: `portfolio-site` (`apps/site`, Next.js, `kaled.dev`), `portfolio-web` (`apps/web`, Next.js, `portafolio.kaled.dev`) y `portfolio-api` (`apps/api`, NestJS, `api.kaled.dev`). Todos usan Node.js 24 y se despliegan desde `main`.
 
 - `portfolio-web` necesita `API_URL` con la URL pública de `portfolio-api`.
+- `portfolio-site` necesita `API_URL`, `SITE_ORIGIN`, `PORTFOLIO_URL`, `TURNSTILE_SITE_KEY` y, si se quiere el botón, `WHATSAPP_NUMBER`. `SITE_ORIGIN` debe ser igual en `portfolio-api`.
 - `portfolio-api` necesita `DATABASE_URL` con la conexión de PostgreSQL del entorno correspondiente.
 - Las migraciones de Drizzle se aplican explícitamente con `pnpm --filter api db:migrate` usando la conexión de destino; el despliegue no modifica el esquema automáticamente.
 

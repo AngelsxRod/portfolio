@@ -9,6 +9,7 @@ El repositorio tiene una web Next.js, una API NestJS con Fastify, PostgreSQL con
 | Módulo            | Responsabilidad                                                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web`        | Presentar el portafolio público y el panel administrativo. Los formularios envían datos a la API; la web no accede directamente a PostgreSQL. |
+| `apps/site`       | Presentar el sitio comercial `kaled.dev`. Solo lee contenido publicado de la API y reenvía el formulario de contacto; no tiene panel.         |
 | `apps/api`        | Exponer rutas con NestJS y Fastify; validar entradas, autenticar, autorizar, aplicar reglas de publicación y leer o escribir contenido.       |
 | `apps/api/src/db` | Definir el esquema y las consultas con Drizzle. Las migraciones son la fuente de cambios de estructura.                                       |
 | `packages/ui`     | Componentes visuales reutilizables sin reglas del dominio ni acceso a datos.                                                                  |
@@ -104,6 +105,24 @@ La web muestra la educación como carpeta de archivos en `/educacion` (con estad
 La tabla `certificates` guarda `id` (UUID), `name` (1–160 caracteres) y `issuer` (1–120), `issue_date` (`date`, siempre el día 1: la API recibe y devuelve `AAAA-MM`, años 1900–2099), `verification_url` (opcional, HTTP o HTTPS sin credenciales, hasta 2.048 caracteres; `null` si queda vacío), `description` (texto plano opcional de hasta 2.000), `position`, `status` (`draft` o `published`) y fechas de creación y actualización. Restricciones en base de datos: nombre, emisor, URL y descripción no vacíos e índice por estado y posición. Obligatorios: nombre, emisor y fecha de emisión. Por decisión del usuario esta entrega **no incluye archivos** (PDF o imagen): quedan como entrega posterior y, si se añaden, deberán seguir el ADR 0003 de medios.
 
 Las rutas privadas son `GET` y `POST /admin/certificates`, `GET` y `PUT /admin/certificates/:id`, y `POST /admin/certificates/:id/publish` y `/unpublish`, con las mismas reglas que experiencia y educación (sesión, `WEB_ORIGIN` exacto en escrituras, estado fijado por el servidor, campos desconocidos rechazados, `400` con `fields`, `PUT` solo sobre borradores y UUID mal formado `400`). `GET /certificates` es público, devuelve solo `id`, `name`, `issuer`, `issueDate`, `verificationUrl`, `description` y `position` de los publicados, ordenados por posición, emisión descendente e ID, con `no-store`. `/educacion` muestra los certificados en la carpeta `certificados/` con el enlace «Verificar ↗» (`target="_blank"`, `rel="noopener noreferrer"`) y el panel gestiona los registros en `/admin/certificates`.
+
+## Servicios y casos del sitio comercial
+
+Decisión en `docs/adr/0005-sitio-comercial.md`. La tabla `services` (migración 0015) guarda `slug` único, `icon` (`web`, `crm`, `automation` o `system`), y en español e inglés (`…Es`, `…En`): título (1–120), resumen (hasta 400), descripción Markdown (hasta 10.000) y «qué incluye» (hasta 12 puntos de 1–160, sin repetir), además de `position`, `status`, `pending` y fechas. Un borrador solo exige slug, icono y título en español; publicar exige todo en ambos idiomas, también por restricción de la base.
+
+Las rutas privadas son `GET` y `POST /admin/services`, `GET` y `PUT /admin/services/:id`, y `POST /admin/services/:id/publish`, `/discard` y `/unpublish`, con las mismas reglas que experiencia. `GET /services` y `GET /services/:slug` son públicos, con `no-store`, y no incluyen estado, fechas ni `pending`. El panel los gestiona en `/admin/services`. `pnpm --filter api db:seed-services` crea los cuatro servicios iniciales como borradores y no modifica los existentes.
+
+Los proyectos tienen `showcase`, `showcaseSummaryEs` y `showcaseSummaryEn` (hasta 600 caracteres), que siguen el flujo `pending`. Publicar un proyecto con `showcase` activo exige ambos resúmenes. `GET /projects/showcase` devuelve solo los publicados y marcados, con sus textos comerciales e imágenes; las demás rutas públicas de proyectos omiten esos campos. El slug `showcase` está reservado.
+
+### Frontend `apps/site`
+
+Next.js con `next-intl` (`/es` y `/en`, mismos slugs) en el puerto 3002. Las páginas son Server Components que leen `GET /services` y `GET /projects/showcase` por petición y sin caché (`src/lib/content.ts`): al retirar un contenido desaparece en el acto. Si la API falla, las páginas que dependen de ese contenido muestran el error y las demás siguen funcionando. Los textos fijos están en `messages/{es,en}.json`; la marca, en `apps/site/DESIGN.md` y `src/styles/site.css`, que redefine las variables de shadcn/ui sin tocar angel.os.
+
+`POST /contact` acepta el `WEB_ORIGIN` del portafolio o el `SITE_ORIGIN` del sitio comercial (`requireContactOrigin`); ninguna otra ruta acepta `SITE_ORIGIN`. El campo opcional `service` (una línea, hasta 120 caracteres) va en el asunto y el cuerpo del correo. No se guardan contactos.
+
+Los correos se diseñan con React Email en `apps/api/src/contact/emails`. `contact-request.tsx` es el aviso para Kaled, con versión de texto. `contact-confirmation.tsx` es la confirmación para quien escribió, en el idioma del campo opcional `locale` (`es` o `en`). Solo se envía si la solicitud viene de `SITE_ORIGIN`, y no repite nombre, servicio ni mensaje, para que el formulario no sirva para enviar textos ajenos a terceros. Si falla, se registra y la solicitud se acepta igual.
+
+Variables del sitio: `API_URL`, `SITE_ORIGIN` (mismo valor en la API; también arma las URL absolutas), `PORTFOLIO_URL`, `WHATSAPP_NUMBER` (código de país y número; vacío oculta los botones) y `TURNSTILE_SITE_KEY`. `robots.txt` bloquea las vistas previas de Vercel.
 
 ## Perfil
 

@@ -15,8 +15,10 @@ If a `.codegraph/` directory exists at the repository root, use CodeGraph before
 - Add missing components with `pnpm dlx shadcn@canary add <component> -c apps/web`; keep shared components in `packages/ui/src/components`.
 - Use Tailwind CSS v4 and the theme tokens in `packages/ui/src/styles/globals.css` for styling.
 - Never use native date controls (`type="date"`, `type="month"`). Use the shadcn `Calendar` with `Popover`; `@repo/ui/components/month-picker` covers month/year values.
-- Build every form with React Hook Form, a Zod schema (`zodResolver`) and `FormField` from `apps/web/src/components/form-field.tsx` (`Controller` + shadcn `Field`). Map API `fields` errors with `applyServerErrors` in `apps/web/src/lib/form.ts`.
+- Build every form with React Hook Form, a Zod schema (`zodResolver`) and `FormField` from `@repo/ui/components/form-field` (`Controller` + shadcn `Field`). Map API `fields` errors with `applyServerErrors` from `@repo/ui/lib/form`.
 - Keep semantic HTML for page structure and accessibility; do not duplicate an available shadcn/ui component with a custom control.
+
+- `apps/web` is the angel.os portfolio and admin panel (`DESIGN.md`); `apps/site` is the commercial site with its own brand (`apps/site/DESIGN.md`). Never mix their tokens, logos or fonts.
 
 ## Portfolio CMS
 

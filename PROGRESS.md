@@ -4,9 +4,9 @@ Este archivo registra el trabajo **verificado** del portafolio y su CMS. Actual�
 
 ## Estado actual
 
-- **Etapa activa:** ninguna; la etapa 14 (internacionalización es/en del sitio público) quedó completa el 2026-11-23, con la verificación manual móvil pendiente.
+- **Etapa activa:** 18 (lanzamiento y cambio de dominio). Cada paso en producción, Vercel o DNS se confirma antes con el usuario. Las etapas 15, 16 y 17 quedaron completas el 2026-12-21.
 - **Última revisión:** 2026-11-17 (rediseño «angel.os» del sitio público).
-- **Siguiente entrega:** ninguna definida. Pendientes: el archivo opcional de certificados, completar desde el panel el perfil (presentación real y título profesional) y los tipos de proyecto, y decidir si se añade un campo de contexto o empresa para filtrar proyectos (p. ej. «En Bold»).
+- **Siguiente entrega:** cambio de dominio (18). Para el sitio comercial faltan el número de WhatsApp, publicar los cuatro servicios y marcar los trabajos como casos desde el panel. Antes de desplegar hay que aplicar la migración 0015 en producción. Otros pendientes: el archivo opcional de certificados, completar desde el panel el perfil (presentación real y título profesional) y los tipos de proyecto, y decidir si se añade un campo de contexto o empresa para filtrar proyectos (p. ej. «En Bold»).
 
 ### Base disponible
 
@@ -335,6 +335,56 @@ Decisión en `docs/adr/0004-internacionalizacion.md`: solo la interfaz pública,
 
 **Pendientes:** no se probó a 375 px ni con movimiento reducido el selector de idioma ni los textos más largos en inglés; el contenido del CMS y los errores de la API siguen en español (ver ADR 0004); la ruta de la imagen para compartir (`/[locale]/opengraph-image-<hash>`) no se verificó con el trazado de la fuente en `standalone`.
 
+### 15. Marca del sitio comercial — completada (2026-12-21)
+
+- [x] Elegir la dirección visual: corporativa y sobria (2026-12-21).
+- [x] Primera propuesta: logo, paleta con contraste AA y tipografía, documentados en `apps/site/DESIGN.md`, con lámina en `apps/site/design/`.
+- [x] Segunda propuesta en grafito y blanco, con prototipo de inicio, servicio y cotización en Claude Design.
+- [x] Tercera ronda: tres opciones de logo y color con más presencia (A grafito y azul eléctrico, B azul noche y celeste, C vino y rosa claro), con el prototipo completo de cada una.
+- [x] El usuario eligió el logo B (barra y dos cuartos de círculo) con la paleta A (grafito y azul eléctrico) y pidió un sitio de varias páginas, no una landing (2026-12-21). Prototipo: inicio, servicios (índice y cuatro detalles), trabajos (índice y cuatro detalles), cómo trabajo, sobre mí y contacto.
+- [x] Pasar la versión aprobada a `public/brand`, `DESIGN.md` y la lámina.
+- [x] Aprobación del usuario (pidió construir el prototipo).
+
+**Criterio de cierre:** el usuario aprueba logo y paleta. Los assets actuales quedan solo en el portafolio.
+
+### 16. Servicios y casos en la API y el panel — completada (2026-12-21)
+
+- [x] Tabla `services` y campos de caso en `projects` (migración aditiva 0015).
+- [x] Rutas privadas y públicas de servicios, y `GET /projects/showcase`.
+- [x] Sección «Servicios» y campos «Caso de éxito» en el panel.
+- [x] Cuatro servicios redactados en ambos idiomas como borradores (`db:seed-services`).
+
+**Decisiones:** ver ADR 0005. Sin precios; Zoho CRM es el único CRM que se nombra. El guardado de Experiencia y Servicios comparte `lib/resource-mutation.ts`.
+
+**Verificación:** 308 pruebas de API con PostgreSQL temporal migrado, 65 pruebas web, formato, lint, tipos y build. En navegador, sobre la compilación de producción local: borrador incompleto guardado con slug sugerido y publicación rechazada con sus motivos; servicio completo publicado y visible en `GET /services`; proyecto marcado y publicado como caso; listado a 1024 y 375 px. En la base local se aplicó la migración y se crearon los borradores. Pendiente: producción.
+
+### 17. Sitio comercial `apps/site` — completada (2026-12-21)
+
+- [x] Inicio, servicios, trabajos, cómo trabajo, sobre mí, contacto y privacidad en español e inglés.
+- [x] WhatsApp y formulario con `SITE_ORIGIN` aceptado solo en `/contact`.
+- [x] SEO, Docker y variables.
+
+**Decisiones:** los slugs son iguales en ambos idiomas. El detalle de un trabajo muestra el resumen comercial, las capturas y el enlace; «Sobre el proyecto» y «Qué incluye» del prototipo se omiten porque el modelo no tiene esos textos en ambos idiomas. Sin `WHATSAPP_NUMBER` los botones se ocultan. `FormField` y `applyServerErrors` viven en `packages/ui`.
+
+**Verificación:** `pnpm check` con PostgreSQL temporal migrado (315 pruebas de API, 65 de web y 17 del sitio) e imagen Docker. En navegador, sobre la compilación `standalone` y una base temporal: formulario enviado con correo simulado y claves de prueba de Turnstile, servicio en el asunto; 20 rutas a 375, 768, 900 y 1440 px sin desborde; menú con teclado; contenido retirado con `404` y fuera del mapa del sitio; páginas sin contenido y con la API caída.
+
+**Pendientes:** foto opcional en «Sobre mí»; correo y Turnstile reales; las promesas de «Cómo trabajo» y el aviso de privacidad deben ser revisados por el usuario.
+
+#### Ajuste: imágenes y correos (2026-12-21)
+
+- [x] Nueve escenas 3D propias, hechas con las piezas del logo, en portada, servicios, cabeceras, cierre y páginas de error.
+- [x] Correos con React Email: aviso con botones de correo y WhatsApp, y confirmación al cliente en español o inglés.
+- [x] Verificado: `pnpm check` con PostgreSQL temporal (API 318, web 65, sitio 17 pruebas); envío del formulario contra un Resend simulado con los dos correos recibidos; sin desborde horizontal ni imágenes rotas en 10 rutas, 2 idiomas y 6 anchos.
+- [ ] Ver los correos en Gmail con un envío real, al lanzar.
+
+Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado en Resend y la API de producción ya tiene las variables de Resend y Turnstile. Faltan `SITE_ORIGIN`, el proyecto `portfolio-site` y `portafolio.kaled.dev`.
+
+### 18. Lanzamiento y cambio de dominio
+
+- [ ] Migración en producción y despliegue de API y panel.
+- [ ] Portafolio y panel en `portafolio.kaled.dev`; sitio comercial en `kaled.dev`.
+- [ ] Redirecciones de las rutas anteriores.
+
 ## Registro de entregas
 
 | Fecha      | Etapa     | Resultado                                                                                                                             | Verificación                                                                                                                                                                                  | Pendientes                                                                                                   |
@@ -405,6 +455,8 @@ Decisión en `docs/adr/0004-internacionalizacion.md`: solo la interfaz pública,
 | 2026-11-22 | APIs web modernas            | Guías de Modern Web Guidance: IME seguro en etiquetas, prioridad de imágenes, transición miniatura → detalle, menú con Popover API, Trayectoria con Accordion y `hidden="until-found"`, `text-wrap` y arrastre sin render por movimiento.                                                                                                                                                                                                                                                                      | 49 pruebas web, lint, tsc, Prettier y build; Chrome local a 1440 px (menú, transición, arrastre y acordeón); Chrome sin interfaz a 375 px y con movimiento reducido.               | Probar en Firefox y Safari.                                                                                                                         |
 | 2026-11-23 | Avatar con vida              | Avatar interactivo (ojos que siguen el cursor, parpadeo, clic con confeti), mascota con globos por página, sesión en la barra y el arranque, y expresiones en errores, 404 y envío del formulario.                                                                                                                                                                                                                                                                                                             | 62 pruebas web, `tsc` y `eslint`; Chrome local a 1440 px.                                                                                                                          | Probar el estado «enviado» con un correo real y revisar en móvil.                                                                                   |
 | 2026-11-23 | 14                           | Sitio público en español e inglés con `next-intl`, prefijo de idioma, selector ES/EN, metadatos hreflang y formulario localizado.                                                                                                                                                                                                                                                                                                                                                                              | 65 pruebas web, tipos, lint, formato y `next build --webpack`; build en producción: redirecciones, `lang`, hreflang, 404 y admin/API sin proxy.                                    | Probar a 375 px y con movimiento reducido; contenido del CMS y errores de la API siguen en español.                                                 |
+| 2026-12-21 | 16                           | Servicios bilingües y proyectos como casos de éxito en la API y el panel, con cuatro servicios en borrador.                                                                                                                                                                                                                                                                                                                                                                                                    | 308 pruebas de API, 65 web, lint, formato y build; flujo completo en navegador local.                                                                                              | Aplicar la migración 0015 en producción antes de desplegar.                                                                                         |
+| 2026-12-21 | 15 y 17                      | Marca Kaled definitiva y sitio comercial `apps/site` de varias páginas en español e inglés.                                                                                                                                                                                                                                                                                                                                                                                                                    | `pnpm check` con PostgreSQL temporal, imagen Docker y recorrido en navegador (detalle en la etapa 17).                                                                             | Número de WhatsApp, publicar servicios y casos, y etapa 18.                                                                                         |
 
 ## Reglas para futuras sesiones
 
