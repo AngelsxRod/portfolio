@@ -1,10 +1,12 @@
-import { Button, Column, Row, Section, Text } from "react-email";
+import { createElement as h } from "react";
+import { Button, Column, Section, Text } from "react-email";
 import {
   button,
   color,
   EmailLayout,
   heading,
   paragraph,
+  row,
   serif,
 } from "./layout.js";
 
@@ -65,23 +67,30 @@ export function ContactConfirmationEmail({
   site: string;
 }) {
   const t = copy[locale];
-  return (
-    <EmailLayout
-      lang={locale}
-      preview={t.preview}
-      site={site}
-      title={t.subject}
-      intro={t.intro}
-      image={`${site}/brand/email/contacto.jpg`}
-      footer={t.footer}
-    >
-      <h2 style={{ ...heading, margin: "0 0 12px", fontSize: "24px" }}>
-        {t.next}
-      </h2>
-      {t.steps.map(([title, text], index) => (
-        <Row key={title} style={{ borderTop: `1px solid ${color.line}` }}>
-          <Column
-            style={{
+  return h(
+    EmailLayout,
+    {
+      lang: locale,
+      preview: t.preview,
+      site,
+      title: t.subject,
+      intro: t.intro,
+      image: `${site}/brand/email/contacto.jpg`,
+      footer: t.footer,
+    },
+    h(
+      "h2",
+      { style: { ...heading, margin: "0 0 12px", fontSize: "24px" } },
+      t.next,
+    ),
+    t.steps.map(([title, text], index) =>
+      row(
+        title,
+        { borderTop: `1px solid ${color.line}` },
+        h(
+          Column,
+          {
+            style: {
               width: "48px",
               padding: "16px 0",
               fontFamily: serif,
@@ -89,28 +98,37 @@ export function ContactConfirmationEmail({
               lineHeight: "1",
               color: color.blue,
               verticalAlign: "top",
-            }}
-          >
-            {index + 1}
-          </Column>
-          <Column style={{ padding: "16px 0" }}>
-            <Text style={{ ...paragraph, margin: "0", fontWeight: 600 }}>
-              {title}
-            </Text>
-            <Text style={{ ...paragraph, margin: "0", color: color.soft }}>
-              {text}
-            </Text>
-          </Column>
-        </Row>
-      ))}
-      <Section
-        style={{ borderTop: `1px solid ${color.line}`, paddingTop: "24px" }}
-      >
-        <Text style={paragraph}>{t.more}</Text>
-        <Button href={`${site}/${locale}/trabajos`} style={button}>
-          {t.button}
-        </Button>
-      </Section>
-    </EmailLayout>
+            },
+          },
+          index + 1,
+        ),
+        h(
+          Column,
+          { style: { padding: "16px 0" } },
+          h(
+            Text,
+            { style: { ...paragraph, margin: "0", fontWeight: 600 } },
+            title,
+          ),
+          h(
+            Text,
+            { style: { ...paragraph, margin: "0", color: color.soft } },
+            text,
+          ),
+        ),
+      ),
+    ),
+    h(
+      Section,
+      {
+        style: { borderTop: `1px solid ${color.line}`, paddingTop: "24px" },
+      },
+      h(Text, { style: paragraph }, t.more),
+      h(
+        Button,
+        { href: `${site}/${locale}/trabajos`, style: button },
+        t.button,
+      ),
+    ),
   );
 }
