@@ -384,9 +384,12 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [x] Migración 0015 en producción, cuatro servicios cargados como borradores y despliegue de API y panel (2026-12-22).
 - [x] Portafolio y panel en `portafolio.kaled.dev` (registro A en Cloudflare, sin proxy), con `WEB_ORIGIN` y `SITE_ORIGIN` nuevos. Verificado: páginas, certificado, login que rechaza una clave falsa y Turnstile sin error de dominio.
 - [x] Proyecto `portfolio-site` desplegado en su URL de Vercel, con las redirecciones de rutas anteriores en `next.config.js`.
-- [ ] El usuario publica los servicios y marca los trabajos en el panel.
-- [ ] Mover `kaled.dev` y `www` de `portfolio-web` a `portfolio-site` y comprobar las redirecciones.
-- [ ] Número de WhatsApp (`WHATSAPP_NUMBER`) y un correo real desde cada sitio.
+- [x] Cuatro servicios y tres casos (R&R Asociados, El Master y Lourdes Gómez) publicados desde el panel con la aprobación del usuario.
+- [x] `kaled.dev` y `www` movidos a `portfolio-site`. Verificado en producción: 30 páginas en dos idiomas, redirecciones de rutas anteriores, sitemap, certificados, orígenes del formulario y 64 combinaciones de página y ancho sin desborde.
+- [x] Las capturas de los trabajos se reducen a WebP en el servidor (de 1 MB a menos de 50 KB) y siguen sin caché, para que retirarlas tenga efecto inmediato.
+- [ ] Número de WhatsApp (`WHATSAPP_NUMBER`).
+- [ ] Un correo real desde cada sitio.
+- [ ] Pasar las redirecciones de temporales a permanentes cuando todo lleve unos días estable.
 
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 
