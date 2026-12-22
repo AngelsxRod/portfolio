@@ -10,7 +10,7 @@ import { osFontClasses } from "@/lib/os/fonts";
 
 export const metadata: Metadata = {
   // Base de las URL absolutas de la imagen para compartir y los iconos.
-  metadataBase: new URL("https://kaled.dev"),
+  metadataBase: new URL("https://portafolio.kaled.dev"),
   title: "Portafolio | Proyectos",
   description: "Proyectos publicados y procesos documentados.",
 };

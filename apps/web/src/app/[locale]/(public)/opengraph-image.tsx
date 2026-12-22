@@ -6,7 +6,7 @@ import { BRAND_COLORS, markSvg } from "@/lib/os/brand";
 import { getPublicProfile } from "@/lib/public-profile";
 
 // Neutro en idioma: la imagen es la misma marca en todos los idiomas.
-export const alt = "angel.os · kaled.dev";
+export const alt = "angel.os · portafolio.kaled.dev";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -73,7 +73,9 @@ export default async function OpenGraphImage({
           <div style={{ fontSize: 34, color: "#c9c6bf", maxWidth: 680 }}>
             {text}
           </div>
-          <div style={{ fontSize: 30, color: orange }}>kaled.dev</div>
+          <div style={{ fontSize: 30, color: orange }}>
+            portafolio.kaled.dev
+          </div>
         </div>
       </div>
       <div style={{ height: 28, background: lime, display: "flex" }} />
