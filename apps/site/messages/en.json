@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "siteDescription": "Websites, Zoho CRM integration, automation and custom systems for companies in Guatemala.",
+    "homeTitle": "Websites, Zoho CRM and systems for your business"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "home": "Kaled, home",
+    "quote": "Request a quote",
+    "whatsapp": "Message me on WhatsApp",
+    "newTab": "(opens in a new tab)",
+    "language": "Language"
+  },
+  "nav": {
+    "services": "Services",
+    "work": "Work",
+    "process": "How I work",
+    "about": "About me",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "footer": {
+    "services": "Services",
+    "site": "Site",
+    "contact": "Contact",
+    "portfolio": "Technical portfolio",
+    "location": "Guatemala"
+  },
+  "home": {
+    "title": "Your business technology, in order",
+    "intro": "I'm Kaled. I design websites, integrate Zoho CRM and build systems for companies in Guatemala. You work directly with me from start to finish.",
+    "seeServices": "See services",
+    "workLabel": "Recent work",
+    "allWork": "See all work",
+    "servicesTitle": "How I can help you",
+    "personTitle": "One person answers for your project",
+    "personText": "You talk to the person building your project, so nothing gets lost along the way and decisions are made with you.",
+    "meet": "Meet Kaled",
+    "seeProcess": "See how I work"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Start with just one or combine them. If you are not sure which one you need, tell me the problem and we will work it out together.",
+    "description": "Websites, Zoho CRM integration, automation with artificial intelligence and custom systems.",
+    "list": "List of services",
+    "all": "All services",
+    "includes": "What is included",
+    "next": "Next service",
+    "builtSites": "Work I have built",
+    "empty": "I am updating this list. In the meantime, tell me what you need and I will let you know if I can help."
+  },
+  "work": {
+    "title": "Work",
+    "intro": "Live websites you can visit. Each one answers what that business needed to show.",
+    "description": "Live websites for businesses and professionals, with screenshots and a link to visit them.",
+    "list": "Projects",
+    "all": "All work",
+    "see": "See the project",
+    "seeNamed": "See the project {name}",
+    "screens": "Project screens",
+    "visit": "Visit the website",
+    "next": "Next project",
+    "closing": "Want something like this for your business?",
+    "empty": "I am preparing the work I will show here. If you would like to see examples, write to me and I will share them."
+  },
+  "process": {
+    "title": "How I work",
+    "intro": "Four steps, always with me. You know what comes next and what it costs before we start.",
+    "description": "A conversation, a written proposal, progress in stages and support on delivery.",
+    "steps": "Steps",
+    "step1Title": "We talk",
+    "step1Text": "You tell me what you need and how you work today. If I cannot help, I will tell you right then.",
+    "step2Title": "I send you a proposal",
+    "step2Text": "You receive the scope and price in writing before we start. Nothing begins until you approve it.",
+    "step3Title": "I build in stages",
+    "step3Text": "You see progress as it happens and we correct things in time, not at the end.",
+    "step4Title": "I deliver and support you",
+    "step4Text": "I show you how to use it and we make the initial adjustments.",
+    "faqTitle": "Frequently asked questions",
+    "faq1Title": "How much does it cost?",
+    "faq1Text": "It depends on what you need. We talk first, then I send you a proposal with the price in writing, with no obligation.",
+    "faq2Title": "Do I need to know about technology?",
+    "faq2Text": "No. I explain the options in plain words and you decide based on your business.",
+    "faq3Title": "Can you work with what I already have?",
+    "faq3Text": "Yes, I start by reviewing it. If it can be used, we improve it instead of starting over."
+  },
+  "about": {
+    "title": "I'm Kaled, and I work with you from start to finish",
+    "intro": "Angel Kaled Rodriguez, developer in Guatemala.",
+    "expectTitle": "What you can expect from me",
+    "p1": "I help businesses put their technology in order: the website where people find them, the CRM where they follow up on sales and the systems they work with every day.",
+    "p2": "You talk to the person building your project, so nothing gets lost along the way. I explain the options in plain words and decisions are made with you.",
+    "p3": "If you are interested in the technical side, I have a separate portfolio with more detail.",
+    "seeWork": "See work"
+  },
+  "closing": {
+    "title": "Tell me what you want to solve",
+    "text": "A short description is enough for me to tell you whether I can help and how we would start."
+  },
+  "contact": {
+    "title": "Request your quote",
+    "intro": "Tell me the basics. I will reply by email with questions or the next steps.",
+    "description": "Request a quote for your website, Zoho CRM, automation or custom system.",
+    "chatTitle": "Would you rather chat?",
+    "chatText": "Message me directly and we will see if I can help.",
+    "privacyNote": "I only use your details to reply to you.",
+    "privacyLink": "Read the privacy notice"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "service": "Service (optional)",
+    "serviceUnknown": "I don't know yet",
+    "message": "What do you want to solve?",
+    "send": "Request a quote",
+    "sending": "Sending…",
+    "sentTitle": "I received your request",
+    "sentText": "I will reply to the email address you entered.",
+    "sentAgain": "Send another request",
+    "unavailableTitle": "The form is not available",
+    "unavailableText": "Your request cannot be sent right now. Please try again later.",
+    "unavailableChat": "The form cannot be used right now. Message me on WhatsApp and I will reply there.",
+    "failed": "Your request could not be sent. Please try again.",
+    "review": "Check the highlighted fields.",
+    "network": "You are offline. Check your connection and try again.",
+    "validation": {
+      "length": "Use between {min} and {max} characters.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number with 8 to 15 digits.",
+      "verification": "Complete the verification."
+    }
+  },
+  "whatsapp": {
+    "general": "Hi Kaled, I would like to request a quote.",
+    "service": "Hi Kaled, I am interested in the “{service}” service."
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "intro": "What data I receive through this site and how I use it.",
+    "description": "What data this site receives and how it is used.",
+    "whatTitle": "What data I receive",
+    "whatText": "What you type in the form: name, email, phone, service of interest and message. Nothing else.",
+    "useTitle": "How I use it",
+    "useText": "To answer your request and prepare a quote. I do not sell it or use it to send you advertising.",
+    "whereTitle": "Where it goes",
+    "whereText": "The form reaches me by email through Resend, which also sends you a confirmation, and is not stored in the site's database. Cloudflare Turnstile checks that a person is writing, and receives technical data such as your IP address to do so. If you message me on WhatsApp, WhatsApp's terms apply.",
+    "cookiesTitle": "Cookies",
+    "cookiesText": "The site stores one cookie to remember the language you chose. I do not use advertising or tracking cookies.",
+    "rightsTitle": "Your data",
+    "rightsText": "You can ask me what data of yours I keep, or ask me to correct or delete it. Write to me from the contact page."
+  },
+  "errors": {
+    "notFoundTitle": "This page does not exist",
+    "notFoundText": "The link may have changed or the content may no longer be published.",
+    "goHome": "Go to the home page",
+    "loadTitle": "The page could not be loaded",
+    "loadText": "The content is not available right now. Please try again.",
+    "retry": "Try again"
+  }
+}

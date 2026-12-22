@@ -13,6 +13,22 @@ services:
       - 3000:3000
     networks:
       - app_network
+  site:
+    container_name: site
+    build:
+      context: .
+      dockerfile: ./apps/site/Dockerfile
+    restart: always
+    environment:
+      API_URL: http://api:3001
+      SITE_ORIGIN: http://localhost:3002
+      PORTFOLIO_URL: http://localhost:3000
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+    ports:
+      - 3002:3002
+    networks:
+      - app_network
   api:
     container_name: api
     build:
@@ -22,6 +38,7 @@ services:
     environment:
       DATABASE_URL: postgresql://portfolio:portfolio@db:5432/portfolio
       WEB_ORIGIN: http://localhost:3000
+      SITE_ORIGIN: http://localhost:3002
       ADMIN_USERNAME: ${ADMIN_USERNAME:-}
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
       ADMIN_PROXY_SECRET: ${ADMIN_PROXY_SECRET:-}

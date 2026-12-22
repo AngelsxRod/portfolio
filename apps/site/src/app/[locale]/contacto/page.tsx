@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { ContactForm } from "@/components/contact-form";
+import { ctaClass, ExternalLink, TextLink } from "@/components/cta";
+import { PageHead } from "@/components/page-head";
+import { getServices, optional } from "@/lib/content";
+import { localized } from "@/lib/localized";
+import { pageMetadata } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/whatsapp";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "contact" });
+  return pageMetadata(locale, "/contacto", {
+    title: t("title"),
+    description: t("description"),
+  });
+}
+
+export default async function ContactPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ servicio?: string | string[] }>;
+}) {
+  const [{ locale }, { servicio }, t, services] = await Promise.all([
+    params,
+    searchParams,
+    getTranslations(),
+    optional(getServices()),
+  ]);
+  // `?servicio=` solo cuenta si coincide con un servicio publicado.
+  const chosen = services.find((service) => service.slug === servicio);
+  const whatsapp = whatsappUrl(
+    process.env.WHATSAPP_NUMBER,
+    chosen
+      ? t("whatsapp.service", { service: localized(chosen, "title", locale) })
+      : t("whatsapp.general"),
+  );
+  return (
+    <>
+      <PageHead
+        title={t("contact.title")}
+        intro={t("contact.intro")}
+        scene="contacto"
+        sceneClassName="hidden nav:block"
+      />
+      <section className="wrap section-y flex flex-wrap items-start gap-x-20 gap-y-12">
+        <div className="max-w-[52rem] min-w-0 grow-[1.8] basis-80">
+          <ContactForm
+            siteKey={process.env.TURNSTILE_SITE_KEY || null}
+            services={services.map((service) => ({
+              value: service.titleEs,
+              label: localized(service, "title", locale),
+            }))}
+            initialService={chosen?.titleEs ?? ""}
+            hasWhatsapp={Boolean(whatsapp)}
+          />
+          <p className="mt-6 text-base text-soft">
+            {t("contact.privacyNote")}{" "}
+            <TextLink href="/privacidad">{t("contact.privacyLink")}</TextLink>
+          </p>
+        </div>
+        {whatsapp && (
+          <aside className="flex grow basis-72 flex-col items-start gap-3.5 rounded-[4px] bg-mist p-[clamp(1.5rem,3vw,2.5rem)]">
+            <h2 className="text-[1.75rem] leading-tight">
+              {t("contact.chatTitle")}
+            </h2>
+            <p className="text-soft">{t("contact.chatText")}</p>
+            <ExternalLink href={whatsapp} className={ctaClass("outline")}>
+              {t("common.whatsapp")}
+            </ExternalLink>
+          </aside>
+        )}
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,136 @@
+@import "@repo/ui/styles.css";
+
+@theme inline {
+  --color-ink: #1b1d20;
+  --color-ink-2: #24272b;
+  --color-ink-3: #2c3036;
+  --color-soft: #565b63;
+  --color-ash: #c3c7cd;
+  --color-steel: #b4bac4;
+  --color-line: #d3d6db;
+  --color-mist: #f0f2f6;
+  --color-blue: #2f55ff;
+  --color-sky: #7e97ff;
+  --color-pale: #dce3ff;
+  --color-deep: #2443d6;
+  --breakpoint-nav: 51.25rem;
+  --font-display: var(--font-besley), Georgia, serif;
+  --font-body: var(--font-franklin), system-ui, sans-serif;
+}
+
+/* Los componentes shadcn toman la marca Kaled; angel.os no se toca. */
+:root {
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #1b1d20;
+  --card: #ffffff;
+  --card-foreground: #1b1d20;
+  --popover: #ffffff;
+  --popover-foreground: #1b1d20;
+  --primary: #2f55ff;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f2f6;
+  --secondary-foreground: #1b1d20;
+  --muted: #f0f2f6;
+  --muted-foreground: #565b63;
+  --accent: #dce3ff;
+  --accent-foreground: #1b1d20;
+  --border: #d3d6db;
+  --input: #7c828b;
+  --ring: #2f55ff;
+  --destructive: #b3261e;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :where(a, button, summary):focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  .on-dark :where(a, button):focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ancho y margen comunes a todas las secciones. */
+@utility wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+}
+
+@utility title-page {
+  font-size: clamp(2.375rem, 5.6vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+@utility title-section {
+  font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+  line-height: 1.15;
+}
+
+/* Descripción Markdown de un servicio. */
+@utility rich-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 34em;
+  font-size: 1.1875rem;
+
+  & h2,
+  & h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}

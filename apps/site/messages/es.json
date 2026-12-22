@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "siteDescription": "Sitios web, integración de Zoho CRM, automatizaciones y sistemas a la medida para empresas en Guatemala.",
+    "homeTitle": "Sitios web, Zoho CRM y sistemas para tu negocio"
+  },
+  "common": {
+    "skip": "Saltar al contenido",
+    "mainNav": "Principal",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "home": "Kaled, inicio",
+    "quote": "Pedir cotización",
+    "whatsapp": "Escribirme por WhatsApp",
+    "newTab": "(se abre en otra pestaña)",
+    "language": "Idioma"
+  },
+  "nav": {
+    "services": "Servicios",
+    "work": "Trabajos",
+    "process": "Cómo trabajo",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "privacy": "Privacidad"
+  },
+  "footer": {
+    "services": "Servicios",
+    "site": "Sitio",
+    "contact": "Contacto",
+    "portfolio": "Portafolio técnico",
+    "location": "Guatemala"
+  },
+  "home": {
+    "title": "La tecnología de tu negocio, en orden",
+    "intro": "Soy Kaled. Diseño sitios web, integro Zoho CRM y desarrollo sistemas para empresas en Guatemala. Trabajas directamente conmigo, de principio a fin.",
+    "seeServices": "Ver servicios",
+    "workLabel": "Trabajos recientes",
+    "allWork": "Ver todos los trabajos",
+    "servicesTitle": "En qué puedo ayudarte",
+    "personTitle": "Una sola persona responde por tu proyecto",
+    "personText": "Hablas con quien construye tu proyecto, así que nada se pierde entre intermediarios y las decisiones se toman contigo.",
+    "meet": "Conocer a Kaled",
+    "seeProcess": "Ver cómo trabajo"
+  },
+  "services": {
+    "title": "Servicios",
+    "intro": "Puedes empezar por uno solo o combinarlos. Si no sabes cuál necesitas, cuéntame el problema y lo vemos juntos.",
+    "description": "Sitios web, integración de Zoho CRM, automatizaciones con inteligencia artificial y sistemas a la medida.",
+    "list": "Lista de servicios",
+    "all": "Todos los servicios",
+    "includes": "Qué incluye",
+    "next": "Siguiente servicio",
+    "builtSites": "Trabajos que he construido",
+    "empty": "Estoy actualizando esta lista. Mientras tanto, cuéntame qué necesitas y te digo si puedo ayudarte."
+  },
+  "work": {
+    "title": "Trabajos",
+    "intro": "Sitios publicados que puedes visitar. Cada uno responde a lo que ese negocio necesitaba mostrar.",
+    "description": "Sitios publicados para negocios y profesionales, con capturas y enlace para visitarlos.",
+    "list": "Proyectos",
+    "all": "Todos los trabajos",
+    "see": "Ver el proyecto",
+    "seeNamed": "Ver el proyecto {name}",
+    "screens": "Pantallas del proyecto",
+    "visit": "Visitar el sitio",
+    "next": "Siguiente trabajo",
+    "closing": "¿Quieres algo así para tu negocio?",
+    "empty": "Estoy preparando los trabajos que voy a mostrar aquí. Si quieres ver ejemplos, escríbeme y te los comparto."
+  },
+  "process": {
+    "title": "Cómo trabajo",
+    "intro": "Cuatro pasos, siempre conmigo. Sabes qué sigue y cuánto cuesta antes de empezar.",
+    "description": "Conversación, propuesta por escrito, avances por partes y acompañamiento al entregar.",
+    "steps": "Pasos",
+    "step1Title": "Conversamos",
+    "step1Text": "Me cuentas qué necesitas y cómo trabajas hoy. Si no puedo ayudarte, te lo digo desde ahí.",
+    "step2Title": "Te envío una propuesta",
+    "step2Text": "Recibes el alcance y el precio por escrito antes de empezar. Nada arranca hasta que la apruebes.",
+    "step3Title": "Construyo por partes",
+    "step3Text": "Vas viendo avances y corregimos a tiempo, no al final.",
+    "step4Title": "Entrego y acompaño",
+    "step4Text": "Te enseño a usarlo y resolvemos los ajustes iniciales.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq1Title": "¿Cuánto cuesta?",
+    "faq1Text": "Depende de lo que necesites. Primero conversamos y luego te envío una propuesta con el precio por escrito, sin compromiso.",
+    "faq2Title": "¿Necesito saber de tecnología?",
+    "faq2Text": "No. Te explico las opciones en palabras simples y tú decides según tu negocio.",
+    "faq3Title": "¿Puedes trabajar con lo que ya tengo?",
+    "faq3Text": "Sí, empiezo por revisarlo. Si se puede aprovechar, lo mejoramos en vez de hacerlo de nuevo."
+  },
+  "about": {
+    "title": "Soy Kaled, y trabajo contigo de principio a fin",
+    "intro": "Angel Kaled Rodriguez, desarrollador en Guatemala.",
+    "expectTitle": "Qué puedes esperar de mí",
+    "p1": "Ayudo a negocios a poner en orden su tecnología: el sitio donde los encuentran, el CRM donde dan seguimiento a sus ventas y los sistemas con los que trabajan cada día.",
+    "p2": "Hablas con quien construye tu proyecto, así que nada se pierde entre intermediarios. Te explico las opciones en palabras simples y las decisiones se toman contigo.",
+    "p3": "Si te interesa la parte técnica, tengo un portafolio aparte con más detalle.",
+    "seeWork": "Ver trabajos"
+  },
+  "closing": {
+    "title": "Cuéntame qué quieres resolver",
+    "text": "Con una descripción breve me basta para decirte si puedo ayudarte y cómo empezaríamos."
+  },
+  "contact": {
+    "title": "Pide tu cotización",
+    "intro": "Cuéntame lo básico. Te responderé por correo con preguntas o con los siguientes pasos.",
+    "description": "Pide una cotización para tu sitio web, Zoho CRM, automatización o sistema a la medida.",
+    "chatTitle": "¿Prefieres conversar?",
+    "chatText": "Escríbeme directamente y vemos si puedo ayudarte.",
+    "privacyNote": "Uso tus datos solo para responderte.",
+    "privacyLink": "Leer el aviso de privacidad"
+  },
+  "contactForm": {
+    "name": "Nombre",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "service": "Servicio (opcional)",
+    "serviceUnknown": "Todavía no lo sé",
+    "message": "¿Qué quieres resolver?",
+    "send": "Pedir cotización",
+    "sending": "Enviando…",
+    "sentTitle": "Recibí tu solicitud",
+    "sentText": "Te responderé al correo que escribiste.",
+    "sentAgain": "Enviar otra solicitud",
+    "unavailableTitle": "El formulario no está disponible",
+    "unavailableText": "No se puede enviar la solicitud en este momento. Vuelve a intentarlo más tarde.",
+    "unavailableChat": "El formulario no se puede usar en este momento. Escríbeme por WhatsApp y te respondo ahí.",
+    "failed": "No se pudo enviar la solicitud. Inténtalo de nuevo.",
+    "review": "Revisa los campos marcados.",
+    "network": "No hay conexión. Revisa tu internet e inténtalo de nuevo.",
+    "validation": {
+      "length": "Usa entre {min} y {max} caracteres.",
+      "email": "Introduce un correo válido.",
+      "phone": "Introduce un teléfono válido de entre 8 y 15 dígitos.",
+      "verification": "Completa la verificación."
+    }
+  },
+  "whatsapp": {
+    "general": "Hola, Kaled. Quiero pedir una cotización.",
+    "service": "Hola, Kaled. Me interesa el servicio «{service}»."
+  },
+  "privacy": {
+    "title": "Aviso de privacidad",
+    "intro": "Qué datos recibo por este sitio y para qué los uso.",
+    "description": "Qué datos recibe este sitio y para qué se usan.",
+    "whatTitle": "Qué datos recibo",
+    "whatText": "Los que escribes en el formulario: nombre, correo, teléfono, servicio de interés y mensaje. Nada más.",
+    "useTitle": "Para qué los uso",
+    "useText": "Para responder tu solicitud y preparar una cotización. No los vendo ni los uso para enviarte publicidad.",
+    "whereTitle": "Por dónde pasan",
+    "whereText": "El formulario me llega por correo mediante Resend, que también te envía una confirmación, y no se guarda en la base de datos del sitio. Cloudflare Turnstile comprueba que quien escribe es una persona, para lo que recibe datos técnicos como tu dirección IP. Si me escribes por WhatsApp, se aplican las condiciones de WhatsApp.",
+    "cookiesTitle": "Cookies",
+    "cookiesText": "El sitio guarda una cookie para recordar el idioma que elegiste. No uso cookies de publicidad ni de seguimiento.",
+    "rightsTitle": "Tus datos",
+    "rightsText": "Puedes pedirme que te diga qué datos tuyos conservo, que los corrija o que los borre. Escríbeme desde la página de contacto."
+  },
+  "errors": {
+    "notFoundTitle": "Esta página no existe",
+    "notFoundText": "Puede que el enlace haya cambiado o que el contenido ya no esté publicado.",
+    "goHome": "Ir al inicio",
+    "loadTitle": "No se pudo cargar la página",
+    "loadText": "El contenido no está disponible en este momento. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo"
+  }
+}
