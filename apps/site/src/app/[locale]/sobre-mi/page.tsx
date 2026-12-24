@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Closing } from "@/components/closing";
 import { CtaLink, ctaClass, ExternalLink } from "@/components/cta";
+import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
 import { portfolioUrl } from "@/lib/config";
+import { breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -19,10 +21,36 @@ export async function generateMetadata({
   });
 }
 
-export default async function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const t = await getTranslations();
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            webPage(locale, "/sobre-mi", {
+              type: "ProfilePage",
+              name: t("about.title"),
+              description: t("about.intro"),
+              mainEntity: {
+                "@type": "Person",
+                "@id": schemaIds().person,
+                name: "Angel Kaled Rodriguez",
+                url: portfolioUrl(),
+              },
+            }),
+            breadcrumbs(locale, [
+              { name: t("meta.home"), path: "/" },
+              { name: t("nav.about"), path: "/sobre-mi" },
+            ]),
+          ],
+        }}
+      />
       <PageHead
         title={t("about.title")}
         intro={t("about.intro")}

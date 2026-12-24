@@ -17,27 +17,43 @@ export const languages = (path: string, origin = "") => ({
   "x-default": `${origin}${localePath(routing.defaultLocale, path)}`,
 });
 
+/**
+ * Metadatos de una página: canónica, hreflang, Open Graph y tarjeta de X.
+ * La imagen para compartir sale del `opengraph-image` de cada ruta, que la
+ * dibuja con el título de la página.
+ */
 export function pageMetadata(
   locale: string,
   path: string,
   { title, description }: { title: string; description: string },
 ): Metadata {
   const url = localePath(locale, path);
+  const text = excerpt(description, 160);
   return {
     title,
-    description,
+    description: text,
     alternates: { canonical: url, languages: languages(path) },
     openGraph: {
       title,
-      description,
+      description: text,
       url,
       siteName: "Kaled",
       type: "website",
       locale: ogLocale[locale as Locale],
-      images: [
-        { url: "/brand/share.png", width: 1200, height: 630, alt: "Kaled" },
-      ],
+      alternateLocale: routing.locales
+        .filter((other) => other !== locale)
+        .map((other) => ogLocale[other]),
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", title, description: text },
   };
+}
+
+/** Recorta un texto en una palabra completa, para descripciones e imágenes. */
+export function excerpt(text: string, max: number) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  // Si el corte cae a mitad de palabra, se vuelve al espacio anterior.
+  const end = clean[max - 1] === " " ? cut.length : cut.lastIndexOf(" ");
+  return `${(end > 0 ? cut.slice(0, end) : cut).replace(/[\s,.;:]+$/, "")}…`;
 }

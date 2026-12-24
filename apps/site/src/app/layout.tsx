@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Besley, Libre_Franklin } from "next/font/google";
 import { Toaster } from "@repo/ui/components/sonner";
-import { siteOrigin } from "@/lib/config";
+import { portfolioUrl, siteOrigin } from "@/lib/config";
 import "@/styles/site.css";
 
 const besley = Besley({
@@ -22,6 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteOrigin()),
     title: { default: "Kaled", template: "%s | Kaled" },
     description: t("siteDescription"),
+    applicationName: "Kaled",
+    authors: [{ name: "Angel Kaled Rodriguez", url: portfolioUrl() }],
+    creator: "Angel Kaled Rodriguez",
+    formatDetection: { telephone: false, email: false, address: false },
   };
 }
 

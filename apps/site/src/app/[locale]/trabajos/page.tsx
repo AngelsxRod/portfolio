@@ -3,12 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { cn } from "cn";
 import { CaseImage } from "@/components/case-image";
 import { Closing } from "@/components/closing";
+import { JsonLd } from "@/components/json-ld";
 import { TextLink } from "@/components/cta";
 import { PageHead } from "@/components/page-head";
 import { Link } from "@/i18n/navigation";
 import { getCases } from "@/lib/content";
 import { orderedImages } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
+import { breadcrumbs, itemList, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -30,9 +32,35 @@ export default async function WorkPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [t, cases] = await Promise.all([getTranslations("work"), getCases()]);
+  const [t, meta, cases] = await Promise.all([
+    getTranslations("work"),
+    getTranslations("meta"),
+    getCases(),
+  ]);
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            webPage(locale, "/trabajos", {
+              type: "CollectionPage",
+              name: t("title"),
+              description: t("description"),
+              mainEntity: itemList(
+                locale,
+                cases.map((project) => ({
+                  name: project.title,
+                  path: `/trabajos/${project.slug}`,
+                })),
+              ),
+            }),
+            breadcrumbs(locale, [
+              { name: meta("home"), path: "/" },
+              { name: t("title"), path: "/trabajos" },
+            ]),
+          ],
+        }}
+      />
       <PageHead title={t("title")} intro={t("intro")} />
       <section
         aria-label={t("list")}

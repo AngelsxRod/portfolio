@@ -1,7 +1,10 @@
 {
   "meta": {
     "siteDescription": "Sitios web, integración de Zoho CRM, automatizaciones y sistemas a la medida para empresas en Guatemala.",
-    "homeTitle": "Sitios web, Zoho CRM y sistemas para tu negocio"
+    "homeTitle": "Sitios web, Zoho CRM y sistemas para tu negocio",
+    "ogService": "Servicio",
+    "ogCase": "Trabajo",
+    "home": "Inicio"
   },
   "common": {
     "skip": "Saltar al contenido",

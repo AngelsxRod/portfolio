@@ -8,7 +8,12 @@ export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV === "preview")
     return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    rules: {
+      userAgent: "*",
+      // Las capturas de los trabajos sí se pueden indexar.
+      allow: ["/", "/api/media/"],
+      disallow: "/api/",
+    },
     sitemap: `${siteOrigin()}/sitemap.xml`,
   };
 }
