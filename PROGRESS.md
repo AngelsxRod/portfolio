@@ -389,7 +389,7 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [x] Las capturas de los trabajos se reducen a WebP en el servidor (de 1 MB a menos de 50 KB) y siguen sin caché, para que retirarlas tenga efecto inmediato.
 - [ ] Número de WhatsApp (`WHATSAPP_NUMBER`).
 - [x] Un correo real desde cada sitio (2026-12-23). Verificado por el usuario: llegaron el aviso desde `portafolio.kaled.dev` y, desde `kaled.dev`, el aviso y la confirmación al cliente.
-- [ ] Pasar las redirecciones de temporales a permanentes cuando todo lleve unos días estable.
+- [x] Redirecciones de rutas anteriores pasadas de temporales a permanentes (2026-12-23, PR #2). Verificado por el usuario: `kaled.dev/projects` responde `HTTP/2 308`.
 
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 
