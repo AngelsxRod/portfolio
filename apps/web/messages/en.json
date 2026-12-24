@@ -70,7 +70,15 @@
   },
   "metadata": {
     "description": "Published projects and documented processes.",
-    "ogFallback": "Web development portfolio"
+    "ogFallback": "Web development portfolio",
+    "descriptions": {
+      "home": "Web development portfolio: published projects, experience, education and contact.",
+      "projects": "Published web projects, with screenshots, technologies and notes on each one.",
+      "about": "Introduction, profile and skills.",
+      "experience": "Work experience: roles, organizations and achievements.",
+      "education": "Studies, training and certificates.",
+      "contact": "Contact form and other ways to reach me."
+    }
   },
   "experience": {
     "noteTitle": "Shall we work together?",
@@ -125,7 +133,8 @@
     "tickerAsk": "What does your business need?",
     "tickerSites": "Websites",
     "tickerLanding": "Landing pages",
-    "tickerSystems": "Custom-built systems"
+    "tickerSystems": "Custom-built systems",
+    "channelServices": "services"
   },
   "projects": {
     "noteTitle": "Liked one?",

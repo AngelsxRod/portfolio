@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import "@/styles/os/about.css";
 import { getPublicProfile } from "@/lib/public-profile";
 import { getPublicSkills } from "@/lib/public-skills";
@@ -8,6 +8,8 @@ import { Desktop } from "@/components/os/desktop";
 import { Terminal } from "@/components/os/terminal";
 import { Ticker } from "@/components/os/ticker";
 import { Window } from "@/components/os/window";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs, person, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -17,10 +19,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata(locale, "/sobre-mi", "about");
+  const profile = await getPublicProfile().catch(() => null);
+  return pageMetadata(locale, "/sobre-mi", "about", {
+    description: profile?.presentation,
+  });
 }
 
 export default async function AboutPage() {
+  const locale = await getLocale();
   const [t, nav] = await Promise.all([
     getTranslations("about"),
     getTranslations("nav"),
@@ -35,6 +41,22 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            webPage(locale, "/sobre-mi", {
+              type: "ProfilePage",
+              name: nav("about"),
+              ...(profile && { description: profile.presentation }),
+              mainEntity: person(profile),
+            }),
+            breadcrumbs(locale, [
+              { name: nav("home"), path: "/" },
+              { name: nav("about"), path: "/sobre-mi" },
+            ]),
+          ],
+        }}
+      />
       <Desktop>
         <Blob shape="pill" style={{ left: 380, top: 760 }} />
         <Blob shape="ring" style={{ left: 1260, top: 640 }} />

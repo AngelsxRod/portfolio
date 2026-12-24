@@ -1,8 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
 import { BRAND_COLORS, markSvg } from "@/lib/os/brand";
+import { ogFonts } from "@/lib/os/og-fonts";
 import { getPublicProfile } from "@/lib/public-profile";
 
 // Neutro en idioma: la imagen es la misma marca en todos los idiomas.
@@ -34,10 +33,7 @@ export default async function OpenGraphImage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [syne, text] = await Promise.all([
-    readFile(join(process.cwd(), "assets/fonts/syne-latin-800-normal.woff")),
-    subtitle(locale),
-  ]);
+  const [fonts, text] = await Promise.all([ogFonts(), subtitle(locale)]);
   return new ImageResponse(
     <div
       style={{
@@ -47,6 +43,7 @@ export default async function OpenGraphImage({
         flexDirection: "column",
         background: ink,
         color: bone,
+        fontFamily: "Mono",
       }}
     >
       <div
@@ -80,9 +77,6 @@ export default async function OpenGraphImage({
       </div>
       <div style={{ height: 28, background: lime, display: "flex" }} />
     </div>,
-    {
-      ...size,
-      fonts: [{ name: "Syne", data: syne, style: "normal", weight: 800 }],
-    },
+    { ...size, fonts },
   );
 }

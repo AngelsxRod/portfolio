@@ -8,6 +8,7 @@ import {
   getRelatedProjects,
 } from "@/lib/public-projects";
 import {
+  mediaUrl,
   projectHost,
   projectPreview,
   splitNotesSections,
@@ -21,7 +22,10 @@ import { ProjectMarkdown } from "@/components/os/project-markdown";
 import { ProjectThumb } from "@/components/os/project-thumb";
 import { Ticker } from "@/components/os/ticker";
 import { Window } from "@/components/os/window";
+import { JsonLd } from "@/components/json-ld";
+import { absolute, breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { PORTFOLIO_ORIGIN } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectDetail({ params }: Props) {
-  const { slug } = await params;
-  const t = await getTranslations("project");
+  const { locale, slug } = await params;
+  const [t, nav] = await Promise.all([
+    getTranslations("project"),
+    getTranslations("nav"),
+  ]);
   const [project, all, related] = await Promise.all([
     getPublicProject(slug),
     getPublicProjects(),
@@ -61,8 +68,43 @@ export default async function ProjectDetail({ params }: Props) {
     ] satisfies [string, string | null][]
   ).filter((fact): fact is [string, string] => Boolean(fact[1]));
 
+  const path = `/projects/${project.slug}`;
+  const work = `${absolute(locale, path)}#proyecto`;
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              "@id": work,
+              name: project.title,
+              description: project.summary,
+              ...(demoUrl && { url: demoUrl }),
+              ...(images[0] && {
+                image: `${PORTFOLIO_ORIGIN}${mediaUrl(images[0].id)}`,
+              }),
+              ...(project.projectYear && { dateCreated: project.projectYear }),
+              ...(project.projectType && { genre: project.projectType }),
+              ...(project.technologies.length > 0 && {
+                keywords: project.technologies.join(", "),
+              }),
+              creator: { "@id": schemaIds.person },
+            },
+            webPage(locale, path, {
+              name: project.title,
+              description: project.summary,
+              mainEntity: { "@id": work },
+            }),
+            breadcrumbs(locale, [
+              { name: nav("home"), path: "/" },
+              { name: nav("projects"), path: "/projects" },
+              { name: project.title, path },
+            ]),
+          ],
+        }}
+      />
       <Desktop>
         <Blob shape="ring" style={{ left: 1240, top: 20 }} />
 

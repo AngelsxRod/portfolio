@@ -7,12 +7,15 @@ import { getLocale } from "next-intl/server";
 import Script from "next/script";
 import { bootGateScript } from "@/lib/os/boot";
 import { osFontClasses } from "@/lib/os/fonts";
+import { PORTFOLIO_ORIGIN } from "@/lib/site";
 
 export const metadata: Metadata = {
   // Base de las URL absolutas de la imagen para compartir y los iconos.
-  metadataBase: new URL("https://portafolio.kaled.dev"),
+  metadataBase: new URL(PORTFOLIO_ORIGIN),
   title: "Portafolio | Proyectos",
   description: "Proyectos publicados y procesos documentados.",
+  applicationName: "angel.os",
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default async function RootLayout({

@@ -4,7 +4,10 @@ import { getTranslations } from "next-intl/server";
 import { ErrorWindow } from "@/components/os/error-window";
 import { OsShell } from "@/components/os/os-shell";
 
-export const metadata: Metadata = { title: "angel.os" };
+export const metadata: Metadata = {
+  title: "angel.os",
+  robots: { index: false },
+};
 
 /** 404 global (fuera de un idioma): usa el idioma predeterminado. */
 export default async function NotFound() {
