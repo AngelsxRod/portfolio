@@ -10,7 +10,7 @@ Es la marca del sitio comercial `kaled.dev`: corporativa y sobria. No comparte l
 
 ## Logo
 
-Archivos en `public/brand/`: `mark.svg` (fondos claros), `mark-on-dark.svg`, `mark-mono-dark.svg`, `mark-mono-light.svg`, `icon.svg` y `share.png` (imagen para compartir). En código, `Mark` y `Logo` de `src/components/brand.tsx`. El nombre va en Besley 600 a la derecha. No girarlo, separar las piezas ni cambiar sus colores.
+Archivos en `public/brand/`: `mark.svg` (fondos claros), `mark-on-dark.svg`, `mark-mono-dark.svg`, `mark-mono-light.svg`, `icon.svg`, `logo-512.png` (datos estructurados) y `share.png`. Cada página dibuja su propia imagen para compartir con `brandImage` (`src/lib/og-image.tsx`): grafito, isotipo, título en Besley y franja azul; los trabajos añaden su captura. En código, `Mark` y `Logo` de `src/components/brand.tsx`. El nombre va en Besley 600 a la derecha. No girarlo, separar las piezas ni cambiar sus colores.
 
 ## Color
 

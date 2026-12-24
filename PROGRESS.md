@@ -391,6 +391,23 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [ ] Un correo real desde cada sitio.
 - [ ] Pasar las redirecciones de temporales a permanentes cuando todo lleve unos días estable.
 
+#### SEO y Open Graph de los dos sitios (2026-12-24)
+
+- [x] `kaled.dev`: imagen para compartir propia en cada página (`opengraph-image`, Besley y Libre Franklin incluidas en `assets/fonts` con su licencia OFL), con la captura en cada trabajo; Open Graph y tarjeta de X completos con `og:locale:alternate`; descripciones recortadas a 160 caracteres.
+- [x] `kaled.dev`: grafo schema.org (negocio con su catálogo de servicios, sitio y persona), `Service` y `CreativeWork` en los detalles, `CollectionPage` con `ItemList` en los índices, `ProfilePage` y `ContactPage`, y migas de pan. La persona usa el `@id` del portafolio para unir los dos dominios.
+- [x] `kaled.dev`: manifiesto, logo PNG de 512 px para los datos estructurados, capturas en el mapa del sitio, `robots.txt` que deja indexar `/api/media/` y `noindex` en la página 404.
+- [x] `portafolio.kaled.dev`: `robots.txt` y `sitemap.xml` (páginas fijas y proyectos, con capturas, fecha de cambio y hreflang), que antes no existían.
+- [x] `portafolio.kaled.dev`: `noindex, nofollow` en todo `/admin` y en `/components`; `noindex` en las 404.
+- [x] `portafolio.kaled.dev`: Open Graph y tarjeta de X completos en cada página, título de la portada con el nombre y título del perfil, descripción propia por página y la presentación del perfil en portada y «Sobre mí».
+- [x] `portafolio.kaled.dev`: imagen para compartir por proyecto con su captura en una ventana de angel.os; las demás páginas usan la de marca, que ahora escribe el texto en JetBrains Mono.
+- [x] `portafolio.kaled.dev`: `Person`, `WebSite`, `ProfilePage`, `CollectionPage`, `CreativeWork` y migas de pan; enlace a `kaled.dev` en «Otros canales» de contacto.
+
+**Decisiones:** las imágenes se dibujan con `next/og`; Satori no lee WebP, así que kaled.dev convierte la captura a JPEG con `sharp` y el portafolio la omite si no es PNG o JPEG. Una página con Open Graph propio pierde la imagen del segmento padre, por eso cada ruta tiene su `opengraph-image`. El panel no se bloquea en `robots.txt` para que los buscadores vean su `noindex`. `outputFileTracingIncludes` de los dos `next.config.js` pasa a `/**` para que cada imagen lleve sus fuentes; en el sitio comercial es un commit aparte y no toca las redirecciones.
+
+**Verificación:** `pnpm check` en verde (sitio 23, web 67 y API 88 pruebas; las de persistencia omitidas porque esta entrega no toca la API). Con las compilaciones de producción y una API simulada: etiquetas `og:*`, `twitter:*`, canónica y hreflang en páginas de los dos sitios y los dos idiomas; las imágenes probadas (4 del sitio y las 7 del portafolio) responden PNG de 1200 × 630, y se revisaron a la vista la portada y un trabajo o proyecto de cada sitio; JSON-LD, `robots.txt`, `sitemap.xml` y manifiesto con el contenido esperado; `/admin/login` y `/components` con `noindex`; las fuentes aparecen en el trazado de cada ruta de imagen. Solo lectura en producción: `portafolio.kaled.dev/robots.txt` daba 404 y el mapa de `kaled.dev` coincide con el código.
+
+**Pendientes:** probar las vistas previas reales tras desplegar (validador de Facebook o LinkedIn, y la prueba de resultados enriquecidos de Google) y enviar los dos mapas a Search Console. El nombre de la persona en el portafolio sale del perfil publicado; kaled.dev usa «Angel Kaled Rodriguez».
+
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 
 ## Registro de entregas
