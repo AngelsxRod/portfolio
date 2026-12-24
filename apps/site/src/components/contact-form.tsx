@@ -204,11 +204,12 @@ export function ContactForm({
       <Controller
         control={form.control}
         name="turnstileToken"
-        render={({ fieldState }) => (
-          // Sin etiqueta: el control es el propio desafío de Turnstile.
+        render={({ field, fieldState }) => (
+          // Sin etiqueta: el control es el propio desafío de Turnstile. Con un
+          // token válido se oculta; vuelve si caduca, falla o se reinicia.
           <Field
             data-invalid={fieldState.invalid}
-            className="gap-0 sm:col-span-full"
+            className={field.value ? "hidden" : "gap-0 sm:col-span-full"}
           >
             <Turnstile
               ref={turnstile}
