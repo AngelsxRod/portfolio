@@ -23,6 +23,7 @@ import {
   serverFieldErrors,
 } from "@/lib/contact-schema";
 import { ctaClass } from "./cta";
+import { SiteCard } from "./site-card";
 
 const inputClass = "h-auto min-h-[3.125rem] px-3.5 py-3 text-base md:text-base";
 
@@ -69,9 +70,9 @@ export function ContactForm({
 
   if (sent)
     return (
-      <div
+      <SiteCard
         role="status"
-        className="flex flex-col items-start gap-4 rounded-[4px] bg-mist p-[clamp(1.5rem,3vw,2.5rem)]"
+        className="items-start gap-4 bg-mist p-[clamp(1.5rem,3vw,2.5rem)]"
       >
         <h2 className="text-3xl leading-tight">{t("sentTitle")}</h2>
         <p className="text-soft">{t("sentText")}</p>
@@ -84,7 +85,7 @@ export function ContactForm({
         >
           {t("sentAgain")}
         </Button>
-      </div>
+      </SiteCard>
     );
 
   async function onSubmit({ service, ...values }: ContactValues) {

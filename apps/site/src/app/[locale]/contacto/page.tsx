@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { ctaClass, ExternalLink, TextLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
+import { SiteCard } from "@/components/site-card";
 import { getServices, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
 import { breadcrumbs, schemaIds, webPage } from "@/lib/schema";
@@ -85,7 +86,10 @@ export default async function ContactPage({
           </p>
         </div>
         {whatsapp && (
-          <aside className="flex grow basis-72 flex-col items-start gap-3.5 rounded-[4px] bg-mist p-[clamp(1.5rem,3vw,2.5rem)]">
+          <SiteCard
+            render={<aside />}
+            className="grow basis-72 items-start gap-3.5 bg-mist p-[clamp(1.5rem,3vw,2.5rem)]"
+          >
             <h2 className="text-[1.75rem] leading-tight">
               {t("contact.chatTitle")}
             </h2>
@@ -93,7 +97,7 @@ export default async function ContactPage({
             <ExternalLink href={whatsapp} className={ctaClass("outline")}>
               {t("common.whatsapp")}
             </ExternalLink>
-          </aside>
+          </SiteCard>
         )}
       </section>
     </>

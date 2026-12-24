@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Separator } from "@repo/ui/components/separator";
 import { Link } from "@/i18n/navigation";
 import { portfolioUrl } from "@/lib/config";
 import type { Service } from "@/lib/content-types";
@@ -83,7 +84,8 @@ export function SiteFooter({ services }: { services: Service[] }) {
           </li>
         </Column>
       </div>
-      <div className="mt-10 border-t border-line pt-3">
+      <Separator className="mt-10 bg-line" />
+      <div className="pt-3">
         <LanguageSwitch />
       </div>
     </footer>
