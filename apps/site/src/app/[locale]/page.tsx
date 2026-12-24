@@ -7,9 +7,10 @@ import { CtaLink, TextLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { Scene } from "@/components/scene";
 import { ServiceTiles } from "@/components/service-tiles";
-import { portfolioUrl, siteOrigin } from "@/lib/config";
 import { getCases, getServices, optional } from "@/lib/content";
-import { localePath, pageMetadata } from "@/lib/seo";
+import { localized } from "@/lib/localized";
+import { businessGraph, schemaIds, webPage } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -30,24 +31,25 @@ export default async function HomePage({ params }: Props) {
     optional(getCases()),
   ]);
   const hasCases = cases.length > 0;
-  const origin = siteOrigin();
 
   return (
     <>
       <JsonLd
         data={{
-          "@type": "ProfessionalService",
-          name: "Kaled",
-          description: t("meta.siteDescription"),
-          url: `${origin}${localePath(locale, "/")}`,
-          logo: `${origin}/brand/icon.svg`,
-          image: `${origin}/brand/share.png`,
-          areaServed: { "@type": "Country", name: "Guatemala" },
-          founder: {
-            "@type": "Person",
-            name: "Angel Kaled Rodriguez",
-            url: portfolioUrl(),
-          },
+          "@graph": [
+            ...businessGraph(locale, {
+              description: t("meta.siteDescription"),
+              services: services.map((service) => ({
+                name: localized(service, "title", locale),
+                path: `/servicios/${service.slug}`,
+              })),
+            }),
+            webPage(locale, "/", {
+              name: t("meta.homeTitle"),
+              description: t("meta.siteDescription"),
+              about: { "@id": schemaIds().business },
+            }),
+          ],
         }}
       />
       <section

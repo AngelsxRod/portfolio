@@ -3,7 +3,10 @@ import { ErrorWindow } from "@/components/os/error-window";
 
 export async function generateMetadata() {
   const t = await getTranslations("errors");
-  return { title: `${t("notFoundTitle")} | angel.os` };
+  return {
+    title: `${t("notFoundTitle")} | angel.os`,
+    robots: { index: false },
+  };
 }
 
 export default async function NotFound() {

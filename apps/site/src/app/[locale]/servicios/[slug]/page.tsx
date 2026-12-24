@@ -10,10 +10,10 @@ import { JsonLd } from "@/components/json-ld";
 import { NextLink } from "@/components/next-link";
 import { PageHead } from "@/components/page-head";
 import { Scene, serviceScene } from "@/components/scene";
-import { siteOrigin } from "@/lib/config";
 import { getCases, getService, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
-import { localePath, pageMetadata } from "@/lib/seo";
+import { absolute, breadcrumbs, schemaIds, webPage } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -36,22 +36,34 @@ export default async function ServicePage({ params }: Props) {
   const summary = localized(service, "summary", locale);
   // Los trabajos publicados son sitios: solo respaldan ese servicio.
   const cases = service.icon === "web" ? await optional(getCases()) : [];
-  const origin = siteOrigin();
+  const path = `/servicios/${slug}`;
 
   return (
     <>
       <JsonLd
         data={{
-          "@type": "Service",
-          name: title,
-          description: summary,
-          url: `${origin}${localePath(locale, `/servicios/${slug}`)}`,
-          areaServed: { "@type": "Country", name: "Guatemala" },
-          provider: {
-            "@type": "ProfessionalService",
-            name: "Kaled",
-            url: origin,
-          },
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": `${absolute(locale, path)}#servicio`,
+              name: title,
+              serviceType: title,
+              description: summary,
+              url: absolute(locale, path),
+              areaServed: { "@type": "Country", name: "Guatemala" },
+              provider: { "@id": schemaIds().business },
+            },
+            webPage(locale, path, {
+              name: title,
+              description: summary,
+              mainEntity: { "@id": `${absolute(locale, path)}#servicio` },
+            }),
+            breadcrumbs(locale, [
+              { name: t("meta.home"), path: "/" },
+              { name: t("nav.services"), path: "/servicios" },
+              { name: title, path },
+            ]),
+          ],
         }}
       />
       <PageHead

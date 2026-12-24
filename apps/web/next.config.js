@@ -8,8 +8,6 @@ module.exports = withNextIntl({
   transpilePackages: ["@repo/ui"],
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../"),
-  // La imagen para compartir lee la fuente Syne del disco en cada petición.
-  outputFileTracingIncludes: {
-    "/[locale]/opengraph-image": ["./assets/fonts/**"],
-  },
+  // Las imágenes para compartir leen la fuente Syne del disco en cada petición.
+  outputFileTracingIncludes: { "/**": ["./assets/fonts/**"] },
 });

@@ -70,7 +70,15 @@
   },
   "metadata": {
     "description": "Proyectos publicados y procesos documentados.",
-    "ogFallback": "Portafolio de desarrollo web"
+    "ogFallback": "Portafolio de desarrollo web",
+    "descriptions": {
+      "home": "Portafolio de desarrollo web: proyectos publicados, trayectoria, estudios y contacto.",
+      "projects": "Proyectos web publicados, con capturas, tecnologías y notas de cada uno.",
+      "about": "Presentación, perfil y habilidades.",
+      "experience": "Trayectoria laboral: puestos, organizaciones y logros.",
+      "education": "Estudios, formación y certificados.",
+      "contact": "Formulario de contacto y otros canales para escribirme."
+    }
   },
   "experience": {
     "noteTitle": "¿Trabajamos juntos?",
@@ -125,7 +133,8 @@
     "tickerAsk": "¿Qué necesita tu negocio?",
     "tickerSites": "Sitios web",
     "tickerLanding": "Landing pages",
-    "tickerSystems": "Sistemas a la medida"
+    "tickerSystems": "Sistemas a la medida",
+    "channelServices": "servicios"
   },
   "projects": {
     "noteTitle": "¿Te gustó alguno?",

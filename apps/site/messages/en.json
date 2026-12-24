@@ -1,7 +1,10 @@
 {
   "meta": {
     "siteDescription": "Websites, Zoho CRM integration, automation and custom systems for companies in Guatemala.",
-    "homeTitle": "Websites, Zoho CRM and systems for your business"
+    "homeTitle": "Websites, Zoho CRM and systems for your business",
+    "ogService": "Service",
+    "ogCase": "Work",
+    "home": "Home"
   },
   "common": {
     "skip": "Skip to content",

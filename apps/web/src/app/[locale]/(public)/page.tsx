@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import "@/styles/os/home.css";
 import { getPublicProfile } from "@/lib/public-profile";
@@ -16,6 +16,8 @@ import { DesktopItem } from "@/components/os/desktop-item";
 import { OsLinkButton } from "@/components/os/os-button";
 import { Ticker } from "@/components/os/ticker";
 import { Window } from "@/components/os/window";
+import { JsonLd } from "@/components/json-ld";
+import { person, schemaIds, webPage, website } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +27,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMetadata(locale, "/", "home");
+  // Sin perfil (o sin API), la portada conserva su título genérico.
+  const profile = await getPublicProfile().catch(() => null);
+  return pageMetadata(locale, "/", "home", {
+    ...(profile && {
+      title: `${[profile.displayName, profile.headline].filter(Boolean).join(" · ")} | angel.os`,
+      description: profile.presentation,
+    }),
+  });
 }
 
 const shortcutIcons = {
@@ -83,6 +92,7 @@ export default async function Home() {
     getTranslations("nav"),
     getTranslations("common"),
   ]);
+  const locale = await getLocale();
   const [profile, projects, skills] = await Promise.all([
     getPublicProfile(),
     getPublicProjects(),
@@ -146,6 +156,18 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            person(profile),
+            website(),
+            webPage(locale, "/", {
+              name: profile?.displayName ?? "angel.os",
+              about: { "@id": schemaIds.person },
+            }),
+          ],
+        }}
+      />
       <BootScreen
         projectCount={projects.length}
         name={profile?.displayName ?? "Kaled"}

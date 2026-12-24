@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact-form";
 import { ctaClass, ExternalLink, TextLink } from "@/components/cta";
+import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
 import { getServices, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
+import { breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -44,6 +46,22 @@ export default async function ContactPage({
   );
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            webPage(locale, "/contacto", {
+              type: "ContactPage",
+              name: t("contact.title"),
+              description: t("contact.description"),
+              about: { "@id": schemaIds().business },
+            }),
+            breadcrumbs(locale, [
+              { name: t("meta.home"), path: "/" },
+              { name: t("nav.contact"), path: "/contacto" },
+            ]),
+          ],
+        }}
+      />
       <PageHead
         title={t("contact.title")}
         intro={t("contact.intro")}

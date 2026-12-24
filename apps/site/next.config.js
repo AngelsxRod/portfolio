@@ -23,4 +23,6 @@ module.exports = withNextIntl({
       })),
     ),
   outputFileTracingRoot: path.join(__dirname, "../../"),
+  // Las imágenes para compartir leen sus fuentes del disco en cada petición.
+  outputFileTracingIncludes: { "/**": ["./assets/fonts/**"] },
 });

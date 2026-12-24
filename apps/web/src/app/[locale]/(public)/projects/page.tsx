@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import "@/styles/os/projects.css";
 import { getPublicProjects } from "@/lib/public-projects";
@@ -12,6 +12,8 @@ import {
   type ExplorerProject,
 } from "@/components/os/project-explorer";
 import { Ticker } from "@/components/os/ticker";
+import { JsonLd } from "@/components/json-ld";
+import { absolute, breadcrumbs, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -25,9 +27,12 @@ export async function generateMetadata({
 }
 
 export default async function ProjectsPage() {
-  const [t, explorer] = await Promise.all([
+  const [t, explorer, nav, meta, locale] = await Promise.all([
     getTranslations("projects"),
     getTranslations("explorer"),
+    getTranslations("nav"),
+    getTranslations("metadata"),
+    getLocale(),
   ]);
   const projects = await getPublicProjects();
   const items: ExplorerProject[] = projects.map((project, index) => {
@@ -46,6 +51,30 @@ export default async function ProjectsPage() {
   });
   return (
     <>
+      <JsonLd
+        data={{
+          "@graph": [
+            webPage(locale, "/projects", {
+              type: "CollectionPage",
+              name: nav("projects"),
+              description: meta("descriptions.projects"),
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: projects.map((project, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  name: project.title,
+                  url: absolute(locale, `/projects/${project.slug}`),
+                })),
+              },
+            }),
+            breadcrumbs(locale, [
+              { name: nav("home"), path: "/" },
+              { name: nav("projects"), path: "/projects" },
+            ]),
+          ],
+        }}
+      />
       <Desktop>
         <Blob shape="pill" style={{ left: 760, top: 720 }} />
         <Blob shape="circle" style={{ right: -90, top: -110 }} />
