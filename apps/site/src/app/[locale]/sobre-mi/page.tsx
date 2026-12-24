@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Closing } from "@/components/closing";
-import { CtaLink, ctaClass, ExternalLink } from "@/components/cta";
+import { CtaLink, ExternalLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
 import { portfolioUrl } from "@/lib/config";
@@ -64,7 +64,7 @@ export default async function AboutPage({
           <p>{t("about.p3")}</p>
           <div className="mt-2 flex flex-wrap gap-3">
             <CtaLink href="/trabajos">{t("about.seeWork")}</CtaLink>
-            <ExternalLink href={portfolioUrl()} className={ctaClass("outline")}>
+            <ExternalLink href={portfolioUrl()} variant="outline">
               {t("footer.portfolio")}
             </ExternalLink>
           </div>

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { CtaLink, ctaClass, ExternalLink } from "./cta";
+import { CtaLink, ExternalLink } from "./cta";
 import { Scene } from "./scene";
 
 /** Llamada final. Con un servicio, prepara el formulario y el mensaje. */
@@ -40,10 +40,7 @@ export function Closing({
               {t("common.quote")}
             </CtaLink>
             {whatsapp && (
-              <ExternalLink
-                href={whatsapp}
-                className={ctaClass("outlineOnDark")}
-              >
+              <ExternalLink href={whatsapp} variant="outlineOnDark">
                 {t("common.whatsapp")}
               </ExternalLink>
             )}

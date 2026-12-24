@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { CaseImage } from "@/components/case-image";
 import { Closing } from "@/components/closing";
-import { ctaClass, ExternalLink } from "@/components/cta";
+import { ExternalLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { NextLink } from "@/components/next-link";
 import { PageHead } from "@/components/page-head";
@@ -81,7 +81,7 @@ export default async function CasePage({ params }: Props) {
         className={main && "pb-[clamp(8.125rem,17vw,15rem)]"}
       >
         {url && (
-          <ExternalLink href={url} className={ctaClass()}>
+          <ExternalLink href={url} variant="primary">
             {t("visit")}
           </ExternalLink>
         )}

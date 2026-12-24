@@ -1,47 +1,42 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@repo/ui/components/button";
 import { cn } from "cn";
 import { Link } from "@/i18n/navigation";
+import { CtaAnchor, type CtaVariant } from "./cta-button";
 
-const variants = {
-  primary: "",
-  /** Botón blanco sobre el cierre azul. */
-  light: "bg-white text-ink hover:bg-pale",
-  outline: "border-ink bg-transparent text-ink hover:bg-ink hover:text-white",
-  outlineOnDark:
-    "border-white bg-transparent text-white hover:bg-white hover:text-ink",
-};
+export { CtaButton, CtaLink, type CtaVariant } from "./cta-button";
 
-export type CtaVariant = keyof typeof variants;
-
-export const ctaClass = (variant: CtaVariant = "primary", className?: string) =>
-  cn(
-    buttonVariants({ size: "lg" }),
-    "h-auto min-h-[3.125rem] rounded-[4px] px-6 py-2 text-base whitespace-normal text-center",
-    variants[variant],
-    className,
-  );
-
-export function CtaLink({
-  variant,
-  className,
-  ...props
-}: ComponentProps<typeof Link> & { variant?: CtaVariant }) {
-  return <Link className={ctaClass(variant, className)} {...props} />;
-}
-
-/** Enlace externo: abre otra pestaña y lo anuncia. */
+/** Enlace externo: abre otra pestaña y lo anuncia. Con `variant`, es un botón. */
 export function ExternalLink({
   href,
   className,
+  variant,
   children,
 }: {
   href: string;
   className?: string;
+  variant?: CtaVariant;
   children: ReactNode;
 }) {
   const t = useTranslations("common");
+  const content = (
+    <>
+      {children}
+      <span className="sr-only"> {t("newTab")}</span>
+    </>
+  );
+  if (variant)
+    return (
+      <CtaAnchor
+        variant={variant}
+        className={className}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {content}
+      </CtaAnchor>
+    );
   return (
     <a
       href={href}
@@ -49,8 +44,7 @@ export function ExternalLink({
       rel="noopener noreferrer"
       className={className}
     >
-      {children}
-      <span className="sr-only"> {t("newTab")}</span>
+      {content}
     </a>
   );
 }
