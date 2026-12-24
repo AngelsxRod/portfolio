@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Service } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
 import { Scene, serviceScene } from "./scene";
+import { SiteCard } from "./site-card";
 
 const tiles: { box: string; text: string }[] = [
   {
@@ -38,10 +39,11 @@ export function ServiceTiles({
         const tile = tiles[index % tiles.length]!;
         return (
           <li key={service.id} className="flex">
-            <Link
-              href={`/servicios/${service.slug}`}
+            <SiteCard
+              render={<Link href={`/servicios/${service.slug}`} />}
               className={cn(
-                "group flex w-full flex-col gap-3.5 rounded-[4px] p-[clamp(1.5rem,3vw,2.5rem)] pt-4",
+                // La escena va primero: Card le quitaría el relleno de arriba.
+                "group w-full gap-3.5 p-[clamp(1.5rem,3vw,2.5rem)] pt-4 has-[>img:first-child]:pt-4",
                 tile.box,
               )}
             >
@@ -55,7 +57,7 @@ export function ServiceTiles({
               <p className={cn("max-w-[27em]", tile.text)}>
                 {localized(service, "summary", locale)}
               </p>
-            </Link>
+            </SiteCard>
           </li>
         );
       })}

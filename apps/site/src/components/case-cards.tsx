@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { type Case, orderedImages } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
 import { CaseImage } from "./case-image";
+import { SiteCard } from "./site-card";
 
 /** Hasta tres trabajos en fila. */
 export function CaseCards({
@@ -29,9 +30,9 @@ export function CaseCards({
               featureFirst && index === 0 ? "grow-[1.6]" : "grow",
             )}
           >
-            <Link
-              href={`/trabajos/${project.slug}`}
-              className="group flex flex-col gap-3.5"
+            <SiteCard
+              render={<Link href={`/trabajos/${project.slug}`} />}
+              className="group gap-3.5 rounded-none"
             >
               {image && (
                 <CaseImage
@@ -54,7 +55,7 @@ export function CaseCards({
                   {localized(project, "summary", locale)}
                 </span>
               </span>
-            </Link>
+            </SiteCard>
           </li>
         );
       })}
