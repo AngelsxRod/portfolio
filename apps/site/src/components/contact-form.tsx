@@ -2,12 +2,11 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
-import { Button } from "@repo/ui/components/button";
-import { FieldError } from "@repo/ui/components/field";
+import { Field, FieldError } from "@repo/ui/components/field";
 import { FormField } from "@repo/ui/components/form-field";
 import { Input } from "@repo/ui/components/input";
 import {
@@ -22,7 +21,7 @@ import {
   type ContactValues,
   serverFieldErrors,
 } from "@/lib/contact-schema";
-import { ctaClass } from "./cta";
+import { CtaButton } from "./cta";
 import { SiteCard } from "./site-card";
 
 const inputClass = "h-auto min-h-[3.125rem] px-3.5 py-3 text-base md:text-base";
@@ -76,15 +75,15 @@ export function ContactForm({
       >
         <h2 className="text-3xl leading-tight">{t("sentTitle")}</h2>
         <p className="text-soft">{t("sentText")}</p>
-        <Button
-          className={ctaClass("outline")}
+        <CtaButton
+          variant="outline"
           onClick={() => {
             form.reset();
             setSent(false);
           }}
         >
           {t("sentAgain")}
-        </Button>
+        </CtaButton>
       </SiteCard>
     );
 
@@ -123,8 +122,6 @@ export function ContactForm({
     turnstile.current?.reset();
     form.setValue("turnstileToken", "");
   }
-
-  const tokenError = form.formState.errors.turnstileToken;
 
   return (
     <form
@@ -204,27 +201,35 @@ export function ContactForm({
           )}
         </FormField>
       </div>
+      <Controller
+        control={form.control}
+        name="turnstileToken"
+        render={({ fieldState }) => (
+          // Sin etiqueta: el control es el propio desafío de Turnstile.
+          <Field
+            data-invalid={fieldState.invalid}
+            className="gap-0 sm:col-span-full"
+          >
+            <Turnstile
+              ref={turnstile}
+              siteKey={siteKey}
+              options={{ language: locale, theme: "light" }}
+              onSuccess={(token) =>
+                form.setValue("turnstileToken", token, {
+                  shouldValidate: true,
+                })
+              }
+              onExpire={() => form.setValue("turnstileToken", "")}
+              onError={() => form.setValue("turnstileToken", "")}
+            />
+            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
       <div className="sm:col-span-full">
-        <Turnstile
-          ref={turnstile}
-          siteKey={siteKey}
-          options={{ language: locale, theme: "light" }}
-          onSuccess={(token) =>
-            form.setValue("turnstileToken", token, { shouldValidate: true })
-          }
-          onExpire={() => form.setValue("turnstileToken", "")}
-          onError={() => form.setValue("turnstileToken", "")}
-        />
-        {tokenError && <FieldError errors={[tokenError]} />}
-      </div>
-      <div className="sm:col-span-full">
-        <Button
-          type="submit"
-          className={ctaClass("primary")}
-          disabled={form.formState.isSubmitting}
-        >
+        <CtaButton type="submit" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting ? t("sending") : t("send")}
-        </Button>
+        </CtaButton>
       </div>
     </form>
   );

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@repo/ui/components/button";
 import {
   Collapsible,
   CollapsibleContent,
@@ -12,7 +11,7 @@ import { cn } from "cn";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isCurrent, sections } from "@/lib/routes";
 import { Logo } from "./brand";
-import { CtaLink, ctaClass } from "./cta";
+import { CtaButton, CtaLink } from "./cta";
 
 export function SiteHeader() {
   const t = useTranslations();
@@ -68,11 +67,9 @@ export function SiteHeader() {
           </nav>
           <CollapsibleTrigger
             render={
-              <Button
-                className={ctaClass(
-                  "outlineOnDark",
-                  "min-h-11 px-4 nav:hidden",
-                )}
+              <CtaButton
+                variant="outlineOnDark"
+                className="min-h-11 px-4 nav:hidden"
               />
             }
           >

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/contact-form";
-import { ctaClass, ExternalLink, TextLink } from "@/components/cta";
+import { ExternalLink, TextLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
 import { SiteCard } from "@/components/site-card";
@@ -94,7 +94,7 @@ export default async function ContactPage({
               {t("contact.chatTitle")}
             </h2>
             <p className="text-soft">{t("contact.chatText")}</p>
-            <ExternalLink href={whatsapp} className={ctaClass("outline")}>
+            <ExternalLink href={whatsapp} variant="outline">
               {t("common.whatsapp")}
             </ExternalLink>
           </SiteCard>

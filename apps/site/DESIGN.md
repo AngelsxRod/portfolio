@@ -59,7 +59,7 @@ Plantillas de React Email en `apps/api/src/contact/emails`: cabecera de grafito 
 - Cabecera oscura en cada página; en el inicio y en cada trabajo, las capturas reales montan sobre su borde.
 - Contenido alineado a la izquierda, con las utilidades `wrap`, `section-y`, `title-page` y `title-section`.
 - Radio de 4 px. Sin sombras ni degradados.
-- Botones de 50 px de alto con `CtaLink` o `ctaClass`; enlaces con texto que nombra la acción.
+- Botones de 50 px de alto con el `Button` de shadcn: `CtaButton`, `CtaLink` para enlaces internos y `ExternalLink` con `variant` para otros sitios (siguen siendo enlaces para los lectores de pantalla). Enlaces con texto que nombra la acción.
 - Recuadros (mosaicos de servicio, tarjetas de trabajos, avisos de contacto) con `SiteCard`, el `Card` de shadcn sin borde ni relleno propios: cada uso pone su fondo y su espacio.
 - El menú pasa a un botón «Menú» por debajo de 820 px (`nav:`).
 - Movimiento solo como respuesta a una acción, desactivado con `prefers-reduced-motion`.
