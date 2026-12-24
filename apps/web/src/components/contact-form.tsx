@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import * as z from "zod";
@@ -10,7 +10,7 @@ import { Button } from "@repo/ui/components/button";
 import { Input } from "@repo/ui/components/input";
 import { Textarea } from "@repo/ui/components/textarea";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
-import { FieldError, FieldGroup } from "@repo/ui/components/field";
+import { Field, FieldError, FieldGroup } from "@repo/ui/components/field";
 import { ProfileAvatar } from "@/components/os/avatar";
 import { toast } from "@repo/ui/components/sonner";
 import { FormField } from "@/components/form-field";
@@ -145,8 +145,6 @@ export function ContactForm({ siteKey }: { siteKey: string | null }) {
     form.setValue("turnstileToken", "");
   }
 
-  const tokenError = form.formState.errors.turnstileToken;
-
   return (
     <form noValidate className="os-form" onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup>
@@ -204,19 +202,32 @@ export function ContactForm({ siteKey }: { siteKey: string | null }) {
             />
           )}
         </FormField>
-        <div>
-          <Turnstile
-            ref={turnstile}
-            siteKey={siteKey}
-            options={{ language: locale, theme: "dark" }}
-            onSuccess={(token) =>
-              form.setValue("turnstileToken", token, { shouldValidate: true })
-            }
-            onExpire={() => form.setValue("turnstileToken", "")}
-            onError={() => form.setValue("turnstileToken", "")}
-          />
-          {tokenError && <FieldError errors={[tokenError]} />}
-        </div>
+        <Controller
+          control={form.control}
+          name="turnstileToken"
+          render={({ field, fieldState }) => (
+            // Sin etiqueta: el control es el propio desafío de Turnstile. Con
+            // un token válido se oculta; vuelve si caduca, falla o se reinicia.
+            <Field
+              data-invalid={fieldState.invalid}
+              className={field.value ? "hidden" : "gap-0"}
+            >
+              <Turnstile
+                ref={turnstile}
+                siteKey={siteKey}
+                options={{ language: locale, theme: "dark" }}
+                onSuccess={(token) =>
+                  form.setValue("turnstileToken", token, {
+                    shouldValidate: true,
+                  })
+                }
+                onExpire={() => form.setValue("turnstileToken", "")}
+                onError={() => form.setValue("turnstileToken", "")}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
       </FieldGroup>
       <Button
         type="submit"
