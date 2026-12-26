@@ -429,16 +429,30 @@ Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el p
 
 #### Rediseño de `kaled.dev` sobre la misma marca (2026-12-25)
 
-A pedido del usuario, con la portada vista antes en un prototipo. En la rama `feat/site-rediseno`; no está en producción.
+A pedido del usuario, con la portada vista antes en un prototipo. En producción desde el 2026-12-25 (PR #11). La reemplaza el «piso de baldosas», más abajo.
 
 - [x] Portada: las piezas de la K se ordenan al entrar (`HeroScene`), los servicios forman una K y una cordillera cierra la página.
 - [x] Servicios: escena propia en el índice; cada página conserva el color y la forma de su mosaico, y la escena viaja entre las dos.
 - [x] Trabajos: escena propia, primer trabajo a todo el ancho y captura en «Siguiente trabajo».
 - [x] «Cómo trabajo» en escalera, «Sobre mí» recompuesta, recuadro de WhatsApp con forma de cuarto e índice en las páginas legales.
 - [x] `escenas.py`: escenas `servicios`, `trabajos`, `cordillera` y capas de `inicio`; también funciona en Mac (Metal).
-- [ ] Revisión del usuario y despliegue.
+- [x] Revisión del usuario y despliegue.
 
 **Verificación:** compilación, formato, lint y pruebas en verde (sitio 29, web 67, API 88; 230 de persistencia omitidas sin base de datos). Compilación de producción con una API simulada: 14 páginas en 8 anchos (320 a 1920 px) sin desbordes ni textos cortados y consola limpia; animación, `prefers-reduced-motion`, sin JavaScript, transiciones, menú móvil y `?servicio=`. No se probó el envío del formulario ni un teléfono real.
+
+#### `kaled.dev`: piso de baldosas (2026-12-25)
+
+El usuario pidió un cambio más drástico, con el mismo logo y los mismos colores, y aprobó el [prototipo](https://claude.ai/artifact/L3v7xibjcxzJNwq2YDxA5G). En la rama `feat/site-piso`; no está en producción.
+
+- [x] Dibujos planos con las piezas de la K, en baldosas que se ordenan al verse (`Floor`). Reemplazan las escenas 3D.
+- [x] Todas las páginas en bloques de color de borde a borde; titulares en Archivo y barra fija.
+- [x] El ícono de cada servicio decide su color y su dibujo. Sin cambios en la API.
+- [x] Contacto: el sobre se ordena conforme se llena el formulario.
+- [x] Aviso de cookies más compacto: en teléfono ya no tapa los botones de la portada.
+- [x] Teléfono: menú a pantalla completa con el idioma, servicios en filas alternadas, sobre encima del formulario, botones parejos y pie en dos columnas.
+- [ ] Revisión del usuario y despliegue.
+
+**Verificación:** compilación de producción con una API simulada: 13 rutas (y la portada y un servicio en inglés) entre 320 y 1920 px, sin desbordes y con la consola limpia; API con un solo servicio de ícono desconocido, trabajos sin capturas ni enlace, listas vacías y API caída; menú móvil, `?servicio=`, errores por campo y envío simulado del formulario. No se probó el envío real ni un teléfono real.
 
 ## Registro de entregas
 

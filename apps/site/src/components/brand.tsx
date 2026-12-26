@@ -25,22 +25,11 @@ export function Mark({
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-3">
-      <Mark className="h-8" accent={onDark ? "fill-sky" : "fill-blue"} />
-      <span className="font-display text-[1.875rem] leading-none font-semibold tracking-[-0.015em]">
+    <span className="inline-flex items-center gap-2.5">
+      <Mark className="h-7 sm:h-8" accent={onDark ? "fill-sky" : "fill-blue"} />
+      <span className="font-logo text-[1.625rem] sm:text-[1.75rem] leading-none font-semibold tracking-[-0.015em]">
         Kaled
       </span>
     </span>
-  );
-}
-
-/** Isotipo ampliado de fondo; se oculta en pantallas pequeñas. */
-export function Watermark({ className }: { className: string }) {
-  return (
-    <Mark
-      className={cn("pointer-events-none absolute hidden nav:block", className)}
-      base="fill-ink-2"
-      accent="fill-ink-3"
-    />
   );
 }

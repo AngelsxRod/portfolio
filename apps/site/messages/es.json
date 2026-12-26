@@ -15,7 +15,8 @@
     "quote": "Pedir cotización",
     "whatsapp": "Escribirme por WhatsApp",
     "newTab": "(se abre en otra pestaña)",
-    "language": "Idioma"
+    "language": "Idioma",
+    "close": "Cerrar"
   },
   "nav": {
     "services": "Servicios",
@@ -29,7 +30,6 @@
   },
   "footer": {
     "services": "Servicios",
-    "site": "Sitio",
     "contact": "Contacto",
     "portfolio": "Portafolio técnico",
     "location": "Guatemala",
@@ -56,7 +56,9 @@
     "includes": "Qué incluye",
     "next": "Siguiente servicio",
     "builtSites": "Trabajos que he construido",
-    "empty": "Estoy actualizando esta lista. Mientras tanto, cuéntame qué necesitas y te digo si puedo ayudarte."
+    "empty": "Estoy actualizando esta lista. Mientras tanto, cuéntame qué necesitas y te digo si puedo ayudarte.",
+    "see": "Ver servicio",
+    "seeNamed": "Ver servicio: {name}"
   },
   "work": {
     "title": "Trabajos",

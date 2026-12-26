@@ -53,7 +53,7 @@ export function TextLink({ className, ...props }: ComponentProps<typeof Link>) {
   return (
     <Link
       className={cn(
-        "inline-flex min-h-11 items-center font-semibold text-blue underline underline-offset-[5px] hover:text-deep",
+        "inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-[5px] hover:decoration-4",
         className,
       )}
       {...props}

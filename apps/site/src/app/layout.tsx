@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Besley, Libre_Franklin } from "next/font/google";
+import { Archivo, Besley, Libre_Franklin } from "next/font/google";
 import { Toaster } from "@repo/ui/components/sonner";
 import { portfolioUrl, siteOrigin } from "@/lib/config";
 import "@/styles/site.css";
 
+/** Títulos. El eje de ancho permite que el titular llene su renglón. */
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+/** Solo el nombre del logo. */
 const besley = Besley({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: "600",
   variable: "--font-besley",
 });
 
@@ -36,7 +44,10 @@ export default async function RootLayout({
 }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${besley.variable} ${franklin.variable}`}>
+    <html
+      lang={locale}
+      className={`${archivo.variable} ${besley.variable} ${franklin.variable}`}
+    >
       <body>
         {children}
         <Toaster position="top-right" richColors theme="light" />

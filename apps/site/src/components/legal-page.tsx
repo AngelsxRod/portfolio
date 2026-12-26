@@ -30,10 +30,14 @@ export async function LegalPage({ page }: { page: LegalKey }) {
       <PageHead
         title={t(`legal.${page}.title`)}
         intro={t(`legal.${page}.intro`)}
+        tone="mist"
       />
-      <div className="wrap section-y grid items-start gap-x-16 gap-y-10 nav:grid-cols-[1fr_2.1fr]">
-        <nav aria-labelledby="indice" className="nav:sticky nav:top-8">
-          <h2 id="indice" className="mb-2 font-body text-base font-semibold">
+      <div className="gut grid py-[clamp(2.5rem,5vw,4.75rem)] items-start gap-x-16 gap-y-10 nav:grid-cols-[1fr_2.1fr]">
+        <nav aria-labelledby="indice" className="nav:sticky nav:top-24">
+          <h2
+            id="indice"
+            className="mb-2 font-body text-base font-semibold tracking-normal"
+          >
             {t("legal.contents")}
           </h2>
           <ul>
@@ -53,7 +57,7 @@ export async function LegalPage({ page }: { page: LegalKey }) {
           <p className="text-soft">{t("legal.updated")}</p>
           {sections.map(({ title, text, items }, index) => (
             <section key={title} id={`seccion-${index + 1}`}>
-              <h2 className="mb-2 text-[1.75rem] leading-tight">{title}</h2>
+              <h2 className="title-block mb-3">{title}</h2>
               <p className="text-soft">{text}</p>
               {items && (
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-soft">

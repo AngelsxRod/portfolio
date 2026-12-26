@@ -15,7 +15,8 @@
     "quote": "Request a quote",
     "whatsapp": "Message me on WhatsApp",
     "newTab": "(opens in a new tab)",
-    "language": "Language"
+    "language": "Language",
+    "close": "Close"
   },
   "nav": {
     "services": "Services",
@@ -29,7 +30,6 @@
   },
   "footer": {
     "services": "Services",
-    "site": "Site",
     "contact": "Contact",
     "portfolio": "Technical portfolio",
     "location": "Guatemala",
@@ -56,7 +56,9 @@
     "includes": "What is included",
     "next": "Next service",
     "builtSites": "Work I have built",
-    "empty": "I am updating this list. In the meantime, tell me what you need and I will let you know if I can help."
+    "empty": "I am updating this list. In the meantime, tell me what you need and I will let you know if I can help.",
+    "see": "See service",
+    "seeNamed": "See service: {name}"
   },
   "work": {
     "title": "Work",

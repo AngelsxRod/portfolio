@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import ReactMarkdown from "react-markdown";
-import { cn } from "cn";
-import { CaseCards } from "@/components/case-cards";
-import { CheckList } from "@/components/check-list";
+import { CaseTiles } from "@/components/case-blocks";
 import { Closing } from "@/components/closing";
-import { CtaLink } from "@/components/cta";
+import { ContactActions } from "@/components/contact-actions";
+import { TextLink } from "@/components/cta";
+import { Floor } from "@/components/floor";
+import { Includes } from "@/components/includes";
 import { JsonLd } from "@/components/json-ld";
-import { NextLink } from "@/components/next-link";
-import { PageHead } from "@/components/page-head";
-import { Scene, serviceScene } from "@/components/scene";
-import { Shared } from "@/components/shared";
+import { NextLink, nextArt } from "@/components/next-link";
+import { BackLink, SectionHead } from "@/components/page-head";
+import { Split, splitArt } from "@/components/split";
 import { getCases, getService, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
 import { absolute, breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { serviceTone } from "@/lib/service-tone";
+import { serviceLook } from "@/lib/tone";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -37,6 +37,8 @@ export default async function ServicePage({ params }: Props) {
   const { item: service, next } = found;
   const title = localized(service, "title", locale);
   const summary = localized(service, "summary", locale);
+  const includes = localized(service, "includes", locale);
+  const { tone, art } = serviceLook(service.icon);
   // Los trabajos publicados son sitios: solo respaldan ese servicio.
   const cases = service.icon === "web" ? await optional(getCases()) : [];
   const path = `/servicios/${slug}`;
@@ -69,36 +71,35 @@ export default async function ServicePage({ params }: Props) {
           ],
         }}
       />
-      <PageHead
-        title={title}
-        intro={summary}
-        back={{ href: "/servicios", label: t("services.all") }}
-        scene={serviceScene(service.icon)}
-        panel={serviceTone(service.icon).panel}
-        shared={`servicio-${slug}`}
-      />
-      <section className="wrap section-y grid gap-x-20 gap-y-12 md:grid-cols-[1.2fr_1fr]">
-        <div className="flex flex-col items-start gap-6">
-          <div className="rich-text rich-lead">
-            <ReactMarkdown>
-              {localized(service, "description", locale)}
-            </ReactMarkdown>
+      <Split
+        tone={tone}
+        flip
+        art={<Floor art={art} playful className={splitArt} />}
+      >
+        <BackLink href="/servicios" label={t("services.all")} />
+        <h1 className="title-page">{title}</h1>
+        <p className="lead">{summary}</p>
+        <ContactActions tone={tone} service={{ slug, title }} />
+      </Split>
+      <section className="gut grid gap-x-20 gap-y-10 py-[clamp(2.5rem,5vw,4.75rem)] md:grid-cols-[1.15fr_1fr]">
+        <div className="rich-text rich-lead">
+          <ReactMarkdown>
+            {localized(service, "description", locale)}
+          </ReactMarkdown>
+        </div>
+        {includes.length > 0 && (
+          <div>
+            <h2 className="title-block mb-5">{t("services.includes")}</h2>
+            <Includes items={includes} />
           </div>
-          <CtaLink href={{ pathname: "/contacto", query: { servicio: slug } }}>
-            {t("common.quote")}
-          </CtaLink>
-        </div>
-        <div>
-          <h2 className="mb-[1.125rem] text-[1.75rem] leading-tight">
-            {t("services.includes")}
-          </h2>
-          <CheckList items={localized(service, "includes", locale)} />
-        </div>
+        )}
       </section>
       {cases.length > 0 && (
-        <section className="wrap flex flex-col gap-8 pb-[clamp(3.5rem,7vw,6.25rem)]">
-          <h2 className="title-section">{t("services.builtSites")}</h2>
-          <CaseCards cases={cases} heading="h3" />
+        <section>
+          <SectionHead title={t("services.builtSites")} className="pt-0">
+            <TextLink href="/trabajos">{t("home.allWork")}</TextLink>
+          </SectionHead>
+          <CaseTiles cases={cases.slice(0, 3)} />
         </section>
       )}
       {next && (
@@ -106,19 +107,8 @@ export default async function ServicePage({ params }: Props) {
           href={`/servicios/${next.slug}`}
           label={t("services.next")}
           title={localized(next, "title", locale)}
-          art={
-            <Shared name={`servicio-${next.slug}`}>
-              <Scene
-                name={serviceScene(next.icon)}
-                className="w-[70%] max-w-[24rem]"
-              />
-            </Shared>
-          }
-          // `panel` está pensado para la cabecera; aquí el fondo es blanco.
-          artClassName={cn(
-            serviceTone(next.icon).panel,
-            serviceTone(next.icon).box,
-          )}
+          tone={serviceLook(next.icon).tone}
+          art={<Floor art={serviceLook(next.icon).art} className={nextArt} />}
         />
       )}
       <Closing service={{ slug, title }} />
