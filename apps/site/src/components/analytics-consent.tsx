@@ -34,30 +34,31 @@ export function AnalyticsConsent({ measurementId }: { measurementId: string }) {
   if (consent === undefined || (consent && !reopened)) return null;
 
   return (
+    // Pegada al final de la página: se ve siempre abajo y no tapa el pie.
     <SiteCard
       ref={panel}
       role="region"
       aria-label={t("title")}
       tabIndex={-1}
-      className="fixed inset-x-3 bottom-3 z-40 gap-3 rounded-none border-2 border-ink bg-white p-4 text-ink sm:right-auto sm:max-w-md sm:p-5"
+      className="on-dark gut sticky bottom-0 z-10 flex-col gap-x-8 gap-y-2.5 rounded-none border-t border-ink-3 bg-ink py-2.5 text-white md:flex-row md:items-center md:justify-between md:py-2"
     >
-      <p className="text-base leading-snug">
+      <p className="text-[0.9375rem] leading-snug">
         {t("text")}{" "}
         <TextLink href="/cookies" className="inline">
           {t("more")}
         </TextLink>
       </p>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid flex-none grid-cols-2 gap-2.5">
         <CtaButton
-          variant="outline"
-          className="min-h-12"
+          variant="outlineOnDark"
+          className="min-h-11 py-1.5"
           onClick={() => setConsent("granted")}
         >
           {t("accept")}
         </CtaButton>
         <CtaButton
-          variant="outline"
-          className="min-h-12"
+          variant="outlineOnDark"
+          className="min-h-11 py-1.5"
           onClick={() => setConsent("denied")}
         >
           {t("reject")}

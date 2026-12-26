@@ -148,7 +148,7 @@
   },
   "analytics": {
     "title": "Cookies de medición",
-    "text": "¿Me dejas usar Google Analytics para saber qué páginas se visitan? Guarda cookies en tu navegador y solo se activa si aceptas.",
+    "text": "¿Me dejas usar Google Analytics para medir las visitas? Solo guarda cookies si aceptas.",
     "accept": "Aceptar",
     "reject": "Rechazar",
     "more": "Más información",

@@ -442,7 +442,7 @@ A pedido del usuario, con la portada vista antes en un prototipo. En producción
 
 #### `kaled.dev`: piso de baldosas (2026-12-25)
 
-El usuario pidió un cambio más drástico, con el mismo logo y los mismos colores, y aprobó el [prototipo](https://claude.ai/artifact/L3v7xibjcxzJNwq2YDxA5G). En la rama `feat/site-piso`; no está en producción.
+El usuario pidió un cambio más drástico, con el mismo logo y los mismos colores, y aprobó el [prototipo](https://claude.ai/artifact/L3v7xibjcxzJNwq2YDxA5G). En producción desde el 2026-12-25 (PR #12).
 
 - [x] Dibujos planos con las piezas de la K, en baldosas que se ordenan al verse (`Floor`). Reemplazan las escenas 3D.
 - [x] Todas las páginas en bloques de color de borde a borde; titulares en Archivo y barra fija.
@@ -450,7 +450,8 @@ El usuario pidió un cambio más drástico, con el mismo logo y los mismos color
 - [x] Contacto: el sobre se ordena conforme se llena el formulario.
 - [x] Aviso de cookies más compacto: en teléfono ya no tapa los botones de la portada.
 - [x] Teléfono: menú a pantalla completa con el idioma, servicios en filas alternadas, sobre encima del formulario, botones parejos y pie en dos columnas.
-- [ ] Revisión del usuario y despliegue.
+- [x] Revisión del usuario y despliegue.
+- [x] Aviso de cookies como franja delgada abajo, sin tapar el pie.
 
 **Verificación:** compilación de producción con una API simulada: 13 rutas (y la portada y un servicio en inglés) entre 320 y 1920 px, sin desbordes y con la consola limpia; API con un solo servicio de ícono desconocido, trabajos sin capturas ni enlace, listas vacías y API caída; menú móvil, `?servicio=`, errores por campo y envío simulado del formulario. No se probó el envío real ni un teléfono real.
 
