@@ -16,6 +16,7 @@ import {
 import { toast } from "@repo/ui/components/sonner";
 import { Textarea } from "@repo/ui/components/textarea";
 import { applyServerErrors } from "@repo/ui/lib/form";
+import { trackEvent } from "@/lib/analytics";
 import {
   contactSchema,
   type ContactValues,
@@ -99,6 +100,8 @@ export function ContactForm({
         }),
       });
       if (response.ok) {
+        // Solo el servicio elegido: nunca datos personales.
+        trackEvent("generate_lead", { service: service || "sin definir" });
         setSent(true);
         return;
       }
