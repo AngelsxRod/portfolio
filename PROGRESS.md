@@ -406,7 +406,17 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 
 **Verificación:** `pnpm check` en verde (sitio 23, web 67 y API 88 pruebas; las de persistencia omitidas porque esta entrega no toca la API). Con las compilaciones de producción y una API simulada: etiquetas `og:*`, `twitter:*`, canónica y hreflang en páginas de los dos sitios y los dos idiomas; las imágenes probadas (4 del sitio y las 7 del portafolio) responden PNG de 1200 × 630, y se revisaron a la vista la portada y un trabajo o proyecto de cada sitio; JSON-LD, `robots.txt`, `sitemap.xml` y manifiesto con el contenido esperado; `/admin/login` y `/components` con `noindex`; las fuentes aparecen en el trazado de cada ruta de imagen. Solo lectura en producción: `portafolio.kaled.dev/robots.txt` daba 404 y el mapa de `kaled.dev` coincide con el código.
 
-**Pendientes:** probar las vistas previas reales tras desplegar (validador de Facebook o LinkedIn, y la prueba de resultados enriquecidos de Google) y enviar los dos mapas a Search Console. El nombre de la persona en el portafolio sale del perfil publicado; kaled.dev usa «Angel Kaled Rodriguez».
+**Pendientes:** probar las vistas previas reales tras desplegar (validador de Facebook o LinkedIn, y la prueba de resultados enriquecidos de Google). El nombre de la persona en el portafolio sale del perfil publicado; kaled.dev usa «Angel Kaled Rodriguez».
+
+#### Google Analytics y Search Console (2026-12-25)
+
+- [x] Search Console: `kaled.dev` como propiedad de dominio (cubre los subdominios), verificada con un registro TXT en Cloudflare. Los mapas de `kaled.dev` (28 páginas) y `portafolio.kaled.dev` (30) enviados y leídos con estado «Correcto».
+- [x] Analytics: cuenta «Kaled» y propiedad `kaled.dev`, con hora de Guatemala y sin compartir datos con Google.
+- [x] `apps/site`: Google Analytics carga solo si el visitante acepta. La decisión se cambia desde el pie; al rechazar se borran las cookies `_ga`. Evento `generate_lead` al enviar el formulario, solo con el servicio elegido. Aviso de privacidad actualizado en los dos idiomas.
+- [ ] Definir `GA_MEASUREMENT_ID` en producción de `portfolio-site` y desplegar.
+- [ ] Marcar `generate_lead` como evento clave y vincular Search Console con Analytics.
+
+**Verificación:** en local con el ID real: ninguna petición a Google antes de aceptar, vistas de página al aceptar y al navegar (respuesta 204), y sin cookies `_ga` tras rechazar. El evento del formulario se probó solo con pruebas unitarias.
 
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 

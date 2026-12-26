@@ -141,18 +141,26 @@
     "general": "Hola, Kaled. Quiero pedir una cotización.",
     "service": "Hola, Kaled. Me interesa el servicio «{service}»."
   },
+  "analytics": {
+    "title": "Cookies de medición",
+    "text": "¿Me dejas usar Google Analytics para saber qué páginas se visitan? Guarda cookies en tu navegador y solo se activa si aceptas.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "more": "Más información",
+    "settings": "Cookies de medición"
+  },
   "privacy": {
     "title": "Aviso de privacidad",
     "intro": "Qué datos recibo por este sitio y para qué los uso.",
     "description": "Qué datos recibe este sitio y para qué se usan.",
     "whatTitle": "Qué datos recibo",
-    "whatText": "Los que escribes en el formulario: nombre, correo, teléfono, servicio de interés y mensaje. Nada más.",
+    "whatText": "Los que escribes en el formulario: nombre, correo, teléfono, servicio de interés y mensaje. Si aceptas la medición, también datos de tu visita: páginas que ves, tipo de dispositivo y ubicación aproximada.",
     "useTitle": "Para qué los uso",
-    "useText": "Para responder tu solicitud y preparar una cotización. No los vendo ni los uso para enviarte publicidad.",
+    "useText": "Para responder tu solicitud y preparar una cotización. Los datos de visita me ayudan a mejorar el sitio. No los vendo ni los uso para enviarte publicidad.",
     "whereTitle": "Por dónde pasan",
     "whereText": "El formulario me llega por correo mediante Resend, que también te envía una confirmación, y no se guarda en la base de datos del sitio. Cloudflare Turnstile comprueba que quien escribe es una persona, para lo que recibe datos técnicos como tu dirección IP. Si me escribes por WhatsApp, se aplican las condiciones de WhatsApp.",
     "cookiesTitle": "Cookies",
-    "cookiesText": "El sitio guarda una cookie para recordar el idioma que elegiste. No uso cookies de publicidad ni de seguimiento.",
+    "cookiesText": "El sitio guarda una cookie para recordar el idioma que elegiste. Si aceptas, Google Analytics guarda además cookies de medición (_ga) y Google procesa los datos de tu visita. Si rechazas, no se carga. Puedes cambiar de opinión en «Cookies de medición», al pie de cada página. No uso cookies de publicidad.",
     "rightsTitle": "Tus datos",
     "rightsText": "Puedes pedirme que te diga qué datos tuyos conservo, que los corrija o que los borre. Escríbeme desde la página de contacto."
   },

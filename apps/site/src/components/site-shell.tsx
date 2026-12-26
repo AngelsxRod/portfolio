@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { getServices, optional } from "@/lib/content";
+import { analyticsId } from "@/lib/config";
+import { AnalyticsConsent } from "./analytics-consent";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
@@ -9,6 +11,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
     getTranslations("common"),
     optional(getServices()),
   ]);
+  const measurementId = analyticsId();
   return (
     <>
       <a
@@ -22,6 +25,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter services={services} />
+      {measurementId && <AnalyticsConsent measurementId={measurementId} />}
     </>
   );
 }

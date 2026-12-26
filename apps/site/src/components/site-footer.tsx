@@ -2,11 +2,12 @@ import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Separator } from "@repo/ui/components/separator";
 import { Link } from "@/i18n/navigation";
-import { portfolioUrl } from "@/lib/config";
+import { analyticsId, portfolioUrl } from "@/lib/config";
 import type { Service } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
 import { sections } from "@/lib/routes";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { AnalyticsSettings } from "./analytics-consent";
 import { Logo } from "./brand";
 import { ExternalLink } from "./cta";
 import { LanguageSwitch } from "./language-switch";
@@ -63,6 +64,11 @@ export function SiteFooter({ services }: { services: Service[] }) {
               {t("nav.privacy")}
             </Link>
           </li>
+          {analyticsId() && (
+            <li>
+              <AnalyticsSettings className={linkClass} />
+            </li>
+          )}
         </Column>
         <Column title={t("footer.contact")}>
           <li>

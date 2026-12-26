@@ -141,18 +141,26 @@
     "general": "Hi Kaled, I would like to request a quote.",
     "service": "Hi Kaled, I am interested in the “{service}” service."
   },
+  "analytics": {
+    "title": "Analytics cookies",
+    "text": "May I use Google Analytics to learn which pages people visit? It stores cookies in your browser and only runs if you accept.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "more": "Learn more",
+    "settings": "Analytics cookies"
+  },
   "privacy": {
     "title": "Privacy notice",
     "intro": "What data I receive through this site and how I use it.",
     "description": "What data this site receives and how it is used.",
     "whatTitle": "What data I receive",
-    "whatText": "What you type in the form: name, email, phone, service of interest and message. Nothing else.",
+    "whatText": "What you type in the form: name, email, phone, service of interest and message. If you accept analytics, also data about your visit: pages you view, device type and approximate location.",
     "useTitle": "How I use it",
-    "useText": "To answer your request and prepare a quote. I do not sell it or use it to send you advertising.",
+    "useText": "To answer your request and prepare a quote. Visit data helps me improve the site. I do not sell it or use it to send you advertising.",
     "whereTitle": "Where it goes",
     "whereText": "The form reaches me by email through Resend, which also sends you a confirmation, and is not stored in the site's database. Cloudflare Turnstile checks that a person is writing, and receives technical data such as your IP address to do so. If you message me on WhatsApp, WhatsApp's terms apply.",
     "cookiesTitle": "Cookies",
-    "cookiesText": "The site stores one cookie to remember the language you chose. I do not use advertising or tracking cookies.",
+    "cookiesText": "The site stores one cookie to remember the language you chose. If you accept, Google Analytics also stores analytics cookies (_ga) and Google processes the data about your visit. If you reject, it is not loaded. You can change your mind under “Analytics cookies” at the bottom of every page. I do not use advertising cookies.",
     "rightsTitle": "Your data",
     "rightsText": "You can ask me what data of yours I keep, or ask me to correct or delete it. Write to me from the contact page."
   },

@@ -25,6 +25,7 @@ services:
       PORTFOLIO_URL: http://localhost:3000
       WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
     ports:
       - 3002:3002
     networks:

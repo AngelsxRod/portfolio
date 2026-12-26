@@ -75,7 +75,7 @@ Para revisar el diseño de los correos sin enviarlos: `pnpm --filter api build &
 El repositorio está vinculado a tres proyectos Vercel: `portfolio-site` (`apps/site`, Next.js, `kaled.dev`), `portfolio-web` (`apps/web`, Next.js, `portafolio.kaled.dev`) y `portfolio-api` (`apps/api`, NestJS, `api.kaled.dev`). Todos usan Node.js 24 y se despliegan desde `main`.
 
 - `portfolio-web` necesita `API_URL` con la URL pública de `portfolio-api`.
-- `portfolio-site` necesita `API_URL`, `SITE_ORIGIN`, `PORTFOLIO_URL`, `TURNSTILE_SITE_KEY` y, si se quiere el botón, `WHATSAPP_NUMBER`. `SITE_ORIGIN` debe ser igual en `portfolio-api`.
+- `portfolio-site` necesita `API_URL`, `SITE_ORIGIN`, `PORTFOLIO_URL`, `TURNSTILE_SITE_KEY` y, si se quiere el botón, `WHATSAPP_NUMBER`. `GA_MEASUREMENT_ID` (solo en producción) activa Google Analytics con aviso de consentimiento; sin ella no hay medición ni aviso. `SITE_ORIGIN` debe ser igual en `portfolio-api`.
 - `portfolio-api` necesita `DATABASE_URL` con la conexión de PostgreSQL del entorno correspondiente.
 - Las migraciones de Drizzle se aplican explícitamente con `pnpm --filter api db:migrate` usando la conexión de destino; el despliegue no modifica el esquema automáticamente.
 
