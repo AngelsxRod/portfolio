@@ -452,6 +452,8 @@ El usuario pidió un cambio más drástico, con el mismo logo y los mismos color
 - [x] Teléfono: menú a pantalla completa con el idioma, servicios en filas alternadas, sobre encima del formulario, botones parejos y pie en dos columnas.
 - [x] Revisión del usuario y despliegue.
 - [x] Aviso de cookies como franja delgada abajo, sin tapar el pie.
+- [x] Correos de contacto con el mismo estilo: aviso y confirmación en español e inglés.
+- [ ] Ver los correos nuevos en Gmail con un envío real.
 
 **Verificación:** compilación de producción con una API simulada: 13 rutas (y la portada y un servicio en inglés) entre 320 y 1920 px, sin desbordes y con la consola limpia; API con un solo servicio de ícono desconocido, trabajos sin capturas ni enlace, listas vacías y API caída; menú móvil, `?servicio=`, errores por campo y envío simulado del formulario. No se probó el envío real ni un teléfono real.
 
