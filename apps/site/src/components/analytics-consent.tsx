@@ -39,17 +39,29 @@ export function AnalyticsConsent({ measurementId }: { measurementId: string }) {
       role="region"
       aria-label={t("title")}
       tabIndex={-1}
-      className="fixed inset-x-3 bottom-3 z-40 gap-3 border border-input bg-white p-5 text-ink sm:right-auto sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-40 gap-3 rounded-none border-2 border-ink bg-white p-4 text-ink sm:right-auto sm:max-w-md sm:p-5"
     >
-      <p className="text-base">{t("text")}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <CtaButton variant="outline" onClick={() => setConsent("granted")}>
+      <p className="text-base leading-snug">
+        {t("text")}{" "}
+        <TextLink href="/cookies" className="inline">
+          {t("more")}
+        </TextLink>
+      </p>
+      <div className="grid grid-cols-2 gap-3">
+        <CtaButton
+          variant="outline"
+          className="min-h-12"
+          onClick={() => setConsent("granted")}
+        >
           {t("accept")}
         </CtaButton>
-        <CtaButton variant="outline" onClick={() => setConsent("denied")}>
+        <CtaButton
+          variant="outline"
+          className="min-h-12"
+          onClick={() => setConsent("denied")}
+        >
           {t("reject")}
         </CtaButton>
-        <TextLink href="/cookies">{t("more")}</TextLink>
       </div>
     </SiteCard>
   );

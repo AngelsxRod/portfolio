@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ContactForm } from "@/components/contact-form";
+import { ContactDesk } from "@/components/contact-desk";
 import { ExternalLink, TextLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
-import { PageHead } from "@/components/page-head";
-import { SiteCard } from "@/components/site-card";
 import { getServices, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
 import { breadcrumbs, schemaIds, webPage } from "@/lib/schema";
@@ -63,43 +61,38 @@ export default async function ContactPage({
           ],
         }}
       />
-      <PageHead
-        title={t("contact.title")}
-        intro={t("contact.intro")}
-        scene="contacto"
-        sceneClassName="hidden nav:block"
-      />
-      <section className="wrap section-y flex flex-wrap items-start gap-x-20 gap-y-12">
-        <div className="max-w-[52rem] min-w-0 grow-[1.8] basis-80">
-          <ContactForm
-            siteKey={process.env.TURNSTILE_SITE_KEY || null}
-            services={services.map((service) => ({
-              value: service.titleEs,
-              label: localized(service, "title", locale),
-            }))}
-            initialService={chosen?.titleEs ?? ""}
-            hasWhatsapp={Boolean(whatsapp)}
-          />
-          <p className="mt-6 text-base text-soft">
+      <ContactDesk
+        siteKey={process.env.TURNSTILE_SITE_KEY || null}
+        services={services.map((service) => ({
+          value: service.titleEs,
+          label: localized(service, "title", locale),
+        }))}
+        initialService={chosen?.titleEs ?? ""}
+        hasWhatsapp={Boolean(whatsapp)}
+        head={
+          <>
+            <h1 className="title-page">{t("contact.title")}</h1>
+            <p className="lead mt-3.5">{t("contact.intro")}</p>
+          </>
+        }
+        note={
+          <p className="mt-5 text-base text-soft">
             {t("contact.privacyNote")}{" "}
             <TextLink href="/privacidad">{t("contact.privacyLink")}</TextLink>
           </p>
-        </div>
-        {whatsapp && (
-          <SiteCard
-            render={<aside />}
-            className="on-dark quarter-down grow basis-72 items-start gap-3.5 bg-deep p-[clamp(1.75rem,3vw,2.75rem)] pb-[clamp(5rem,9vw,8rem)] text-white [--quarter:clamp(7rem,14vw,12rem)]"
-          >
-            <h2 className="text-[1.75rem] leading-tight">
-              {t("contact.chatTitle")}
-            </h2>
-            <p className="text-[#e4e9ff]">{t("contact.chatText")}</p>
-            <ExternalLink href={whatsapp} variant="light">
-              {t("common.whatsapp")}
-            </ExternalLink>
-          </SiteCard>
-        )}
-      </section>
+        }
+        chat={
+          whatsapp && (
+            <aside className="on-dark pad flex flex-col items-start gap-3.5 bg-blue text-white">
+              <h2 className="title-block">{t("contact.chatTitle")}</h2>
+              <p>{t("contact.chatText")}</p>
+              <ExternalLink href={whatsapp} variant="light">
+                {t("common.whatsapp")}
+              </ExternalLink>
+            </aside>
+          )
+        }
+      />
     </>
   );
 }

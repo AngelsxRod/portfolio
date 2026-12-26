@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Closing } from "@/components/closing";
 import { CtaLink, ExternalLink } from "@/components/cta";
+import { Floor } from "@/components/floor";
 import { JsonLd } from "@/components/json-ld";
-import { PageHead } from "@/components/page-head";
+import { Actions, Split, splitArt } from "@/components/split";
 import { portfolioUrl } from "@/lib/config";
 import { breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -51,29 +52,32 @@ export default async function AboutPage({
           ],
         }}
       />
-      <PageHead
-        title={t("about.title")}
-        intro={t("about.intro")}
-        scene="escritorio"
-      />
-      <section className="wrap section-y grid gap-x-16 gap-y-10 nav:grid-cols-[1fr_1.9fr]">
+      <Split
+        tone="deep"
+        art={<Floor art="person" playful className={splitArt} />}
+      >
+        <h1 className="title-page">{t("about.title")}</h1>
+        <p className="lead">{t("about.intro")}</p>
+        <Actions>
+          <CtaLink variant="light" href="/contacto">
+            {t("common.quote")}
+          </CtaLink>
+          <CtaLink variant="outlineOnDark" href="/trabajos">
+            {t("about.seeWork")}
+          </CtaLink>
+        </Actions>
+      </Split>
+      <section className="gut grid gap-x-20 gap-y-8 py-[clamp(2.5rem,5vw,4.75rem)] md:grid-cols-[1.15fr_1fr]">
         <h2 className="title-section">{t("about.expectTitle")}</h2>
-        <p className="font-display text-[clamp(1.5rem,2.7vw,2.375rem)] leading-[1.3] tracking-[-0.015em] text-pretty">
-          {t("about.p1")}
-        </p>
-      </section>
-      <section className="bg-mist">
-        <div className="wrap section-y grid gap-x-16 gap-y-10 text-[1.1875rem] nav:grid-cols-2">
-          <div className="flex flex-col items-start gap-6">
-            <p className="max-w-[32em]">{t("about.p2")}</p>
-            <CtaLink href="/trabajos">{t("about.seeWork")}</CtaLink>
-          </div>
-          <div className="flex flex-col items-start gap-6">
-            <p className="max-w-[32em]">{t("about.p3")}</p>
-            <ExternalLink href={portfolioUrl()} variant="outline">
+        <div className="rich-text rich-lead">
+          <p>{t("about.p1")}</p>
+          <p>{t("about.p2")}</p>
+          <p>
+            {t("about.p3")}{" "}
+            <ExternalLink href={portfolioUrl()}>
               {t("footer.portfolio")}
             </ExternalLink>
-          </div>
+          </p>
         </div>
       </section>
       <Closing />

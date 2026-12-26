@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
@@ -25,7 +25,11 @@ import {
 import { CtaButton } from "./cta";
 import { SiteCard } from "./site-card";
 
-const inputClass = "h-auto min-h-[3.125rem] px-3.5 py-3 text-base md:text-base";
+const inputClass =
+  "h-auto min-h-[3.375rem] rounded-none border-2 px-3.5 py-3 text-base md:text-base";
+
+/** Campos obligatorios que escribe el visitante. */
+const required = ["name", "email", "phone", "message"] as const;
 
 /** `value` llega al correo de Kaled; `label` es lo que lee el visitante. */
 export type ServiceOption = { value: string; label: string };
@@ -35,11 +39,14 @@ export function ContactForm({
   services,
   initialService,
   hasWhatsapp,
+  onProgress,
 }: {
   siteKey: string | null;
   services: ServiceOption[];
   initialService: string;
   hasWhatsapp: boolean;
+  /** Parte de los campos obligatorios ya completa, de 0 a 1. */
+  onProgress?: (progress: number) => void;
 }) {
   const t = useTranslations("contactForm");
   const locale = useLocale();
@@ -58,6 +65,14 @@ export function ContactForm({
     },
   });
 
+  const values = useWatch({ control: form.control, name: required });
+  const progress = sent
+    ? 1
+    : required.filter(
+        (name, index) => schema.shape[name].safeParse(values[index]).success,
+      ).length / required.length;
+  useEffect(() => onProgress?.(progress), [onProgress, progress]);
+
   if (!siteKey)
     return (
       <Alert className="p-5 text-base">
@@ -72,10 +87,10 @@ export function ContactForm({
     return (
       <SiteCard
         role="status"
-        className="items-start gap-4 bg-mist p-[clamp(1.5rem,3vw,2.5rem)]"
+        className="items-start gap-4 rounded-none bg-pale p-[clamp(1.5rem,3vw,2.5rem)]"
       >
-        <h2 className="text-3xl leading-tight">{t("sentTitle")}</h2>
-        <p className="text-soft">{t("sentText")}</p>
+        <h2 className="title-block">{t("sentTitle")}</h2>
+        <p>{t("sentText")}</p>
         <CtaButton
           variant="outline"
           onClick={() => {
@@ -176,7 +191,7 @@ export function ContactForm({
             <NativeSelect
               {...field}
               {...control}
-              className="w-full [&>select]:h-[3.125rem] [&>select]:pl-3.5 [&>select]:text-base"
+              className="w-full [&>select]:h-[3.375rem] [&>select]:rounded-none [&>select]:border-2 [&>select]:pl-3.5 [&>select]:text-base"
             >
               <NativeSelectOption value="">
                 {t("serviceUnknown")}
@@ -231,7 +246,11 @@ export function ContactForm({
         )}
       />
       <div className="sm:col-span-full">
-        <CtaButton type="submit" disabled={form.formState.isSubmitting}>
+        <CtaButton
+          type="submit"
+          className="max-sm:w-full"
+          disabled={form.formState.isSubmitting}
+        >
           {form.formState.isSubmitting ? t("sending") : t("send")}
         </CtaButton>
       </div>

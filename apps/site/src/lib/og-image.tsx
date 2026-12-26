@@ -8,7 +8,7 @@ import { excerpt } from "./seo";
 
 /**
  * Imagen para compartir de kaled.dev, con la marca de `DESIGN.md`: grafito,
- * isotipo blanco y celeste, título en Besley y texto en Libre Franklin. Sin
+ * isotipo blanco y celeste, título en Archivo y texto en Libre Franklin. Sin
  * sombras ni degradados; la franja azul cierra la composición.
  */
 export const ogSize = { width: 1200, height: 630 };
@@ -28,10 +28,12 @@ let fonts: ReturnType<typeof loadFonts> | undefined;
 function loadFonts() {
   return Promise.all([
     font("besley-latin-600-normal.woff"),
+    font("archivo-latin-800-normal.woff"),
     font("libre-franklin-latin-400-normal.woff"),
     font("libre-franklin-latin-600-normal.woff"),
-  ]).then(([besley, franklin, franklinBold]) => [
+  ]).then(([besley, archivo, franklin, franklinBold]) => [
     { name: "Besley", data: besley, weight: 600 as const },
+    { name: "Archivo", data: archivo, weight: 800 as const },
     { name: "Franklin", data: franklin, weight: 400 as const },
     { name: "Franklin", data: franklinBold, weight: 600 as const },
   ]);
@@ -118,9 +120,10 @@ export async function brandImage({
             )}
             <div
               style={{
-                fontFamily: "Besley",
+                fontFamily: "Archivo",
+                fontWeight: 800,
                 fontSize: titleSize,
-                lineHeight: 1.08,
+                lineHeight: 1.04,
                 letterSpacing: -1.5,
               }}
             >

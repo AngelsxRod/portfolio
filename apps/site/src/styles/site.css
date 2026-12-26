@@ -13,9 +13,10 @@
   --color-sky: #7e97ff;
   --color-pale: #dce3ff;
   --color-deep: #2443d6;
-  --breakpoint-nav: 51.25rem;
+  --breakpoint-nav: 60rem;
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-display: var(--font-besley), Georgia, serif;
+  --font-display: var(--font-archivo), var(--font-franklin), sans-serif;
+  --font-logo: var(--font-besley), Georgia, serif;
   --font-body: var(--font-franklin), system-ui, sans-serif;
 }
 
@@ -45,7 +46,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
@@ -58,9 +59,11 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   :where(a, button, summary):focus-visible {
@@ -82,36 +85,57 @@
   }
 }
 
-/* Ancho y margen comunes a todas las secciones. */
-@utility wrap {
-  width: 100%;
-  max-width: 90rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+/* Los bloques van de borde a borde; este es el margen de su contenido. */
+@utility gut {
+  padding-inline: clamp(1.25rem, 3.2vw, 3rem);
 }
 
-@utility section-y {
-  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+@utility pad {
+  padding: clamp(1.5rem, 3.4vw, 3.25rem) clamp(1.25rem, 3.2vw, 3rem);
 }
 
 @utility title-page {
-  font-size: clamp(2.375rem, 5.6vw, 4.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.375rem, 5.6vw, 5.25rem);
+  line-height: 0.98;
 }
 
 @utility title-section {
-  font-size: clamp(1.875rem, 3.2vw, 2.625rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1;
 }
 
-/* Cuartos de círculo del logo; el tamaño sale de `--quarter`. */
-@utility quarter-down {
-  border-bottom-right-radius: var(--quarter);
+@utility title-block {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  line-height: 1.05;
 }
 
-@utility quarter-up {
-  border-top-right-radius: var(--quarter);
+@utility lead {
+  max-width: 36em;
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/*
+ * Titular de la portada: cada tramo trae el tamaño y el ancho de letra con que
+ * su renglón llena el espacio (`src/lib/headline.ts`). En ventanas bajas todo
+ * se reduce a la vez.
+ */
+@utility headline-fit {
+  container-type: inline-size;
+
+  & > span > span {
+    font-size: calc(var(--phone-size) * min(1cqw, 1.5svh));
+    font-stretch: var(--phone-stretch);
+    /* En em del tramo: heredado, quedaría en la medida del h1. */
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+
+    @media (width >= 60rem) {
+      font-size: calc(var(--desktop-size) * min(1cqw, 1.45svh));
+      font-stretch: var(--desktop-stretch);
+    }
+  }
 }
 
 /* Descripción Markdown de un servicio. */
@@ -149,101 +173,10 @@
 @utility rich-lead {
   & > p:first-child {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-  }
-}
-
-/*
- * Portada: las piezas de la K están caídas y se ordenan una vez. Sin
- * JavaScript o con «reducir movimiento» solo se ve la escena completa.
- */
-.hero-scene [data-layer]:not([data-layer="completa"]) {
-  visibility: hidden;
-}
-
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .hero-scene:not([data-state="done"]) {
-    & [data-layer] {
-      visibility: visible;
-      animation-fill-mode: both;
-      animation-timing-function: var(--ease-out-strong);
-    }
-
-    &[data-state="wait"] [data-layer] {
-      animation-play-state: paused;
-    }
-
-    & [data-layer="barra"] {
-      transform-origin: 35.8% 71.5%;
-      animation-name: k-barra;
-      animation-duration: 1.15s;
-      animation-delay: 0.15s;
-    }
-
-    & [data-layer="base"] {
-      transform-origin: 44% 69%;
-      animation-name: k-base;
-      animation-duration: 1.1s;
-      animation-delay: 0.5s;
-    }
-
-    & [data-layer="azul"] {
-      transform-origin: 46% 32%;
-      animation-name: k-azul;
-      animation-duration: 1.25s;
-      animation-delay: 0.8s;
-      animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
-    }
-
-    & [data-layer="completa"] {
-      animation-name: k-completa;
-      animation-duration: 0.4s;
-      animation-delay: 1.85s;
-      animation-timing-function: ease-out;
-    }
-  }
-}
-
-@keyframes k-barra {
-  from {
-    transform: rotate(24deg);
-  }
-}
-
-@keyframes k-base {
-  from {
-    transform: translate(-5%, 3%) rotate(-128deg);
-  }
-}
-
-@keyframes k-azul {
-  from {
-    transform: translate(21%, 37%) rotate(142deg);
-  }
-
-  55% {
-    transform: translate(5%, -4%) rotate(16deg);
-  }
-}
-
-@keyframes k-completa {
-  from {
-    opacity: 0;
-  }
-}
-
-/* La imagen de un servicio o trabajo viaja de su mosaico a su página. */
-::view-transition-group(.viaje) {
-  animation-duration: 0.42s;
-  animation-timing-function: var(--ease-out-strong);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+    font-size: clamp(1.375rem, 2.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
 }

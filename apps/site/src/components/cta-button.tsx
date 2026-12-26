@@ -11,12 +11,13 @@ import { cn } from "cn";
 import { Link } from "@/i18n/navigation";
 
 const variants = {
-  primary: "",
-  /** Botón blanco sobre el cierre azul. */
-  light: "bg-white text-ink hover:bg-pale",
-  outline: "border-ink bg-transparent text-ink hover:bg-ink hover:text-white",
+  primary: "rounded-none rounded-br-[1.625rem] hover:bg-deep",
+  /** Botón blanco sobre los fondos azules. */
+  light: "rounded-none rounded-br-[1.625rem] bg-white text-ink hover:bg-pale",
+  outline:
+    "rounded-none border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white",
   outlineOnDark:
-    "border-white bg-transparent text-white hover:bg-white hover:text-ink",
+    "rounded-none border-2 border-white bg-transparent text-white hover:bg-white hover:text-ink",
 };
 
 export type CtaVariant = keyof typeof variants;
@@ -81,7 +82,7 @@ export function CtaButton({
       nativeButton={nativeButton}
       render={link as ButtonProps["render"]}
       className={cn(
-        "h-auto min-h-[3.125rem] rounded-[4px] px-6 py-2 text-base whitespace-normal text-center",
+        "h-auto min-h-[3.375rem] px-6 py-2 text-base whitespace-normal text-center",
         variants[variant],
         className,
       )}

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { CaseCover } from "@/components/case-blocks";
 import { CaseImage } from "@/components/case-image";
 import { Closing } from "@/components/closing";
 import { ExternalLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
-import { NextLink } from "@/components/next-link";
+import { NextLink, nextArt } from "@/components/next-link";
 import { PageHead } from "@/components/page-head";
-import { Shared } from "@/components/shared";
 import { getCase } from "@/lib/content";
 import { orderedImages } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
@@ -38,8 +38,8 @@ export default async function CasePage({ params }: Props) {
   ]);
   if (!found) notFound();
   const { item: project, next } = found;
-  const [main, ...screens] = orderedImages(project);
-  const [nextImage] = next ? orderedImages(next) : [];
+  const images = orderedImages(project);
+  const [main] = images;
   const url = safeExternalUrl(project.demoUrl);
   const path = `/trabajos/${slug}`;
   const summary = localized(project, "summary", locale);
@@ -78,8 +78,8 @@ export default async function CasePage({ params }: Props) {
       <PageHead
         title={project.title}
         intro={summary}
+        tone="ink"
         back={{ href: "/trabajos", label: t("all") }}
-        className={main && "pb-[clamp(8.125rem,17vw,15rem)]"}
       >
         {url && (
           <ExternalLink href={url} variant="primary">
@@ -87,30 +87,23 @@ export default async function CasePage({ params }: Props) {
           </ExternalLink>
         )}
       </PageHead>
-      {main && (
-        <section
-          aria-label={t("screens")}
-          className="wrap relative mt-[calc(-1*clamp(5rem,12vw,10.625rem))] pb-[clamp(3.5rem,7vw,6.25rem)]"
-        >
-          <Shared name={`trabajo-${slug}`}>
-            <CaseImage
-              image={main}
-              sizes="(min-width: 1296px) 1296px, 100vw"
-              priority
-            />
-          </Shared>
-          {screens.length > 0 && (
-            <ul className="mt-5 grid gap-5 md:grid-cols-2">
-              {screens.map((image) => (
-                <li key={image.id} className="min-w-0">
-                  <CaseImage
-                    image={image}
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
+      {images.length > 0 && (
+        <section aria-label={t("screens")}>
+          {/* La primera ocupa la fila; si la última queda sola, también. */}
+          <ul className="grid sm:grid-cols-2">
+            {images.map((image, index) => (
+              <li
+                key={image.id}
+                className="min-w-0 first:col-span-full last:even:col-span-full"
+              >
+                <CaseImage
+                  image={image}
+                  sizes={index ? "(min-width: 640px) 50vw, 100vw" : "100vw"}
+                  priority={index === 0}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       {next && (
@@ -118,19 +111,14 @@ export default async function CasePage({ params }: Props) {
           href={`/trabajos/${next.slug}`}
           label={t("next")}
           title={next.title}
+          tone="pale"
           art={
-            nextImage && (
-              <Shared name={`trabajo-${next.slug}`}>
-                <CaseImage
-                  image={nextImage}
-                  sizes="(min-width: 820px) 50vw, 100vw"
-                  decorative
-                  className="h-full"
-                />
-              </Shared>
-            )
+            <CaseCover
+              project={next}
+              sizes="(min-width: 768px) 34vw, 100vw"
+              className={nextArt}
+            />
           }
-          artClassName="p-px"
         />
       )}
       <Closing title={t("closing")} />

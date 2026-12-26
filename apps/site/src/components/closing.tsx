@@ -1,9 +1,8 @@
 import { useTranslations } from "next-intl";
-import { whatsappUrl } from "@/lib/whatsapp";
-import { CtaLink, ExternalLink } from "./cta";
-import { Scene } from "./scene";
+import { ContactActions } from "./contact-actions";
+import { Floor } from "./floor";
 
-/** Llamada final. Con un servicio, prepara el formulario y el mensaje. */
+/** Llamada final de cada página, sobre una cordillera de volcanes. */
 export function Closing({
   title,
   service,
@@ -11,47 +10,19 @@ export function Closing({
   title?: string;
   service?: { slug: string; title: string };
 }) {
-  const t = useTranslations();
-  const whatsapp = whatsappUrl(
-    process.env.WHATSAPP_NUMBER,
-    service
-      ? t("whatsapp.service", { service: service.title })
-      : t("whatsapp.general"),
-  );
+  const t = useTranslations("closing");
   return (
-    <section className="on-dark relative overflow-hidden bg-deep pt-[clamp(3.5rem,7vw,6.25rem)] text-white">
-      <div className="wrap relative z-10">
-        <div className="flex flex-col items-start gap-[1.625rem]">
-          <h2 className="max-w-[12em] text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.06] tracking-[-0.025em]">
-            {title ?? t("closing.title")}
-          </h2>
-          <p className="max-w-[27em] text-[1.1875rem] text-[#e4e9ff]">
-            {t("closing.text")}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <CtaLink
-              variant="light"
-              href={
-                service
-                  ? { pathname: "/contacto", query: { servicio: service.slug } }
-                  : "/contacto"
-              }
-            >
-              {t("common.quote")}
-            </CtaLink>
-            {whatsapp && (
-              <ExternalLink href={whatsapp} variant="outlineOnDark">
-                {t("common.whatsapp")}
-              </ExternalLink>
-            )}
-          </div>
+    <section className="on-dark bg-blue text-white">
+      <div className="gut pt-[clamp(2.5rem,5vw,4.5rem)] pb-[clamp(1.25rem,2vw,1.875rem)]">
+        <h2 className="text-[clamp(2.25rem,6vw,5.5rem)] leading-none">
+          {title ?? t("title")}
+        </h2>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+          <p className="lead">{t("text")}</p>
+          <ContactActions tone="blue" service={service} />
         </div>
       </div>
-      {/* En pantallas angostas se recorta y queda centrada en la K. */}
-      <Scene
-        name="cordillera"
-        className="relative left-1/2 w-[max(100%,62rem)] max-w-none -translate-x-[31%] nav:-mt-[3%] nav:-translate-x-1/2"
-      />
+      <Floor art="range" playful className="h-[clamp(10.5rem,24vw,20rem)]" />
     </section>
   );
 }
