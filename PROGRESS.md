@@ -413,8 +413,10 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [x] Search Console: `kaled.dev` como propiedad de dominio (cubre los subdominios), verificada con un registro TXT en Cloudflare. Los mapas de `kaled.dev` (28 páginas) y `portafolio.kaled.dev` (30) enviados y leídos con estado «Correcto».
 - [x] Analytics: cuenta «Kaled» y propiedad `kaled.dev`, con hora de Guatemala y sin compartir datos con Google.
 - [x] `apps/site`: Google Analytics carga solo si el visitante acepta. La decisión se cambia desde el pie; al rechazar se borran las cookies `_ga`. Evento `generate_lead` al enviar el formulario, solo con el servicio elegido. Aviso de privacidad actualizado en los dos idiomas.
-- [ ] Definir `GA_MEASUREMENT_ID` en producción de `portfolio-site` y desplegar.
-- [ ] Marcar `generate_lead` como evento clave y vincular Search Console con Analytics.
+- [x] `GA_MEASUREMENT_ID` en producción de `portfolio-site` y despliegue (PR #8). Verificado en `kaled.dev`: aviso visible, nada se carga antes de aceptar y la visita aparece en tiempo real.
+- [x] `generate_lead` marcado como evento clave y Search Console vinculado con Analytics.
+- [x] `apps/site`: política de privacidad ampliada y páginas nuevas `/cookies` y `/terminos`, en los dos idiomas, con enlaces en el pie y en el mapa del sitio.
+- [ ] Revisión de los textos legales por el usuario (idealmente con un abogado).
 
 **Verificación:** en local con el ID real: ninguna petición a Google antes de aceptar, vistas de página al aceptar y al navegar (respuesta 204), y sin cookies `_ga` tras rechazar. El evento del formulario se probó solo con pruebas unitarias.
 
