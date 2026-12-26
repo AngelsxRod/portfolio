@@ -427,6 +427,19 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 
+#### Rediseño de `kaled.dev` sobre la misma marca (2026-12-25)
+
+A pedido del usuario, con la portada vista antes en un prototipo. En la rama `feat/site-rediseno`; no está en producción.
+
+- [x] Portada: las piezas de la K se ordenan al entrar (`HeroScene`), los servicios forman una K y una cordillera cierra la página.
+- [x] Servicios: escena propia en el índice; cada página conserva el color y la forma de su mosaico, y la escena viaja entre las dos.
+- [x] Trabajos: escena propia, primer trabajo a todo el ancho y captura en «Siguiente trabajo».
+- [x] «Cómo trabajo» en escalera, «Sobre mí» recompuesta, recuadro de WhatsApp con forma de cuarto e índice en las páginas legales.
+- [x] `escenas.py`: escenas `servicios`, `trabajos`, `cordillera` y capas de `inicio`; también funciona en Mac (Metal).
+- [ ] Revisión del usuario y despliegue.
+
+**Verificación:** compilación, formato, lint y pruebas en verde (sitio 29, web 67, API 88; 230 de persistencia omitidas sin base de datos). Compilación de producción con una API simulada: 14 páginas en 8 anchos (320 a 1920 px) sin desbordes ni textos cortados y consola limpia; animación, `prefers-reduced-motion`, sin JavaScript, transiciones, menú móvil y `?servicio=`. No se probó el envío del formulario ni un teléfono real.
+
 ## Registro de entregas
 
 | Fecha      | Etapa     | Resultado                                                                                                                             | Verificación                                                                                                                                                                                  | Pendientes                                                                                                   |

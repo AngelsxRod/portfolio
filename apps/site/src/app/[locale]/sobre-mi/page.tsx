@@ -56,14 +56,20 @@ export default async function AboutPage({
         intro={t("about.intro")}
         scene="escritorio"
       />
-      <section className="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-[1fr_1.6fr]">
+      <section className="wrap section-y grid gap-x-16 gap-y-10 nav:grid-cols-[1fr_1.9fr]">
         <h2 className="title-section">{t("about.expectTitle")}</h2>
-        <div className="flex max-w-[34em] flex-col gap-5 text-[1.1875rem]">
-          <p>{t("about.p1")}</p>
-          <p>{t("about.p2")}</p>
-          <p>{t("about.p3")}</p>
-          <div className="mt-2 flex flex-wrap gap-3">
+        <p className="font-display text-[clamp(1.5rem,2.7vw,2.375rem)] leading-[1.3] tracking-[-0.015em] text-pretty">
+          {t("about.p1")}
+        </p>
+      </section>
+      <section className="bg-mist">
+        <div className="wrap section-y grid gap-x-16 gap-y-10 text-[1.1875rem] nav:grid-cols-2">
+          <div className="flex flex-col items-start gap-6">
+            <p className="max-w-[32em]">{t("about.p2")}</p>
             <CtaLink href="/trabajos">{t("about.seeWork")}</CtaLink>
+          </div>
+          <div className="flex flex-col items-start gap-6">
+            <p className="max-w-[32em]">{t("about.p3")}</p>
             <ExternalLink href={portfolioUrl()} variant="outline">
               {t("footer.portfolio")}
             </ExternalLink>

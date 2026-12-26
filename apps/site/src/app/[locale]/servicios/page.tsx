@@ -57,7 +57,7 @@ export default async function ServicesPage({
           ],
         }}
       />
-      <PageHead title={t("title")} intro={t("intro")} />
+      <PageHead title={t("title")} intro={t("intro")} scene="servicios" />
       <section aria-label={t("list")} className="wrap section-y">
         {services.length > 0 ? (
           <ServiceTiles services={services} />

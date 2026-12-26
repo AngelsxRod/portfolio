@@ -31,30 +31,49 @@ export async function LegalPage({ page }: { page: LegalKey }) {
         title={t(`legal.${page}.title`)}
         intro={t(`legal.${page}.intro`)}
       />
-      <div className="wrap section-y flex flex-col gap-10">
-        <p className="text-soft">{t("legal.updated")}</p>
-        {sections.map(({ title, text, items }) => (
-          <section key={title} className="max-w-[40em]">
-            <h2 className="mb-2 text-2xl">{title}</h2>
-            <p className="text-soft">{text}</p>
-            {items && (
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-soft">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
-        <div className="flex flex-wrap gap-x-6">
-          {legalPages
-            .filter(({ key }) => key !== page)
-            .map(({ key, href }) => (
-              <TextLink key={key} href={href}>
-                {t(`legal.${key}.title`)}
-              </TextLink>
+      <div className="wrap section-y grid items-start gap-x-16 gap-y-10 nav:grid-cols-[1fr_2.1fr]">
+        <nav aria-labelledby="indice" className="nav:sticky nav:top-8">
+          <h2 id="indice" className="mb-2 font-body text-base font-semibold">
+            {t("legal.contents")}
+          </h2>
+          <ul>
+            {sections.map(({ title }, index) => (
+              <li key={title}>
+                <a
+                  href={`#seccion-${index + 1}`}
+                  className="inline-flex min-h-9 items-center text-soft underline-offset-[5px] hover:text-ink hover:underline"
+                >
+                  {title}
+                </a>
+              </li>
             ))}
-          <TextLink href="/contacto">{t("nav.contact")}</TextLink>
+          </ul>
+        </nav>
+        <div className="flex max-w-[42em] flex-col gap-10">
+          <p className="text-soft">{t("legal.updated")}</p>
+          {sections.map(({ title, text, items }, index) => (
+            <section key={title} id={`seccion-${index + 1}`}>
+              <h2 className="mb-2 text-[1.75rem] leading-tight">{title}</h2>
+              <p className="text-soft">{text}</p>
+              {items && (
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-soft">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          <div className="flex flex-wrap gap-x-6">
+            {legalPages
+              .filter(({ key }) => key !== page)
+              .map(({ key, href }) => (
+                <TextLink key={key} href={href}>
+                  {t(`legal.${key}.title`)}
+                </TextLink>
+              ))}
+            <TextLink href="/contacto">{t("nav.contact")}</TextLink>
+          </div>
         </div>
       </div>
     </>

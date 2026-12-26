@@ -1,10 +1,11 @@
 """Escenas 3D del sitio, hechas con las piezas del logo de Kaled.
 
 Uso (Python 3.13 con `bpy` 5.3 y Pillow instalados en un entorno aparte):
-    python escenas.py SALIDA [--borrador] [escena ...]
+    python escenas.py SALIDA [--borrador] [--muestras=N] [escena ...]
 
 Cada escena sale como WebP con fondo transparente para apoyarse en cualquier
-color de la marca. Con --borrador sale rápido y en pequeño.
+color de la marca. Con --borrador sale rápido y en pequeño. Las escenas
+`inicio-*` son las capas de `inicio`, para animar la K en la portada.
 """
 
 import math
@@ -288,17 +289,42 @@ def mug(at, mat="blue", turn=0):
 # --- Escenas -------------------------------------------------------------
 
 
+INICIO = dict(size=(1600, 1200), target=(1.25, 0.4, 1.65), distance=22, turn=-14, height=15)
+
+
 def inicio():
+    inicio_fondo()
     logo((0.1, 0.5, 0), 3.7, 0.8)
+    inicio_frente()
+    return INICIO
+
+
+def inicio_fondo():
     window((-2.0, 1.4, 0), 2.6, 1.95, turn=14)
+    volcano((3.2, 2.6, 0), 2.2, "deep", "sky", smoke=True)
+    return INICIO
+
+
+def inicio_frente():
     phone((2.15, -0.35, 0), turn=-16, scale=0.95)
     contact_card((-1.55, -0.85, 0), "blue", "white", turn=12, tilt=-10, scale=0.85)
-    volcano((3.2, 2.6, 0), 2.2, "deep", "sky", smoke=True)
     g = Group((0.85, -1.15, 0))
     g.sphere(0.27, (0, 0, 0.27), "blue")
     g.sphere(0.15, (0.52, 0.1, 0.15), "white")
     g.quarter(0.5, 0.3, (-0.85, 0.05, 0), "bl", "sky")
-    return dict(size=(1600, 1200), target=(1.25, 0.4, 1.65), distance=22, turn=-14, height=15)
+    return dict(INICIO, shadows=False)
+
+
+def inicio_pieza(index):
+    """Una sola pieza de la K: 0 barra, 1 cuarto de abajo, 2 cuarto azul."""
+
+    def scene():
+        pieces = logo((0.1, 0.5, 0), 3.7, 0.8).root.children
+        for i, piece in enumerate(pieces):
+            piece.hide_render = i != index
+        return dict(INICIO, shadows=False)
+
+    return scene
 
 
 def web():
@@ -439,6 +465,57 @@ def contacto():
     return dict(target=(0.2, 0, 1.15), distance=14.8)
 
 
+def servicios():
+    """Un pedestal por servicio, con el volcán detrás."""
+    volcano((1.2, 4.2, 0), 3.1, "deep", "sky", smoke=True)
+    volcano((-2.3, 3.8, 0), 2.1, "sky")
+    g = Group((0, 0, 0))
+    g.box((1.5, 1.4, 1.5), (-2.4, 0.2, 0), "graphite", 0.06)
+    window((-2.4, 0.2, 1.5), 1.35, 1.25, turn=8)
+    g.box((1.5, 1.4, 0.7), (-0.8, -0.1, 0), "blue", 0.06)
+    contact_card((-0.8, 0.15, 0.7), "white", "blue", tilt=-9, scale=0.75)
+    contact_card((-0.75, -0.25, 0.7), "sky", "ink", tilt=-9, scale=0.75)
+    g.box((1.5, 1.4, 1.1), (0.8, 0.0, 0), "pale", 0.06)
+    for i, m in enumerate(("white", "blue", "sky")):
+        g.box((0.62, 0.62, 0.32), (0.62, 0, 1.1 + i * 0.33), m, 0.04)
+    g.sphere(0.2, (1.22, -0.25, 1.3), "blue")
+    g.box((1.5, 1.4, 0.45), (2.4, -0.3, 0), "white", 0.06)
+    logo((2.4, -0.3, 0.45), 1.35, 0.5, "ink", "blue")
+    return dict(size=(1600, 1200), target=(0.35, 0.6, 1.5), distance=23, turn=-16, height=16)
+
+
+def trabajos():
+    """Sitios terminados, expuestos frente a los volcanes."""
+    volcano((2.4, 4.4, 0), 3.0, "deep", "sky")
+    volcano((-2.6, 4.6, 0), 2.6, "blue", smoke=True)
+    window((-1.75, 0.9, 0), 3.0, 2.25, turn=20, accent="deep", art="blue")
+    window((1.55, 0.7, 0), 2.9, 2.0, turn=-10, body="pale", accent="ink", art="deep")
+    phone((0.1, -0.75, 0), turn=6, scale=0.95)
+    g = Group((0, 0, 0))
+    g.quarter(0.55, 0.35, (-1.75, -0.95, 0), "bl", "white")
+    g.sphere(0.24, (-0.85, -1.0, 0.24), "blue")
+    g.sphere(0.15, (1.35, -1.0, 0.15), "white")
+    g.quarter(0.5, 0.35, (1.75, -0.8, 0), "bl", "sky")
+    return dict(size=(1600, 1200), target=(0.35, 0.6, 1.45), distance=24, turn=-12, height=15)
+
+
+def cordillera():
+    """Panorámica para el cierre: ocupa todo el ancho de la página."""
+    volcano((-9.2, 5.0, 0), 3.0, "blue", "sky")
+    volcano((-5.6, 7.5, 0), 4.3, "ink", "pale")
+    volcano((-1.6, 5.2, 0), 2.7, "sky", "white")
+    volcano((2.3, 7.5, 0), 3.7, "ink", "pale", smoke=True)
+    volcano((5.6, 5.4, 0), 3.0, "blue", "sky")
+    volcano((9.4, 7.0, 0), 4.2, "ink", "pale")
+    logo((-3.8, 1.6, 0), 1.9, 0.5, "white", "blue", turn=10)
+    envelope((3.9, 1.4, 0), turn=-10, tilt=-8, scale=0.85)
+    bubble((6.0, 1.0, 0), turn=-14, scale=0.75, body="white", dots="blue")
+    g = Group((1.7, 0.9, 0))
+    g.sphere(0.24, (0, 0, 0.24), "sky")
+    g.quarter(0.55, 0.35, (-0.9, 0.1, 0), "bl", "white")
+    return dict(size=(2400, 1000), target=(0, 3, 2.35), distance=44, turn=0, height=9)
+
+
 def suelto():
     """La K desarmada, para las páginas de error."""
     a = Group((-1.5, 0.6, 0), 24)
@@ -454,7 +531,14 @@ def suelto():
 
 SCENES = {
     f.__name__: f
-    for f in (inicio, web, crm, automatizacion, sistema, proceso, escritorio, contacto, suelto)
+    for f in (inicio, web, crm, automatizacion, sistema, proceso, escritorio, contacto, suelto, servicios, trabajos, cordillera)
+}
+SCENES |= {
+    "inicio-fondo": inicio_fondo,
+    "inicio-barra": inicio_pieza(0),
+    "inicio-base": inicio_pieza(1),
+    "inicio-azul": inicio_pieza(2),
+    "inicio-frente": inicio_frente,
 }
 
 
@@ -491,7 +575,7 @@ def export(png, webp):
     image.save(webp, quality=84, method=6)
 
 
-def render(name, out, draft):
+def render(name, out, draft, samples):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     spec = SCENES[name]()
@@ -512,7 +596,10 @@ def render(name, out, draft):
     scene.camera = camera
 
     bpy.ops.mesh.primitive_plane_add(size=80)
-    bpy.context.object.is_shadow_catcher = True
+    floor = bpy.context.object
+    # Sin sombras, el suelo solo ilumina: la capa se apoya sobre otra.
+    floor.is_shadow_catcher = spec.get("shadows", True)
+    floor.visible_camera = floor.is_shadow_catcher
 
     area((-6, -6, 9), target, 5, 820)
     area((8, -4, 5), target, 6, 260, (0.86, 0.9, 1))
@@ -526,12 +613,13 @@ def render(name, out, draft):
 
     scene.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "OPTIX"
+    backend = "METAL" if sys.platform == "darwin" else "OPTIX"
+    prefs.compute_device_type = backend
     prefs.get_devices()
     for device in prefs.devices:
-        device.use = device.type == "OPTIX"
+        device.use = device.type == backend
     scene.cycles.device = "GPU"
-    scene.cycles.samples = 48 if draft else 512
+    scene.cycles.samples = 48 if draft else samples
     scene.cycles.use_denoising = True
     scene.render.film_transparent = True
     scene.view_settings.view_transform = "Standard"
@@ -553,5 +641,6 @@ if __name__ == "__main__":
     out = os.path.abspath(out)
     os.makedirs(out, exist_ok=True)
     draft = "--borrador" in rest
-    for scene_name in [r for r in rest if r != "--borrador"] or SCENES:
-        render(scene_name, out, draft)
+    samples = next((int(r.split("=")[1]) for r in rest if r.startswith("--muestras=")), 512)
+    for scene_name in [r for r in rest if not r.startswith("--")] or SCENES:
+        render(scene_name, out, draft, samples)
