@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { type Case, orderedImages } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
 import { CaseImage } from "./case-image";
+import { Shared } from "./shared";
 import { SiteCard } from "./site-card";
 
 /** Hasta tres trabajos en fila. */
@@ -26,7 +27,7 @@ export function CaseCards({
           <li
             key={project.id}
             className={cn(
-              "min-w-0 basis-[17.5rem]",
+              "min-w-0 basis-[17.5rem] nav:basis-0",
               featureFirst && index === 0 ? "grow-[1.6]" : "grow",
             )}
           >
@@ -35,17 +36,19 @@ export function CaseCards({
               className="group gap-3.5 rounded-none"
             >
               {image && (
-                <CaseImage
-                  image={image}
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  decorative
-                  priority={featureFirst}
-                  className={
-                    featureFirst
-                      ? "h-[clamp(12.5rem,25vw,22.5rem)]"
-                      : "h-[clamp(12rem,19vw,16.25rem)]"
-                  }
-                />
+                <Shared name={`trabajo-${project.slug}`}>
+                  <CaseImage
+                    image={image}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    decorative
+                    priority={featureFirst}
+                    className={
+                      featureFirst
+                        ? "h-[clamp(12.5rem,25vw,22.5rem)]"
+                        : "h-[clamp(12rem,19vw,16.25rem)]"
+                    }
+                  />
+                </Shared>
               )}
               <span className="flex flex-col">
                 <Heading className="font-body text-lg font-semibold tracking-normal underline-offset-[5px] group-hover:underline">

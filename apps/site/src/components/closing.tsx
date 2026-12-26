@@ -19,10 +19,10 @@ export function Closing({
       : t("whatsapp.general"),
   );
   return (
-    <section className="on-dark relative overflow-hidden bg-deep text-white">
-      <div className="wrap relative grid items-center gap-x-10 nav:grid-cols-[1.2fr_1fr]">
-        <div className="section-y flex flex-col items-start gap-[1.625rem]">
-          <h2 className="max-w-[12em] text-[clamp(2rem,4.2vw,3.375rem)] leading-[1.1]">
+    <section className="on-dark relative overflow-hidden bg-deep pt-[clamp(3.5rem,7vw,6.25rem)] text-white">
+      <div className="wrap relative z-10">
+        <div className="flex flex-col items-start gap-[1.625rem]">
+          <h2 className="max-w-[12em] text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.06] tracking-[-0.025em]">
             {title ?? t("closing.title")}
           </h2>
           <p className="max-w-[27em] text-[1.1875rem] text-[#e4e9ff]">
@@ -46,11 +46,12 @@ export function Closing({
             )}
           </div>
         </div>
-        <Scene
-          name="contacto"
-          className="hidden max-w-[32rem] justify-self-end nav:block"
-        />
       </div>
+      {/* En pantallas angostas se recorta y queda centrada en la K. */}
+      <Scene
+        name="cordillera"
+        className="relative left-1/2 w-[max(100%,62rem)] max-w-none -translate-x-[31%] nav:-mt-[3%] nav:-translate-x-1/2"
+      />
     </section>
   );
 }

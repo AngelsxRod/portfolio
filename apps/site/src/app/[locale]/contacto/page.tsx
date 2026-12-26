@@ -88,13 +88,13 @@ export default async function ContactPage({
         {whatsapp && (
           <SiteCard
             render={<aside />}
-            className="grow basis-72 items-start gap-3.5 bg-mist p-[clamp(1.5rem,3vw,2.5rem)]"
+            className="on-dark quarter-down grow basis-72 items-start gap-3.5 bg-deep p-[clamp(1.75rem,3vw,2.75rem)] pb-[clamp(5rem,9vw,8rem)] text-white [--quarter:clamp(7rem,14vw,12rem)]"
           >
             <h2 className="text-[1.75rem] leading-tight">
               {t("contact.chatTitle")}
             </h2>
-            <p className="text-soft">{t("contact.chatText")}</p>
-            <ExternalLink href={whatsapp} variant="outline">
+            <p className="text-[#e4e9ff]">{t("contact.chatText")}</p>
+            <ExternalLink href={whatsapp} variant="light">
               {t("common.whatsapp")}
             </ExternalLink>
           </SiteCard>

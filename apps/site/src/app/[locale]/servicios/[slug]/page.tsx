@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import ReactMarkdown from "react-markdown";
+import { cn } from "cn";
 import { CaseCards } from "@/components/case-cards";
 import { CheckList } from "@/components/check-list";
 import { Closing } from "@/components/closing";
@@ -10,10 +11,12 @@ import { JsonLd } from "@/components/json-ld";
 import { NextLink } from "@/components/next-link";
 import { PageHead } from "@/components/page-head";
 import { Scene, serviceScene } from "@/components/scene";
+import { Shared } from "@/components/shared";
 import { getCases, getService, optional } from "@/lib/content";
 import { localized } from "@/lib/localized";
 import { absolute, breadcrumbs, schemaIds, webPage } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { serviceTone } from "@/lib/service-tone";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -71,10 +74,12 @@ export default async function ServicePage({ params }: Props) {
         intro={summary}
         back={{ href: "/servicios", label: t("services.all") }}
         scene={serviceScene(service.icon)}
+        panel={serviceTone(service.icon).panel}
+        shared={`servicio-${slug}`}
       />
       <section className="wrap section-y grid gap-x-20 gap-y-12 md:grid-cols-[1.2fr_1fr]">
         <div className="flex flex-col items-start gap-6">
-          <div className="rich-text">
+          <div className="rich-text rich-lead">
             <ReactMarkdown>
               {localized(service, "description", locale)}
             </ReactMarkdown>
@@ -102,8 +107,18 @@ export default async function ServicePage({ params }: Props) {
           label={t("services.next")}
           title={localized(next, "title", locale)}
           art={
-            <Scene name={serviceScene(next.icon)} className="w-28 flex-none" />
+            <Shared name={`servicio-${next.slug}`}>
+              <Scene
+                name={serviceScene(next.icon)}
+                className="w-[70%] max-w-[24rem]"
+              />
+            </Shared>
           }
+          // `panel` está pensado para la cabecera; aquí el fondo es blanco.
+          artClassName={cn(
+            serviceTone(next.icon).panel,
+            serviceTone(next.icon).box,
+          )}
         />
       )}
       <Closing service={{ slug, title }} />

@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { cn } from "cn";
 import { Closing } from "@/components/closing";
 import { Faq } from "@/components/faq";
 import { PageHead } from "@/components/page-head";
 import { pageMetadata } from "@/lib/seo";
 
-const steps = ["step1", "step2", "step3", "step4"] as const;
+/** Los mismos cuatro escalones de la escena `proceso`: suben hacia la derecha. */
+const steps = [
+  { key: "step1", box: "bg-pale lg:min-h-[21rem]" },
+  { key: "step2", box: "bg-sky md:ml-[8%] lg:ml-0 lg:min-h-[25rem]" },
+  {
+    key: "step3",
+    box: "bg-blue text-white md:ml-[16%] lg:ml-0 lg:min-h-[29rem]",
+  },
+  {
+    key: "step4",
+    box: "quarter-up bg-ink text-white md:ml-[24%] lg:ml-0 lg:min-h-[33rem]",
+  },
+] as const;
 const questions = ["faq1", "faq2", "faq3"] as const;
 
 export async function generateMetadata({
@@ -27,20 +40,25 @@ export default async function ProcessPage() {
     <>
       <PageHead title={t("title")} intro={t("intro")} scene="proceso" />
       <section aria-label={t("steps")} className="wrap section-y">
-        <ol>
-          {steps.map((step, index) => (
+        <ol className="grid gap-1.5 [--quarter:7rem] lg:grid-cols-4 lg:items-end">
+          {steps.map(({ key, box }, index) => (
             <li
-              key={step}
-              className="grid items-baseline gap-x-12 gap-y-2 border-t border-line py-[clamp(1.75rem,3.4vw,3rem)] md:grid-cols-[6rem_1fr_1.1fr]"
+              key={key}
+              className={cn(
+                "flex flex-col gap-3 p-[clamp(1.5rem,2.4vw,2.25rem)] md:max-lg:grid md:max-lg:grid-cols-[4rem_1fr] md:max-lg:gap-x-6",
+                box,
+              )}
             >
               <span
                 aria-hidden="true"
-                className="font-display text-[clamp(3.25rem,6vw,5.25rem)] leading-[0.9] font-medium text-blue"
+                className="font-display text-[clamp(3.25rem,5vw,4.75rem)] leading-[0.9] font-medium md:max-lg:row-span-2 lg:mb-3"
               >
                 {index + 1}
               </span>
-              <h2 className="title-section">{t(`${step}Title`)}</h2>
-              <p className="text-[1.1875rem] text-soft">{t(`${step}Text`)}</p>
+              <h2 className="text-[1.75rem] leading-[1.15]">
+                {t(`${key}Title`)}
+              </h2>
+              <p className="max-w-[30em]">{t(`${key}Text`)}</p>
             </li>
           ))}
         </ol>

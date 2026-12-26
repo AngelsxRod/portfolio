@@ -7,6 +7,7 @@ import { ExternalLink } from "@/components/cta";
 import { JsonLd } from "@/components/json-ld";
 import { NextLink } from "@/components/next-link";
 import { PageHead } from "@/components/page-head";
+import { Shared } from "@/components/shared";
 import { getCase } from "@/lib/content";
 import { orderedImages } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
@@ -38,6 +39,7 @@ export default async function CasePage({ params }: Props) {
   if (!found) notFound();
   const { item: project, next } = found;
   const [main, ...screens] = orderedImages(project);
+  const [nextImage] = next ? orderedImages(next) : [];
   const url = safeExternalUrl(project.demoUrl);
   const path = `/trabajos/${slug}`;
   const summary = localized(project, "summary", locale);
@@ -77,7 +79,6 @@ export default async function CasePage({ params }: Props) {
         title={project.title}
         intro={summary}
         back={{ href: "/trabajos", label: t("all") }}
-        plain
         className={main && "pb-[clamp(8.125rem,17vw,15rem)]"}
       >
         {url && (
@@ -91,11 +92,13 @@ export default async function CasePage({ params }: Props) {
           aria-label={t("screens")}
           className="wrap relative mt-[calc(-1*clamp(5rem,12vw,10.625rem))] pb-[clamp(3.5rem,7vw,6.25rem)]"
         >
-          <CaseImage
-            image={main}
-            sizes="(min-width: 1296px) 1296px, 100vw"
-            priority
-          />
+          <Shared name={`trabajo-${slug}`}>
+            <CaseImage
+              image={main}
+              sizes="(min-width: 1296px) 1296px, 100vw"
+              priority
+            />
+          </Shared>
           {screens.length > 0 && (
             <ul className="mt-5 grid gap-5 md:grid-cols-2">
               {screens.map((image) => (
@@ -115,6 +118,19 @@ export default async function CasePage({ params }: Props) {
           href={`/trabajos/${next.slug}`}
           label={t("next")}
           title={next.title}
+          art={
+            nextImage && (
+              <Shared name={`trabajo-${next.slug}`}>
+                <CaseImage
+                  image={nextImage}
+                  sizes="(min-width: 820px) 50vw, 100vw"
+                  decorative
+                  className="h-full"
+                />
+              </Shared>
+            )
+          }
+          artClassName="p-px"
         />
       )}
       <Closing title={t("closing")} />

@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { CaseCards } from "@/components/case-cards";
 import { Closing } from "@/components/closing";
 import { CtaLink, TextLink } from "@/components/cta";
+import { HeroScene } from "@/components/hero-scene";
 import { JsonLd } from "@/components/json-ld";
 import { Scene } from "@/components/scene";
 import { ServiceTiles } from "@/components/service-tiles";
@@ -54,13 +55,13 @@ export default async function HomePage({ params }: Props) {
       />
       <section
         className={cn(
-          "on-dark relative overflow-hidden bg-ink pt-[clamp(2.5rem,3.5vw,3.5rem)] text-white",
+          "on-dark relative overflow-hidden bg-ink pt-[clamp(1.5rem,2.5vw,2.5rem)] text-white",
           hasCases
-            ? "pb-[clamp(9rem,18vw,16rem)]"
+            ? "pb-[clamp(9.5rem,19.5vw,16.5rem)]"
             : "pb-[clamp(2.5rem,4vw,4rem)]",
         )}
       >
-        <div className="wrap grid items-center gap-x-6 gap-y-8 nav:grid-cols-[1fr_1.1fr]">
+        <div className="wrap grid items-center gap-x-6 gap-y-8 nav:grid-cols-[1fr_1.22fr]">
           <div className="flex flex-col items-start gap-[1.875rem]">
             <h1 className="max-w-[9.5em] text-[clamp(2.625rem,5.5vw,5rem)] leading-[1.03] tracking-[-0.03em]">
               {t("home.title")}
@@ -73,11 +74,7 @@ export default async function HomePage({ params }: Props) {
               </CtaLink>
             </div>
           </div>
-          <Scene
-            name="inicio"
-            priority
-            className="nav:-mr-[6%] nav:w-[106%] nav:max-w-none"
-          />
+          <HeroScene className="-mx-[8%] nav:mr-[-10%] nav:ml-0" />
         </div>
       </section>
 
@@ -104,8 +101,11 @@ export default async function HomePage({ params }: Props) {
       )}
 
       <section className="overflow-hidden bg-mist">
-        <div className="wrap grid items-center gap-x-16 py-[clamp(1.5rem,3vw,2.5rem)] gap-y-6 nav:grid-cols-[1.15fr_1fr]">
-          <Scene name="escritorio" />
+        <div className="wrap grid items-center gap-x-16 py-[clamp(1.5rem,3vw,2.5rem)] gap-y-6 nav:grid-cols-[1.45fr_1fr]">
+          <Scene
+            name="escritorio"
+            className="-ml-[8%] w-[116%] max-w-none nav:-ml-[20%] nav:w-[118%]"
+          />
           <div>
             <h2 className="title-section mb-5">{t("home.personTitle")}</h2>
             <p className="mb-3 max-w-[30em] text-[1.1875rem] text-soft">
