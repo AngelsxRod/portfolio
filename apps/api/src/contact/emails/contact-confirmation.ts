@@ -4,10 +4,10 @@ import {
   button,
   color,
   EmailLayout,
+  gut,
   heading,
   paragraph,
   row,
-  serif,
 } from "./layout.js";
 
 export const locales = ["es", "en"] as const;
@@ -55,6 +55,18 @@ const copy = {
 export const confirmationSubject = (locale: EmailLocale) =>
   copy[locale].subject;
 
+/** Escalones que avanzan hacia el borde, como «Cómo trabajo» en teléfono. */
+const steps = [
+  { indent: "56px", backgroundColor: color.pale, color: color.ink },
+  { indent: "28px", backgroundColor: color.sky, color: color.ink },
+  {
+    indent: "0",
+    backgroundColor: color.ink,
+    color: color.white,
+    borderTopRightRadius: "56px",
+  },
+];
+
 /**
  * Confirmación para quien escribió. No repite nada de lo que se envió: así el
  * formulario no sirve para mandar textos ajenos a otras direcciones.
@@ -75,28 +87,31 @@ export function ContactConfirmationEmail({
       site,
       title: t.subject,
       intro: t.intro,
-      image: `${site}/brand/email/contacto.jpg`,
+      image: `${site}/brand/email/sobre.png`,
       footer: t.footer,
     },
     h(
-      "h2",
-      { style: { ...heading, margin: "0 0 12px", fontSize: "24px" } },
-      t.next,
+      Section,
+      { style: { padding: `0 ${gut} 16px` } },
+      h("h2", { style: { ...heading, fontSize: "26px" } }, t.next),
     ),
-    t.steps.map(([title, text], index) =>
-      row(
+    t.steps.map(([title, text], index) => {
+      const { indent, borderTopRightRadius, ...tone } = steps[index]!;
+      return row(
         title,
-        { borderTop: `1px solid ${color.line}` },
+        {},
+        indent !== "0" &&
+          h(Column, { style: { width: indent, fontSize: "0" } }, "\u00a0"),
         h(
           Column,
           {
             style: {
-              width: "48px",
-              padding: "16px 0",
-              fontFamily: serif,
-              fontSize: "32px",
+              ...heading,
+              ...tone,
+              width: "40px",
+              padding: `22px 0 22px ${gut}`,
+              fontSize: "40px",
               lineHeight: "1",
-              color: color.blue,
               verticalAlign: "top",
             },
           },
@@ -104,26 +119,38 @@ export function ContactConfirmationEmail({
         ),
         h(
           Column,
-          { style: { padding: "16px 0" } },
+          {
+            style: {
+              ...tone,
+              borderTopRightRadius,
+              padding: `22px ${gut} 22px 12px`,
+            },
+          },
           h(
             Text,
-            { style: { ...paragraph, margin: "0", fontWeight: 600 } },
+            {
+              style: {
+                ...heading,
+                margin: "0 0 6px",
+                fontSize: "20px",
+                lineHeight: "1.15",
+                color: tone.color,
+              },
+            },
             title,
           ),
           h(
             Text,
-            { style: { ...paragraph, margin: "0", color: color.soft } },
+            { style: { ...paragraph, margin: "0", color: tone.color } },
             text,
           ),
         ),
-      ),
-    ),
+      );
+    }),
     h(
       Section,
-      {
-        style: { borderTop: `1px solid ${color.line}`, paddingTop: "24px" },
-      },
-      h(Text, { style: paragraph }, t.more),
+      { style: { padding: `32px ${gut} 36px` } },
+      h(Text, { style: { ...paragraph, margin: "0 0 20px" } }, t.more),
       h(
         Button,
         { href: `${site}/${locale}/trabajos`, style: button },

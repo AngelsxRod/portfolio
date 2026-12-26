@@ -5,6 +5,7 @@ import {
   button,
   color,
   EmailLayout,
+  gut,
   heading,
   outlineButton,
   paragraph,
@@ -30,7 +31,7 @@ export function ContactRequestEmail({
     service ? `Tu solicitud: ${service}` : "Tu mensaje",
   );
   const mailto = `mailto:${encodeURIComponent(email)}?subject=${subject}`;
-  const link = { color: color.blue, textDecoration: "underline" };
+  const link = { color: color.ink, textDecoration: "underline" };
   const rows = [
     ...(service ? [["Servicio", service] as const] : []),
     ["Correo", h(Link, { href: mailto, style: link }, email)] as const,
@@ -51,6 +52,7 @@ export function ContactRequestEmail({
       preview: message.slice(0, 140),
       site,
       title: service ? "Nueva solicitud" : "Nuevo mensaje",
+      image: site && `${site}/brand/email/portada.png`,
       intro: `${name} te escribió desde el formulario de contacto.`,
       footer:
         "Al responder este correo, tu respuesta le llega directamente a quien escribió.",
@@ -58,13 +60,16 @@ export function ContactRequestEmail({
     rows.map(([label, value]) =>
       row(
         label,
-        { borderBottom: `1px solid ${color.line}` },
+        {
+          backgroundColor: color.mist,
+          borderBottom: `2px solid ${color.white}`,
+        },
         h(
           Column,
           {
             style: {
-              width: "110px",
-              padding: "12px 0",
+              width: "84px",
+              padding: `14px 0 14px ${gut}`,
               fontSize: "15px",
               color: color.soft,
               verticalAlign: "top",
@@ -76,10 +81,10 @@ export function ContactRequestEmail({
           Column,
           {
             style: {
-              padding: "12px 0",
+              padding: `14px ${gut} 14px 12px`,
               fontSize: "16px",
               fontWeight: 600,
-              color: color.ink,
+              wordBreak: "break-word",
             },
           },
           value,
@@ -87,28 +92,29 @@ export function ContactRequestEmail({
       ),
     ),
     h(
-      "h2",
-      { style: { ...heading, margin: "32px 0 12px", fontSize: "22px" } },
-      "Qué quiere resolver",
-    ),
-    h(
       Section,
-      {
-        style: {
-          backgroundColor: color.mist,
-          borderRadius: "4px",
-          padding: "20px 22px",
-        },
-      },
+      { style: { backgroundColor: color.pale, padding: `26px ${gut} 28px` } },
+      h(
+        "h2",
+        { style: { ...heading, margin: "0 0 12px", fontSize: "24px" } },
+        "Qué quiere resolver",
+      ),
       h(
         Text,
-        { style: { ...paragraph, margin: "0", whiteSpace: "pre-wrap" } },
+        {
+          style: {
+            ...paragraph,
+            margin: "0",
+            whiteSpace: "pre-wrap",
+            wordBreak: "break-word",
+          },
+        },
         message,
       ),
     ),
     h(
       Section,
-      { style: { paddingTop: "28px" } },
+      { style: { padding: `30px ${gut} 26px` } },
       h(
         Button,
         { href: mailto, style: { ...button, margin: "0 10px 10px 0" } },

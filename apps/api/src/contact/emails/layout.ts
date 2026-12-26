@@ -20,35 +20,39 @@ import {
 export const color = {
   ink: "#1b1d20",
   blue: "#2f55ff",
+  sky: "#7e97ff",
+  pale: "#dce3ff",
   mist: "#f0f2f6",
   soft: "#565b63",
   ash: "#c3c7cd",
-  line: "#d3d6db",
   white: "#ffffff",
 };
 
-export const serif = "Besley, Georgia, 'Times New Roman', serif";
-const sans = "'Libre Franklin', Helvetica, Arial, sans-serif";
+const sans = "'Libre Franklin', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+/** Margen lateral de todos los bloques, que van de borde a borde. */
+export const gut = "28px";
 
 export const heading = {
   margin: "0",
-  fontFamily: serif,
-  fontWeight: 500,
-  letterSpacing: "-0.015em",
-  lineHeight: "1.15",
+  fontFamily: "Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  fontWeight: 800,
+  letterSpacing: "-0.025em",
+  lineHeight: "1.05",
 };
 
 export const paragraph = {
   margin: "0 0 16px",
   fontSize: "16px",
-  lineHeight: "1.6",
+  lineHeight: "1.55",
   color: color.ink,
 };
 
+/** Botón principal: un cuarto de círculo abajo a la derecha, como en el sitio. */
 export const button = {
   display: "inline-block",
-  padding: "14px 22px",
-  borderRadius: "4px",
+  padding: "16px 24px",
+  borderRadius: "0 0 24px 0",
   backgroundColor: color.blue,
   color: color.white,
   fontSize: "16px",
@@ -58,8 +62,9 @@ export const button = {
 
 export const outlineButton = {
   ...button,
-  padding: "13px 21px",
-  border: `1px solid ${color.ink}`,
+  padding: "14px 22px",
+  border: `2px solid ${color.ink}`,
+  borderRadius: "0",
   backgroundColor: color.white,
   color: color.ink,
 };
@@ -72,7 +77,7 @@ export const row = (key: string, style: CSSProperties, ...cells: ReactNode[]) =>
  * Las plantillas usan `createElement` y no JSX: Vercel empaqueta la API desde
  * `src` y no resuelve archivos `.tsx`.
  *
- * Marco común: cabecera de grafito con el logo, contenido y pie.
+ * Marco común: barra con el logo, dibujo, título, bloques de color y pie.
  */
 export function EmailLayout({
   lang,
@@ -90,6 +95,7 @@ export function EmailLayout({
   site?: string;
   title: string;
   intro: string;
+  /** Dibujo del sitio, a todo el ancho. */
   image?: string;
   footer: ReactNode;
   children?: ReactNode;
@@ -110,37 +116,22 @@ export function EmailLayout({
 
   const header = h(
     Section,
-    { style: { backgroundColor: color.ink, padding: "32px 36px 28px" } },
+    { style: { backgroundColor: color.ink, padding: `18px ${gut}` } },
     h(
       Text,
       {
         style: {
-          ...heading,
-          margin: "0 0 28px",
+          margin: "0",
+          // El nombre del logo es lo único que lleva la letra con serifa.
+          fontFamily: "Besley, Georgia, 'Times New Roman', serif",
           fontSize: "26px",
           fontWeight: 600,
+          lineHeight: "1.15",
           color: color.white,
         },
       },
       logo,
       "Kaled",
-    ),
-    h(
-      "h1",
-      { style: { ...heading, fontSize: "34px", color: color.white } },
-      title,
-    ),
-    h(
-      Text,
-      {
-        style: {
-          margin: "14px 0 0",
-          fontSize: "17px",
-          lineHeight: "1.55",
-          color: color.ash,
-        },
-      },
-      intro,
     ),
   );
 
@@ -154,18 +145,24 @@ export function EmailLayout({
         display: "block",
         width: "100%",
         height: "auto",
-        backgroundColor: color.ink,
+        backgroundColor: color.blue,
       },
     });
 
+  const opening = h(
+    Section,
+    { style: { padding: `32px ${gut}` } },
+    h("h1", { style: { ...heading, fontSize: "40px" } }, title),
+    h(
+      Text,
+      { style: { ...paragraph, margin: "14px 0 0", fontSize: "18px" } },
+      intro,
+    ),
+  );
+
   const closing = h(
     Section,
-    {
-      style: {
-        padding: "20px 36px 24px",
-        borderTop: `1px solid ${color.line}`,
-      },
-    },
+    { style: { backgroundColor: color.ink, padding: `24px ${gut}` } },
     h(
       Text,
       {
@@ -173,7 +170,7 @@ export function EmailLayout({
           margin: "0",
           fontSize: "14px",
           lineHeight: "1.55",
-          color: color.soft,
+          color: color.ash,
         },
       },
       footer,
@@ -186,6 +183,10 @@ export function EmailLayout({
     h(
       Head,
       null,
+      h("meta", {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      }),
       h("meta", { name: "color-scheme", content: "light" }),
       h("meta", { name: "supported-color-schemes", content: "light" }),
     ),
@@ -207,13 +208,13 @@ export function EmailLayout({
             width: "100%",
             maxWidth: "600px",
             backgroundColor: color.white,
-            borderRadius: "4px",
-            overflow: "hidden",
+            color: color.ink,
           },
         },
         header,
         picture,
-        h(Section, { style: { padding: "32px 36px" } }, children),
+        opening,
+        children,
         closing,
       ),
     ),

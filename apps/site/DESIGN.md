@@ -48,7 +48,7 @@ El titular de la portada llena el ancho: cada renglón usa el tamaño y el ancho
 | `range`                              | Cierre de página                                                                          |
 | `missing`                            | Página no encontrada                                                                      |
 
-`design/escenas` conserva el generador de las escenas 3D anteriores; hoy solo se usa la imagen del correo de confirmación, en `public/brand/email`.
+`design/escenas` conserva el generador de las escenas 3D anteriores; ya no se usa ninguna en el sitio ni en los correos nuevos.
 
 ## Relación con la API
 
@@ -62,7 +62,9 @@ Las baldosas se ordenan una vez al entrar en pantalla y algunas giran al pasar e
 
 ## Correos
 
-Plantillas de React Email en `apps/api/src/contact/emails`: cabecera de grafito con el logo, contenido sobre blanco y botones azules. Las imágenes se sirven desde `public/brand/email` en PNG o JPG, porque Gmail no muestra SVG. Los clientes de correo no cargan las fuentes de la marca y usan Georgia y Helvetica.
+Plantillas de React Email en `apps/api/src/contact/emails`, con el lenguaje del sitio: barra de grafito con el logo, dibujo a todo el ancho, título grande, bloques de color de borde a borde y botón con un cuarto de círculo. La confirmación muestra los pasos en escalera, como «Cómo trabajo» en teléfono; el aviso, los datos en filas y el mensaje sobre `pale`.
+
+Las imágenes se sirven desde `public/brand/email` en PNG o JPG, porque Gmail no muestra SVG. `sobre.png` y `portada.png` son los dibujos `letter` y `home` a 1200 px de ancho. `contacto.jpg` ya no se usa en correos nuevos, pero no se borra: los ya enviados la cargan. Los clientes de correo no cargan las fuentes de la marca y usan Helvetica y Georgia (solo en el logo).
 
 ## Composición
 
