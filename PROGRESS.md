@@ -387,7 +387,7 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [x] Cuatro servicios y tres casos (R&R Asociados, El Master y Lourdes Gómez) publicados desde el panel con la aprobación del usuario.
 - [x] `kaled.dev` y `www` movidos a `portfolio-site`. Verificado en producción: 30 páginas en dos idiomas, redirecciones de rutas anteriores, sitemap, certificados, orígenes del formulario y 64 combinaciones de página y ancho sin desborde.
 - [x] Las capturas de los trabajos se reducen a WebP en el servidor (de 1 MB a menos de 50 KB) y siguen sin caché, para que retirarlas tenga efecto inmediato.
-- [ ] Número de WhatsApp (`WHATSAPP_NUMBER`).
+- [x] Número de WhatsApp (`WHATSAPP_NUMBER`) en producción de `portfolio-site` (2026-12-25). Verificado: los enlaces abren el chat correcto con el mensaje escrito, en los dos idiomas.
 - [x] Un correo real desde cada sitio (2026-12-23). Verificado por el usuario: llegaron el aviso desde `portafolio.kaled.dev` y, desde `kaled.dev`, el aviso y la confirmación al cliente.
 - [x] Redirecciones de rutas anteriores pasadas de temporales a permanentes (2026-12-23, PR #2). Verificado por el usuario: `kaled.dev/projects` responde `HTTP/2 308`.
 
@@ -416,9 +416,14 @@ Revisión de servicios (solo lectura): el dominio `kaled.dev` está verificado e
 - [x] `GA_MEASUREMENT_ID` en producción de `portfolio-site` y despliegue (PR #8). Verificado en `kaled.dev`: aviso visible, nada se carga antes de aceptar y la visita aparece en tiempo real.
 - [x] `generate_lead` marcado como evento clave y Search Console vinculado con Analytics.
 - [x] `apps/site`: política de privacidad ampliada y páginas nuevas `/cookies` y `/terminos`, en los dos idiomas, con enlaces en el pie y en el mapa del sitio.
+- [x] Páginas legales en producción (PR #9): las seis responden 200.
+- [x] `generate_lead` recibido en Analytics con un envío real del formulario y contado como evento clave.
+- [x] Cloudflare Email Routing: `contacto@kaled.dev` reenvía al correo del usuario. Verificado con un mensaje real, marcado «Reenviado» en Cloudflare. Los registros de Resend no cambiaron.
+- [x] DMARC en modo de observación (`p=none`), con informes a `contacto@kaled.dev`.
 - [ ] Revisión de los textos legales por el usuario (idealmente con un abogado).
+- [ ] Revisar los informes DMARC hacia finales de enero de 2027 y, si no hay problemas, pasar a `p=quarantine`.
 
-**Verificación:** en local con el ID real: ninguna petición a Google antes de aceptar, vistas de página al aceptar y al navegar (respuesta 204), y sin cookies `_ga` tras rechazar. El evento del formulario se probó solo con pruebas unitarias.
+**Verificación:** en local con el ID real: ninguna petición a Google antes de aceptar, vistas de página al aceptar y al navegar (respuesta 204), y sin cookies `_ga` tras rechazar.
 
 Vercel empaqueta la API desde `apps/api/src` y no resuelve archivos `.tsx`: el primer despliegue falló unos minutos por eso y se volvió a la versión anterior. Antes de cambiar la estructura de la API conviene probar `vercel build`.
 
