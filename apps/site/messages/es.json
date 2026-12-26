@@ -23,14 +23,17 @@
     "process": "Cómo trabajo",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Términos"
   },
   "footer": {
     "services": "Servicios",
     "site": "Sitio",
     "contact": "Contacto",
     "portfolio": "Portafolio técnico",
-    "location": "Guatemala"
+    "location": "Guatemala",
+    "legal": "Legal"
   },
   "home": {
     "title": "La tecnología de tu negocio, en orden",
@@ -110,7 +113,7 @@
     "chatTitle": "¿Prefieres conversar?",
     "chatText": "Escríbeme directamente y vemos si puedo ayudarte.",
     "privacyNote": "Uso tus datos solo para responderte.",
-    "privacyLink": "Leer el aviso de privacidad"
+    "privacyLink": "Leer la política de privacidad"
   },
   "contactForm": {
     "name": "Nombre",
@@ -149,20 +152,142 @@
     "more": "Más información",
     "settings": "Cookies de medición"
   },
-  "privacy": {
-    "title": "Aviso de privacidad",
-    "intro": "Qué datos recibo por este sitio y para qué los uso.",
-    "description": "Qué datos recibe este sitio y para qué se usan.",
-    "whatTitle": "Qué datos recibo",
-    "whatText": "Los que escribes en el formulario: nombre, correo, teléfono, servicio de interés y mensaje. Si aceptas la medición, también datos de tu visita: páginas que ves, tipo de dispositivo y ubicación aproximada.",
-    "useTitle": "Para qué los uso",
-    "useText": "Para responder tu solicitud y preparar una cotización. Los datos de visita me ayudan a mejorar el sitio. No los vendo ni los uso para enviarte publicidad.",
-    "whereTitle": "Por dónde pasan",
-    "whereText": "El formulario me llega por correo mediante Resend, que también te envía una confirmación, y no se guarda en la base de datos del sitio. Cloudflare Turnstile comprueba que quien escribe es una persona, para lo que recibe datos técnicos como tu dirección IP. Si me escribes por WhatsApp, se aplican las condiciones de WhatsApp.",
-    "cookiesTitle": "Cookies",
-    "cookiesText": "El sitio guarda una cookie para recordar el idioma que elegiste. Si aceptas, Google Analytics guarda además cookies de medición (_ga) y Google procesa los datos de tu visita. Si rechazas, no se carga. Puedes cambiar de opinión en «Cookies de medición», al pie de cada página. No uso cookies de publicidad.",
-    "rightsTitle": "Tus datos",
-    "rightsText": "Puedes pedirme que te diga qué datos tuyos conservo, que los corrija o que los borre. Escríbeme desde la página de contacto."
+  "legal": {
+    "updated": "Última actualización: 25 de diciembre de 2026",
+    "privacy": {
+      "title": "Política de privacidad",
+      "intro": "Qué datos recibo por este sitio, para qué los uso y cómo puedes pedir que los borre.",
+      "description": "Qué datos recibe kaled.dev, para qué se usan, con quién se comparten y qué derechos tienes.",
+      "sections": [
+        {
+          "title": "Quién es responsable",
+          "text": "Angel Kaled Rodriguez, desarrollador independiente en Guatemala, responsable de kaled.dev. Para cualquier duda sobre tus datos, escríbeme desde la página de contacto."
+        },
+        {
+          "title": "Qué datos recibo",
+          "text": "Solo los necesarios para atenderte y para que el sitio funcione:",
+          "items": [
+            "Los que escribes en el formulario: nombre, correo, teléfono, servicio de interés y mensaje.",
+            "Datos técnicos de la conexión, como tu dirección IP y tu navegador, que reciben los servicios que hacen funcionar el sitio.",
+            "Si aceptas la medición, datos de tu visita: páginas que ves, tipo de dispositivo y ubicación aproximada."
+          ]
+        },
+        {
+          "title": "Para qué los uso",
+          "text": "Para responder tu solicitud, preparar una cotización, proteger el formulario de mensajes automáticos y, si lo aceptas, entender qué páginas se visitan. No vendo tus datos ni los uso para enviarte publicidad."
+        },
+        {
+          "title": "Con quién se comparten",
+          "text": "Uso estos servicios, que procesan datos según sus propias condiciones y pueden hacerlo fuera de Guatemala:",
+          "items": [
+            "Vercel: aloja el sitio.",
+            "Resend: me entrega el formulario por correo y te envía una confirmación.",
+            "Cloudflare Turnstile: comprueba que quien escribe es una persona.",
+            "Google Analytics: mide las visitas, solo si aceptas.",
+            "WhatsApp: solo si decides escribirme por ahí."
+          ]
+        },
+        {
+          "title": "Cuánto tiempo los conservo",
+          "text": "Las solicitudes llegan a mi correo y no se guardan en la base de datos del sitio. Las conservo mientras sirvan para atenderte o para el proyecto que hagamos juntos. Puedes pedirme antes que las borre."
+        },
+        {
+          "title": "Tus derechos",
+          "text": "Puedes pedirme que te diga qué datos tuyos conservo, que los corrija o que los borre. También puedes retirar tu permiso de medición en «Cookies de medición», al pie de cada página."
+        },
+        {
+          "title": "Cambios",
+          "text": "Si cambio esta política, publicaré la nueva versión aquí con su fecha."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "intro": "Qué guarda este sitio en tu navegador y cómo puedes decidirlo.",
+      "description": "Qué cookies usa kaled.dev, para qué sirven y cómo aceptarlas o rechazarlas.",
+      "sections": [
+        {
+          "title": "Qué son",
+          "text": "Las cookies son archivos pequeños que un sitio guarda en tu navegador para recordar algo entre una página y otra. El almacenamiento local cumple una función parecida."
+        },
+        {
+          "title": "Necesarias",
+          "text": "Hacen que el sitio funcione y no necesitan tu permiso:",
+          "items": [
+            "NEXT_LOCALE: recuerda el idioma que elegiste. Se borra al cerrar el navegador.",
+            "kaled-analytics (almacenamiento local): recuerda si aceptaste o rechazaste la medición. Se queda hasta que borres los datos del sitio."
+          ]
+        },
+        {
+          "title": "De medición",
+          "text": "Son de Google Analytics y solo se guardan si las aceptas:",
+          "items": [
+            "_ga: distingue a un visitante de otro. Dura hasta dos años.",
+            "_ga_ seguido de un código: mantiene el estado de la visita. Dura hasta dos años."
+          ]
+        },
+        {
+          "title": "Verificación del formulario",
+          "text": "La página de contacto carga Cloudflare Turnstile para comprobar que quien escribe es una persona. Recibe datos técnicos de tu navegador y tu dirección IP."
+        },
+        {
+          "title": "Cómo cambiar tu decisión",
+          "text": "Abre «Cookies de medición», al pie de cada página. Si rechazas, dejo de medir y se borran las cookies de Google Analytics. También puedes borrar o bloquear las cookies desde tu navegador."
+        },
+        {
+          "title": "Publicidad",
+          "text": "No uso cookies de publicidad."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Términos y condiciones",
+      "intro": "Las reglas para usar este sitio y qué esperar cuando pides una cotización.",
+      "description": "Condiciones de uso de kaled.dev, cotizaciones, propiedad del contenido y ley aplicable.",
+      "sections": [
+        {
+          "title": "Sobre este sitio",
+          "text": "kaled.dev es el sitio de Angel Kaled Rodriguez, desarrollador independiente en Guatemala. Al usarlo aceptas estos términos. Si no estás de acuerdo, no lo uses."
+        },
+        {
+          "title": "Cotizaciones y proyectos",
+          "text": "Pedir una cotización es gratis y no te compromete a contratar. Lo que ves en el sitio es informativo: el alcance, el precio, los plazos y la forma de pago de cada proyecto se acuerdan en una propuesta por escrito. El trabajo empieza cuando la apruebas. Si la propuesta dice algo distinto a estos términos, vale la propuesta."
+        },
+        {
+          "title": "Uso permitido",
+          "text": "Puedes visitar el sitio y escribirme para fines legítimos. No está permitido:",
+          "items": [
+            "Enviar información falsa, mensajes automáticos o contenido ilegal.",
+            "Intentar entrar a zonas restringidas o afectar el funcionamiento del sitio.",
+            "Hacerte pasar por otra persona."
+          ]
+        },
+        {
+          "title": "Propiedad del contenido",
+          "text": "Los textos, el logo, las ilustraciones y el diseño de este sitio son míos, salvo que se indique otra cosa. Las marcas y capturas de los trabajos pertenecen a sus dueños. No los copies ni los uses con fines comerciales sin permiso."
+        },
+        {
+          "title": "Enlaces a otros sitios",
+          "text": "Hay enlaces a sitios de clientes y de terceros. No controlo su contenido ni sus condiciones."
+        },
+        {
+          "title": "Disponibilidad y responsabilidad",
+          "text": "Procuro que el sitio esté disponible y la información sea correcta, pero no puedo garantizar que nunca falle o tenga errores. En la medida que permita la ley, no respondo por daños derivados del uso de este sitio. Esto no limita los derechos que la ley te da."
+        },
+        {
+          "title": "Privacidad",
+          "text": "El uso de tus datos se explica en la política de privacidad y en la política de cookies."
+        },
+        {
+          "title": "Ley aplicable",
+          "text": "Estos términos se rigen por las leyes de la República de Guatemala."
+        },
+        {
+          "title": "Cambios y contacto",
+          "text": "Puedo actualizar estos términos; la versión vigente es la publicada aquí, con su fecha. Si tienes dudas, escríbeme desde la página de contacto."
+        }
+      ]
+    }
   },
   "errors": {
     "notFoundTitle": "Esta página no existe",

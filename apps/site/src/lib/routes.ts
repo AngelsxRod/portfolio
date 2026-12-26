@@ -6,11 +6,20 @@ export const sections = [
   { key: "about", href: "/sobre-mi" },
 ] as const;
 
+/** Páginas legales, en el orden del pie. `key` es su nombre en `legal.*`. */
+export const legalPages = [
+  { key: "privacy", href: "/privacidad" },
+  { key: "cookies", href: "/cookies" },
+  { key: "terms", href: "/terminos" },
+] as const;
+
+export type LegalKey = (typeof legalPages)[number]["key"];
+
 export const staticPaths = [
   "/",
   ...sections.map((section) => section.href),
   "/contacto",
-  "/privacidad",
+  ...legalPages.map((page) => page.href),
 ];
 
 export const isCurrent = (pathname: string, href: string) =>

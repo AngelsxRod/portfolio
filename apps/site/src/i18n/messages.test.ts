@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import es from "../../messages/es.json";
 
-type Tree = { [key: string]: string | Tree };
+type Tree = { [key: string]: unknown };
 
-/** Aplana el árbol de mensajes a `ruta.clave → texto`. */
+/** Aplana el árbol de mensajes a `ruta.clave → texto`; las listas usan su índice. */
 function flatten(tree: Tree, prefix = ""): Record<string, string> {
   return Object.entries(tree).reduce<Record<string, string>>(
     (result, [key, value]) => {
       const path = prefix ? `${prefix}.${key}` : key;
       return typeof value === "string"
         ? { ...result, [path]: value }
-        : { ...result, ...flatten(value, path) };
+        : { ...result, ...flatten(value as Tree, path) };
     },
     {},
   );

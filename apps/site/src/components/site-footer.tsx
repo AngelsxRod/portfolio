@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { analyticsId, portfolioUrl } from "@/lib/config";
 import type { Service } from "@/lib/content-types";
 import { localized } from "@/lib/localized";
-import { sections } from "@/lib/routes";
+import { legalPages, sections } from "@/lib/routes";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { AnalyticsSettings } from "./analytics-consent";
 import { Logo } from "./brand";
@@ -14,6 +14,9 @@ import { LanguageSwitch } from "./language-switch";
 
 const linkClass =
   "inline-flex min-h-9 items-center underline-offset-[5px] hover:underline";
+
+const legalClass =
+  "inline-flex min-h-11 items-center underline-offset-[5px] hover:underline";
 
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -59,16 +62,6 @@ export function SiteFooter({ services }: { services: Service[] }) {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/privacidad" className={linkClass}>
-              {t("nav.privacy")}
-            </Link>
-          </li>
-          {analyticsId() && (
-            <li>
-              <AnalyticsSettings className={linkClass} />
-            </li>
-          )}
         </Column>
         <Column title={t("footer.contact")}>
           <li>
@@ -91,8 +84,24 @@ export function SiteFooter({ services }: { services: Service[] }) {
         </Column>
       </div>
       <Separator className="mt-10 bg-line" />
-      <div className="pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 pt-3">
         <LanguageSwitch />
+        <nav aria-label={t("footer.legal")}>
+          <ul className="flex flex-wrap gap-x-5 text-[0.9375rem] text-soft">
+            {legalPages.map(({ key, href }) => (
+              <li key={key}>
+                <Link href={href} className={legalClass}>
+                  {t(`nav.${key}`)}
+                </Link>
+              </li>
+            ))}
+            {analyticsId() && (
+              <li>
+                <AnalyticsSettings className={legalClass} />
+              </li>
+            )}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

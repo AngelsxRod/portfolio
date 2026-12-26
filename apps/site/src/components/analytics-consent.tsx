@@ -49,7 +49,7 @@ export function AnalyticsConsent({ measurementId }: { measurementId: string }) {
         <CtaButton variant="outline" onClick={() => setConsent("denied")}>
           {t("reject")}
         </CtaButton>
-        <TextLink href="/privacidad">{t("more")}</TextLink>
+        <TextLink href="/cookies">{t("more")}</TextLink>
       </div>
     </SiteCard>
   );

@@ -23,14 +23,17 @@
     "process": "How I work",
     "about": "About me",
     "contact": "Contact",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "terms": "Terms"
   },
   "footer": {
     "services": "Services",
     "site": "Site",
     "contact": "Contact",
     "portfolio": "Technical portfolio",
-    "location": "Guatemala"
+    "location": "Guatemala",
+    "legal": "Legal"
   },
   "home": {
     "title": "Your business technology, in order",
@@ -110,7 +113,7 @@
     "chatTitle": "Would you rather chat?",
     "chatText": "Message me directly and we will see if I can help.",
     "privacyNote": "I only use your details to reply to you.",
-    "privacyLink": "Read the privacy notice"
+    "privacyLink": "Read the privacy policy"
   },
   "contactForm": {
     "name": "Name",
@@ -149,20 +152,142 @@
     "more": "Learn more",
     "settings": "Analytics cookies"
   },
-  "privacy": {
-    "title": "Privacy notice",
-    "intro": "What data I receive through this site and how I use it.",
-    "description": "What data this site receives and how it is used.",
-    "whatTitle": "What data I receive",
-    "whatText": "What you type in the form: name, email, phone, service of interest and message. If you accept analytics, also data about your visit: pages you view, device type and approximate location.",
-    "useTitle": "How I use it",
-    "useText": "To answer your request and prepare a quote. Visit data helps me improve the site. I do not sell it or use it to send you advertising.",
-    "whereTitle": "Where it goes",
-    "whereText": "The form reaches me by email through Resend, which also sends you a confirmation, and is not stored in the site's database. Cloudflare Turnstile checks that a person is writing, and receives technical data such as your IP address to do so. If you message me on WhatsApp, WhatsApp's terms apply.",
-    "cookiesTitle": "Cookies",
-    "cookiesText": "The site stores one cookie to remember the language you chose. If you accept, Google Analytics also stores analytics cookies (_ga) and Google processes the data about your visit. If you reject, it is not loaded. You can change your mind under “Analytics cookies” at the bottom of every page. I do not use advertising cookies.",
-    "rightsTitle": "Your data",
-    "rightsText": "You can ask me what data of yours I keep, or ask me to correct or delete it. Write to me from the contact page."
+  "legal": {
+    "updated": "Last updated: December 25, 2026",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "What data I receive through this site, how I use it and how you can ask me to delete it.",
+      "description": "What data kaled.dev receives, how it is used, who it is shared with and what rights you have.",
+      "sections": [
+        {
+          "title": "Who is responsible",
+          "text": "Angel Kaled Rodriguez, an independent developer in Guatemala, is responsible for kaled.dev. If you have any questions about your data, write to me from the contact page."
+        },
+        {
+          "title": "What data I receive",
+          "text": "Only what is needed to help you and to run the site:",
+          "items": [
+            "What you type in the form: name, email, phone, service of interest and message.",
+            "Technical connection data, such as your IP address and browser, received by the services that run the site.",
+            "If you accept analytics, data about your visit: pages you view, device type and approximate location."
+          ]
+        },
+        {
+          "title": "How I use it",
+          "text": "To answer your request, prepare a quote, protect the form from automated messages and, if you accept, understand which pages people visit. I do not sell your data or use it to send you advertising."
+        },
+        {
+          "title": "Who it is shared with",
+          "text": "I use these services, which process data under their own terms and may do so outside Guatemala:",
+          "items": [
+            "Vercel: hosts the site.",
+            "Resend: delivers the form to me by email and sends you a confirmation.",
+            "Cloudflare Turnstile: checks that a person is writing.",
+            "Google Analytics: measures visits, only if you accept.",
+            "WhatsApp: only if you choose to message me there."
+          ]
+        },
+        {
+          "title": "How long I keep it",
+          "text": "Requests reach my email and are not stored in the site's database. I keep them while they are useful for helping you or for the project we work on together. You can ask me to delete them sooner."
+        },
+        {
+          "title": "Your rights",
+          "text": "You can ask me what data of yours I keep, or ask me to correct or delete it. You can also withdraw your analytics permission under “Analytics cookies” at the bottom of every page."
+        },
+        {
+          "title": "Changes",
+          "text": "If I change this policy, I will publish the new version here with its date."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "What this site stores in your browser and how you can decide.",
+      "description": "Which cookies kaled.dev uses, what they are for and how to accept or reject them.",
+      "sections": [
+        {
+          "title": "What they are",
+          "text": "Cookies are small files that a site stores in your browser to remember something from one page to the next. Local storage works in a similar way."
+        },
+        {
+          "title": "Necessary",
+          "text": "They make the site work and do not need your permission:",
+          "items": [
+            "NEXT_LOCALE: remembers the language you chose. It is deleted when you close the browser.",
+            "kaled-analytics (local storage): remembers whether you accepted or rejected analytics. It stays until you clear the site's data."
+          ]
+        },
+        {
+          "title": "Analytics",
+          "text": "They belong to Google Analytics and are only stored if you accept them:",
+          "items": [
+            "_ga: tells one visitor from another. Lasts up to two years.",
+            "_ga_ followed by a code: keeps the state of the visit. Lasts up to two years."
+          ]
+        },
+        {
+          "title": "Form verification",
+          "text": "The contact page loads Cloudflare Turnstile to check that a person is writing. It receives technical data from your browser and your IP address."
+        },
+        {
+          "title": "How to change your decision",
+          "text": "Open “Analytics cookies” at the bottom of every page. If you reject, I stop measuring and the Google Analytics cookies are deleted. You can also delete or block cookies from your browser."
+        },
+        {
+          "title": "Advertising",
+          "text": "I do not use advertising cookies."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "intro": "The rules for using this site and what to expect when you request a quote.",
+      "description": "Terms of use for kaled.dev, quotes, content ownership and governing law.",
+      "sections": [
+        {
+          "title": "About this site",
+          "text": "kaled.dev is the site of Angel Kaled Rodriguez, an independent developer in Guatemala. By using it you accept these terms. If you do not agree, please do not use it."
+        },
+        {
+          "title": "Quotes and projects",
+          "text": "Requesting a quote is free and does not commit you to hiring me. What you see on the site is for information: the scope, price, timeline and payment terms of each project are agreed in a written proposal. Work starts when you approve it. If the proposal says something different from these terms, the proposal applies."
+        },
+        {
+          "title": "Acceptable use",
+          "text": "You may visit the site and write to me for legitimate purposes. You may not:",
+          "items": [
+            "Send false information, automated messages or illegal content.",
+            "Try to enter restricted areas or disrupt the site.",
+            "Impersonate another person."
+          ]
+        },
+        {
+          "title": "Content ownership",
+          "text": "The text, logo, illustrations and design of this site are mine, unless stated otherwise. The brands and screenshots shown in my work belong to their owners. Do not copy them or use them commercially without permission."
+        },
+        {
+          "title": "Links to other sites",
+          "text": "There are links to client and third-party sites. I do not control their content or terms."
+        },
+        {
+          "title": "Availability and liability",
+          "text": "I try to keep the site available and its information correct, but I cannot guarantee that it will never fail or contain errors. To the extent the law allows, I am not liable for damages arising from the use of this site. This does not limit the rights the law gives you."
+        },
+        {
+          "title": "Privacy",
+          "text": "The use of your data is explained in the privacy policy and the cookie policy."
+        },
+        {
+          "title": "Governing law",
+          "text": "These terms are governed by the laws of the Republic of Guatemala."
+        },
+        {
+          "title": "Changes and contact",
+          "text": "I may update these terms; the version in force is the one published here, with its date. If you have questions, write to me from the contact page."
+        }
+      ]
+    }
   },
   "errors": {
     "notFoundTitle": "This page does not exist",
